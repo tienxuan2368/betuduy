@@ -29,15 +29,15 @@ export default {
       chon: [{ ve: ["chia", "vang"], en: "key" }, { anh: "kho/spoon.webp", en: "spoon" }, { anh: "kho/crayon.webp", en: "crayon" }], dung: 0,
       goiY: "Look at the small hole in the lock.", goiYVi: "Bạn nhìn cái lỗ nhỏ trên ổ khoá xem.",
       giai: "A key opens the lock.", giaiVi: "Chìa khoá mở ổ khoá. Thìa để ăn, bút sáp để tô màu.",
-      kyNang: "Công dụng của đồ vật", neuSai: "Khi về tới nhà, cho con xem ba mẹ mở khoá và gọi tên chiếc chìa bằng tiếng Anh.",
+      kyNang: "Công dụng của đồ vật", neuSai: "Khi về tới nhà, cho con xem ba mẹ mở khoá và nói: “This is a key.”",
     },
     {
       dang: "nhan-dien",
       en: "Grandmother says: Take the green key!", vi: "Bà nhờ bạn lấy chìa khoá màu xanh lá!",
       chon: [{ ve: ["chia", "do"], en: "red" }, { ve: ["chia", "xanh"], en: "blue" }, { ve: ["chia", "la"], en: "green" }], dung: 2,
       goiY: "Green, like a leaf.", goiYVi: "Màu xanh lá, giống chiếc lá cây.",
-      giai: "This key is green.", giaiVi: "Câu này hỏi màu xanh lá, khác với màu xanh dương.",
-      kyNang: "Từ vựng: màu sắc", neuSai: "Chọn màu xanh dương là con lẫn xanh lá với xanh dương. Đặt hai đồ vật hai màu cạnh nhau và gọi tên lần lượt.",
+      giai: "This key is green.", giaiVi: "“Green” là màu xanh lá, “blue” là màu xanh dương.",
+      kyNang: "Từ vựng: màu sắc", neuSai: "Chọn màu xanh dương là con lẫn “green” với “blue”. Đặt hai đồ vật hai màu cạnh nhau và gọi tên lần lượt.",
     },
     {
       dang: "lan-duong",
@@ -118,7 +118,7 @@ export default {
       chon: [{ anh: "kho/butterfly.webp", en: "A butterfly." }, { anh: "kho/snail.webp", en: "A snail." }, { anh: "kho/grandmother.webp", en: "Your grandmother." }], dung: 2, docChon: true,
       goiY: "Ask a grown-up at home.", goiYVi: "Bạn tìm người lớn trong nhà nhé.",
       giai: "Ask your grandmother, then wait for her to say yes!", giaiVi: "Chúng mình xin phép bà và chờ bà đồng ý rồi mới đi. Các bạn gà con trốn đi mà không nói nên gà mẹ phải đi tìm đấy.",
-      kyNang: "An toàn: xin phép người lớn trước khi đi", neuSai: "Đặt luật nhỏ của cả nhà: đi đâu cũng xin phép và chờ người lớn đồng ý. Chơi đóng vai con xin phép ra ngoài chơi.",
+      kyNang: "An toàn: xin phép người lớn trước khi đi", neuSai: "Đặt luật nhỏ của cả nhà: đi đâu cũng xin phép và chờ người lớn đồng ý. Chơi đóng vai: “Can I go out and play?”",
     },
   ],
 };

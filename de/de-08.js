@@ -36,7 +36,7 @@ export default {
       chon: [{ anh: "kho/soap.webp", en: "soap" }, { anh: "kho/cup.webp", en: "cup" }, { anh: "kho/towel.webp", en: "towel" }], dung: 2,
       goiY: "It is soft. It drinks water!", goiYVi: "Món đó mềm và hút nước rất nhanh.",
       giai: "A towel dries your hair!", giaiVi: "Khăn bông hút nước nên lau khô được tóc. Xà phòng để rửa, cốc để uống.",
-      kyNang: "Biết đồ vật dùng để làm gì", neuSai: "Lúc tắm xong, đưa con chọn đúng món để lau khô và gọi tên bằng tiếng Anh.",
+      kyNang: "Biết đồ vật dùng để làm gì", neuSai: "Lúc tắm xong, đưa con chọn đúng món để lau khô và gọi tên “towel”.",
     },
     {
       dang: "lan-duong", chuDe: "tổ kiến dưới đất",
@@ -107,7 +107,7 @@ export default {
       hinh: ["mot", "kho/toothache"],
       chon: [{ anh: "kho/bus-driver.webp", en: "A bus driver." }, { anh: "kho/farmer.webp", en: "A farmer." }, { anh: "kho/dentist.webp", en: "A dentist." }], dung: 2,
       goiY: "Who looks inside your mouth?", goiYVi: "Ai là người khám trong miệng của bạn?",
-      giai: "A dentist takes care of your teeth!", giaiVi: "Đau răng thì nói với ba mẹ để đi khám bác sĩ răng nhé.",
+      giai: "A dentist takes care of your teeth!", giaiVi: "“Dentist” là bác sĩ răng. Đau răng thì nói với ba mẹ để đi khám nhé.",
       kyNang: "Biết ai giúp mình khi đau răng", neuSai: "Chơi trò bác sĩ răng: con khám răng cho gấu bông.",
     },
     {
