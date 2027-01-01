@@ -53,8 +53,8 @@ const VAT = {
   nhan: (k, m) => `<path d="${k === "tim" ? "M50 88C18 66 8 48 8 32 8 18 19 9 31 9c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 23 0 16-10 34-42 56z" : "M50 6L63 36 95 39 71 60 78 92 50 75 22 92 29 60 5 39 37 36z"}" fill="${MAU[m][0]}" stroke="#232a54" stroke-width="4" stroke-linejoin="round"/>${k === "tim" ? `<path d="M22 34q1-11 11-12" stroke="${MAU[m][1]}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<path d="M45 30l-5 12-12 2" stroke="${MAU[m][1]}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}`,
   // đèn hoặc mũi tên kèm thẻ tên A, B, C giống thẻ trong hình
   "co-the": (t, i) => `<g transform="translate(14 0) scale(.72)">${["phai", "trai", "xuong"].includes(t) ? oLenh(t) : mot("kho/" + t)}</g>${the(50, 86, i, 13)}`,
-  // con vật và vòng tròn phóng to dấu chân của nó
-  chan: (t, k) => mot(t, 0, 2, 62, 94) + `<circle cx="74" cy="66" r="24" fill="#fff" stroke="#232a54" stroke-width="2.500"/><g transform="translate(74 67) scale(1.5)" fill="#e8721c" stroke="#e8721c">${{ ga: DAU_NGON, tron: DAU_TRON, mang: DAU_MANG }[k]}</g>`,
+  // con vật, bên cạnh là vòng tròn phóng to dấu chân của nó, không đè lên con vật
+  chan: (t, k) => mot(t, 2, 1, 98, 98) + `<circle cx="145" cy="50" r="42" fill="#fff" stroke="#232a54" stroke-width="2.500"/><g transform="translate(145 50) scale(2.35)" fill="#e8721c" stroke="#e8721c">${{ ga: DAU_NGON, tron: DAU_TRON, mang: DAU_MANG }[k]}</g>`,
   // que dài hay ngắn, ghép với một đầu vợt
   "cap-do": (dai, dau) => `<g stroke="#232a54" stroke-width="2.500"><rect x="8" y="${dai ? 3 : 32}" width="11" height="${dai ? 94 : 36}" rx="5" fill="#d9a04f"/></g>${dai ? [22, 41, 60, 79].map((y) => `<path d="M9 ${y}h9" stroke="#8a5a2b" stroke-width="2"/>`).join("") : '<path d="M9 50h9" stroke="#8a5a2b" stroke-width="2"/>'}<path d="M25 50h12M31 44v12" stroke="#232a54" stroke-width="3.500" stroke-linecap="round"/>${mot("kho/" + dau, 40, 21, 58, 58)}`,
   thiep: (c) => `<g transform="translate(2 6) scale(.64)">${thiep(c)}</g>`,
@@ -138,7 +138,7 @@ const vongDat = (x, y, a = 36, b = 15) => `<ellipse cx="${x}" cy="${y - 3}" rx="
 // bóng nắng: chính hình đồ chơi lật xuống mặt đất, kéo về phía ngược với mặt trời
 const doChoiNang = (x, y, c, t = "toy-dinosaur") => { const d = y + c * .9; return `<filter id="den-bong"><feColorMatrix values="0 0 0 0 .14 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .6 0"/></filter><g transform="matrix(1 0 -.62 -.42 ${.62 * d} ${1.420 * d})" filter="url(#den-bong)">${mot("kho/" + t, x, y, c, c)}</g>` + mot("kho/" + t, x, y, c, c); };
 const DET = { hangca: 60, daylenh: 48, vancau: 34 }; // vật dẹt: bỏ bớt khoảng trống trên dưới
-export const RONG = new Set(["haiban", "hangvat", "chiathiep", "hangca", "vongbong", "daylenh", "vancau", "capvat"]); // vật vẽ trong ô ngang 190 x 100
+export const RONG = new Set(["haiban", "hangvat", "chiathiep", "hangca", "vongbong", "daylenh", "vancau", "capvat", "chan"]); // vật vẽ trong ô ngang 190 x 100
 export const vat = (ten, ...a) => svg(DET[ten] ? "190 " + DET[ten] : RONG.has(ten) ? "190 100" : "100 100", DET[ten] ? `<g transform="translate(0 ${DET[ten] / 2 - 50})">${VAT[ten](...a)}</g>` : VAT[ten](...a), "vat-don");
 const dat = (ten, x, y, c, a = [], so = "") =>
   `<g class="vat" transform="translate(${x} ${y}) scale(${c / 100})">${VAT[ten](...a)}${so === "" ? "" : `<g class="so-dem"><circle cx="50" cy="-16" r="19" fill="#1f2a55"/><text x="50" y="-7" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">${so}</text></g>`}</g>`;

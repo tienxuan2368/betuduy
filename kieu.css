@@ -125,7 +125,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 }
 @media (max-width:520px){.chu-cai{width:25px;height:25px;left:-9px;top:-9px;font-size:.85rem}.de{flex-direction:column;gap:6px;text-align:left}.diem-cau{padding:3px 7px 3px 5px;font-size:.95rem}.diem-cau .bt{width:16px;height:16px}.tien{gap:7px}.tien span{gap:2px}.tien .bt{width:15px;height:15px}.tien .day .bt{width:24px;height:24px;padding:4px}}
 /* điện thoại dọc: câu chọn tranh xếp 3 hàng ngang để hình to */
-@media (max-width:520px) and (orientation:portrait){.dap-rong.co-hinh .dap-an{--cao:min(9vh,74px);width:min(100%,300px);grid-template-columns:minmax(0,1fr);gap:9px}.dap-rong.co-hinh .chon{padding:2px}.khong-hinh .dap-an{--cao:min(18vh - 14px,150px);--dong:3;height:min(100%,calc(var(--cao)*var(--dong) + 30px));width:min(100%,330px);grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}.khong-hinh .so-4{--dong:4}.bi-mat .tranh{width:min(100%,calc(22dvh*4/3))}.khong-hinh .chon{padding:4px}
+@media (max-width:520px) and (orientation:portrait){.dap-rong.co-hinh .dap-an{--cao:min(10.6vh,90px);width:min(100%,300px);grid-template-columns:minmax(0,1fr);gap:9px}.dap-rong.co-hinh .chon{padding:2px}.khong-hinh .dap-an{--cao:min(18vh - 14px,150px);--dong:3;height:min(100%,calc(var(--cao)*var(--dong) + 30px));width:min(100%,330px);grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}.khong-hinh .so-4{--dong:4}.bi-mat .tranh{width:min(100%,calc(22dvh*4/3))}.khong-hinh .chon{padding:4px}
   .khong-hinh .kieu-doc .o{grid-template:minmax(0,1fr)/minmax(0,1fr) 56px;gap:8px}.khong-hinh .kieu-doc .chon{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr)}.co-hinh .kieu-doc .loi-chon{font-size:min(3.050vw,.95rem)}
 }
 

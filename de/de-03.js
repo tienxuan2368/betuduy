@@ -97,7 +97,7 @@ export default {
       dang: "dau-vet",
       en: "Look at the footprints. Who walked here?", vi: "Bạn nhìn dấu chân trên đất nhé. Ai vừa đi qua đây?",
       hinh: ["dau-la"],
-      chon: [{ ve: ["chan", "kho/duck", "mang"], en: "duck" }, { ve: ["chan", "kho/cat", "tron"], en: "cat" }, { ve: ["chan", "ga-con", "ga"], en: "chick" }], dung: 2,
+      chon: [{ ve: ["chan", "kho/white-duck", "mang"], en: "duck" }, { ve: ["chan", "kho/cat", "tron"], en: "cat" }, { ve: ["chan", "ga-con", "ga"], en: "chick" }], dung: 2,
       goiY: "Look at the toes.", goiYVi: "Bạn nhìn kỹ các ngón chân: có mấy ngón, có dính liền nhau không?",
       giai: "A little chick! Three toes, far apart.", giaiVi: "Chân gà có ba ngón tách rời. Chân vịt có màng nối các ngón. Chân mèo có đệm tròn.",
       kyNang: "Suy ra từ dấu vết", neuSai: "In bàn tay, cái cốc, chiếc thìa lên bột mì rồi đố con: vật nào để lại dấu này?",
