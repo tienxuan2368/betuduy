@@ -78,7 +78,7 @@ export default {
     },
     {
       dang: "them", chuDe: "sân bay",
-      en: "Four blue bags. Two more blue ones come. How many blue?", vi: "Có bốn va li xanh đang đợi, thêm hai va li xanh tới nữa. Giờ có mấy va li xanh?",
+      en: "Four blue bags. Two more blue ones come. How many blue ones?", vi: "Có bốn va li xanh đang đợi, thêm hai va li xanh tới nữa. Giờ có mấy va li xanh?",
       hinh: ["xep", 700, 240, "", ["svg", '<rect x="290" y="176" width="400" height="26" rx="10" fill="#5d6b8a" stroke="#232a54" stroke-width="3"/><g fill="#232a54"><circle cx="330" cy="216" r="15"/><circle cx="650" cy="216" r="15"/></g>'], ["$vali", 296, 78, 100, "xanh"], ["$vali", 390, 78, 100, "xanh"], ["$vali", 484, 78, 100, "xanh"], ["$vali", 578, 78, 100, "xanh"], ["$vali", -8, 110, 94, "xanh"], ["$vali", 74, 110, 94, "do"], ["$vali", 156, 110, 94, "xanh"], ["mt", 130, 88, 282, 88, -50, 13]],
       demTen: ["$vali:xanh"],
       chon: [{ so: 5 }, { so: 6 }, { so: 7 }], dung: 1,

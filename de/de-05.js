@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "ghep-doi", chuDe: "trời mưa", lamThay: true,
-      en: "Firefly mixed up the boots! Which two are not the same?", vi: "Đóm xếp ủng đi mưa bị lẫn rồi! Bạn tìm giúp đôi nào sai nhé?",
+      en: "Firefly mixed up the boots! Which two are not the same?", vi: "Đóm xếp ủng đi mưa bị lẫn rồi! Bạn tìm giúp đôi nào sai nhé.",
       chon: [{ ve: ["ung", "soc", "cham"], en: "stripes and dots" }, { ve: ["ung", "sao", "sao"], en: "two stars" }, { ve: ["ung", "hoa", "hoa"], en: "two flowers" }], dung: 0,
       goiY: "A pair looks the same.", goiYVi: "Một đôi thì hai chiếc phải giống nhau.",
       giai: "Stripes and dots do not match. Thank you!", giaiVi: "Một chiếc sọc, một chiếc chấm thì không thành đôi. Cảm ơn bạn đã sửa giúp Đóm!",

@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "dem-tiep", chuDe: "nhà cao tầng", len: 3,
-      en: "Monkey goes up three floors from floor two. Which floor?", vi: "Khỉ đang ở tầng hai rồi đi lên thêm ba tầng. Giờ khỉ ở tầng mấy?",
+      en: "Monkey goes up three floors from floor two. Which floor?", vi: "Khỉ đang ở tầng hai rồi đi lên thêm ba tầng. Giờ Khỉ ở tầng mấy?",
       hinh: ["toa-nha", 6, "monkey", 2], noi: ["kho/monkey"],
       chon: [{ so: 3 }, { so: 4 }, { so: 5 }], dung: 2,
       goiY: "Put your finger on two. Jump three times!", goiYVi: "Bạn đặt ngón tay ở tầng 2 rồi nhảy lên ba lần.",
@@ -99,7 +99,7 @@ export default {
       chon: [{ ve: ["bongtoi", "sunflower"], en: "it lands on the sunflower" }, { ve: ["bongtoi", "cactus"], en: "it pops on the cactus" }, { ve: ["bongtoi", "cloud"], en: "it flies to the cloud" }], dung: 1,
       goiY: "Which way does the wind blow?", goiYVi: "Gió thổi về phía nào? Ở phía đó có cây gì?",
       giai: "The cactus is sharp. Pop!", giaiVi: "Gió đẩy bóng về phía cây xương rồng. Xương rồng có gai nhọn nên bóng nổ bốp!",
-      kyNang: "Đoán chuyện sắp xảy ra", neuSai: "Trước khi thả quả bóng xuống dốc, hỏi con nó sẽ lăn đi đâu.",
+      kyNang: "Đoán điều sắp xảy ra", neuSai: "Trước khi thả quả bóng xuống dốc, hỏi con nó sẽ lăn đi đâu.",
     },
     {
       dang: "an-toan", chuDe: "qua đường", docChon: true,

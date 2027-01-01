@@ -77,7 +77,7 @@ export default {
     },
     {
       dang: "sua-quy-luat", lamThay: true,
-      en: "Firefly made a mistake! Which lantern is wrong?", vi: "Đóm treo nhầm một chiếc đèn rồi! Bạn tìm giúp xem chiếc nào sai nhé?",
+      en: "Firefly made a mistake! Which lantern is wrong?", vi: "Đóm treo nhầm một chiếc đèn rồi! Bạn tìm giúp xem chiếc nào sai nhé.",
       hinh: ["day-sai", ["star-lantern", "round-lantern", "round-lantern", "star-lantern", "round-lantern", "round-lantern", "star-lantern", "star-lantern", "round-lantern"], [5, 6, 7]],
       chon: [{ ve: ["co-the", "round-lantern", 0], en: "lantern A" }, { ve: ["co-the", "star-lantern", 1], en: "lantern B" }, { ve: ["co-the", "star-lantern", 2], en: "lantern C" }], dung: 2,
       goiY: "Star, round, round. Say it again.", goiYVi: "Bạn đọc theo nhịp: sao, tròn, tròn. Đọc tới đâu thấy lạc nhịp?",
