@@ -1,7 +1,7 @@
 // Phần giới thiệu, cách chơi ở trang chủ và các mục giải thích dưới đáy trang.
 // Nguồn chỉ ghi những văn bản đã thật sự dùng để soạn đề. Trang chủ không đặt liên kết ra ngoài vì bé có thể chạm nhầm; liên kết chỉ có trong Góc ba mẹ.
 import { diemChang, diemDe } from "./danh-muc.js";
-const CHU_DE = [["Toán tư duy", "block"], ["Kỹ năng sống", "wash-hands"], ["Màu sắc, số", "crayon"], ["Hình, quy luật", "star"], ["Động vật", "elephant"], ["Gia đình", "family"], ["Cơ thể", "hand"], ["Đồ dùng học", "pencil-case"], ["Chào hỏi", "greet-grandparents"], ["Giao thông", "bus"], ["An toàn", "wear-helmet"], ["Lễ, Tết", "red-envelope"]];
+const CHU_DE = [["Toán tư duy", "block"], ["Kỹ năng sống", "wash-hands"], ["Màu sắc, số", "crayon"], ["Hình, quy luật", "star"], ["Động vật", "elephant"], ["An toàn", "wear-helmet"]];
 const NGUON = [
   ["Bộ chuẩn phát triển trẻ em 5 tuổi, Quyết định 4222/QĐ-BGDĐT ngày 27/12/2024", "Phạm vi số và các dạng toán: tách, gộp, so sánh, thêm, bớt trong phạm vi 10; hình; quy tắc sắp xếp; vị trí.", "https://hoatieu.vn/phap-luat/quyet-dinh-4222-qd-bgddt-2024-228061"],
   ["Chương trình làm quen với tiếng Anh cho trẻ mẫu giáo, Thông tư 50/2020/TT-BGDĐT", "Chọn từ quen thuộc, số từ 1 đến 10 và câu ngắn vừa sức bé.", "https://luatvietnam.vn/giao-duc/thong-tu-50-2020-tt-bgddt-chuong-trinh-lam-quen-voi-tieng-anh-danh-cho-tre-em-mau-giao-200155-d1.html"],
@@ -10,7 +10,7 @@ const NGUON = [
 ];
 export const LEVEL = [["1", "1 đến 5", "Nhìn và chọn, mỗi câu một bước nghĩ"], ["2", "đến 8", "Thêm, bớt, quy luật, tìm đường"], ["3", "đến 10", "Nghĩ hai bước, tìm vật bị che"], ["4", "đến 10", "Ít gợi ý hơn, chọn một trong 4 đáp án"], ["5", "đến 10", "Ghép nhiều manh mối để suy luận"]];
 
-const TEN_CHANG = ["Khởi động", "Khám phá", "Toả sáng", "Kết thúc"];
+export const TEN_CHANG = ["Khởi động", "Khám phá", "Toả sáng", "Kết thúc"];
 export const bangDiem = () => `<table class="bang-diem"><thead><tr><th>Level</th>${TEN_CHANG.map((t) => `<th>${t}</th>`).join("")}<th>Cả đề</th></tr></thead><tbody>${LEVEL.map(([n]) => `<tr><th>${n}</th>${TEN_CHANG.map((_, c) => `<td>${diemChang(+n, c)}</td>`).join("")}<td><b>${diemDe(+n)}</b></td></tr>`).join("")}</tbody></table>`;
 
 // Các nhánh bấm để mở, dùng chung cho đáy trang chủ và Góc ba mẹ
@@ -23,11 +23,11 @@ export const timHieu = (nhanh, soDe, lienKet) => [
 
 export const gioiThieu = (nhanh, BT, soDe, HINH) => `
   <section class="rong muc" id="hoc-gi"><header><div><h2>Bé học được gì?</h2><p>Những câu chuyện nhỏ có câu đố. Bé nghe câu hỏi tiếng Anh, nhìn tranh rồi chọn đáp án. Các chủ đề được đưa dần vào từng đề.</p></div></header>
-    <ul class="chu-de">${CHU_DE.map(([t, h], i) => `<li class="c${i % 4}"><span><img src="hinh/kho/${h}.webp" alt="" loading="lazy"></span>${t}</li>`).join("")}</ul></section>
+    <ul class="chu-de">${CHU_DE.map(([t, h], i) => `<li class="c${i % 4}"><span><img src="hinh/nho/${h}.webp" alt="" loading="lazy"></span>${t}</li>`).join("")}</ul></section>
   <section class="rong muc" id="cach-choi"><header><div><h2>Cách chơi</h2><p>Ba mẹ nhớ bật tiếng và ngồi cùng bé.</p></div></header><ol class="cach-choi">
     <li class="c0"><div class="canh-choi nghe"><img src="hinh/dom-vui.webp" alt="" loading="lazy"><span>${BT.loa}</span></div><b>1. Nghe</b><p>Chạm loa để nghe cô đọc. Chạm ${BT.rua} để nghe chậm.</p></li>
-    <li class="c1"><div class="canh-choi nghi"><img src="hinh/tho.webp" alt="" loading="lazy"><span>${BT.den}</span></div><b>2. Nghĩ</b><p>Nhìn kỹ tranh. Cần giúp thì chạm bóng đèn.</p></li>
-    <li class="c2"><div class="canh-choi chon-thu">${["butterfly", "star", "heart"].map((h) => `<i><img src="hinh/kho/${h}.webp" alt="" loading="lazy"></i>`).join("")}</div><b>3. Chọn</b><p>Mỗi câu chọn một lần. Đúng thì nháy xanh, chưa đúng thì nháy vàng.</p></li>
+    <li class="c1"><div class="canh-choi nghi"><img src="hinh/nho/tho.webp" alt="" loading="lazy"><span>${BT.den}</span></div><b>2. Nghĩ</b><p>Nhìn kỹ tranh. Cần giúp thì chạm bóng đèn.</p></li>
+    <li class="c2"><div class="canh-choi chon-thu">${["butterfly", "star", "heart"].map((h) => `<i><img src="hinh/nho/${h}.webp" alt="" loading="lazy"></i>`).join("")}</div><b>3. Chọn</b><p>Mỗi câu chọn một lần. Chưa đúng cũng không sao, xong đề được làm lại.</p></li>
     <li class="c3"><div class="canh-choi mo-tranh">${[0, 1, 2, 3].map((i) => `<i style="--bx:${(i % 2) * 100}%;--by:${Math.floor(i / 2) * 100}%;--i:${i}"></i>`).join("")}</div><b>4. Mở tranh</b><p>Xong mỗi chặng, một mảnh tranh hiện ra. Câu đúng được điểm, câu khó nhiều điểm hơn.</p></li></ol></section>
   <section class="cho-ba-me"><div class="rong muc"><header><div><h2>Dành cho ba mẹ</h2><p>Bé chơi, ba mẹ biết bé đang giỏi gì và cần giúp gì.</p></div></header><div class="ba-the">
     ${[["kq", "mam", "Kết quả của bé", "Mỗi lần làm đúng mấy câu, được mấy điểm."], ["qua", "qua", "Phần thưởng", "Ba mẹ chọn món quà, bé gom đủ điểm thì tặng."], ["da", "sach", "Đáp án và mẹo ôn", "Lời giải từng câu, kèm cách nói chuyện với bé."]].map(([d, h, t, m]) => `<button data-di="${d}"><i>${HINH[h]}</i><b>${t}</b><span>${m}</span><u>Mở ${BT.tiep}</u></button>`).join("")}</div></div></section>

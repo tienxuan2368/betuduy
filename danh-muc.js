@@ -3,9 +3,10 @@ export const DANH_MUC = [
   { ma: "de-01", so: "01", ten: "A Walk to School", tenVi: "Đường đến trường", tranh: "canh-di-hoc.webp", cap: 1, ban: 2, nhom: "Trường học", soCau: 12 },
   { ma: "de-02", so: "02", ten: "Rabbit's Birthday", tenVi: "Sinh nhật Thỏ", tranh: "canh-sinh-nhat.webp", cap: 2, ban: 2, nhom: "Ngày vui", soCau: 12 },
 ];
-// Điểm của một câu = số Level + độ khó của chặng: Khởi động +0, Khám phá +1, Toả sáng +2, Kết thúc +1. Một đề Level 1 đủ điểm là 24, mỗi Level cao hơn thêm 12
-const KHO = [0, 1, 2, 1], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
-export const diemChang = (cap, c) => cap + KHO[c];
+// Điểm của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ điểm: Level 1 là 24, Level 5 là 120. Muốn nhiều điểm thì phải làm được cái khó
+const KHO = [1, 2, 3, 2], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
+export const diemChang = (cap, c) => cap * KHO[c];
+export const changCau = (i) => CHANG[i];
 export const diemCau = (cap, i) => diemChang(cap, CHANG[i]);
 export const diemDe = (cap) => CHANG.reduce((a, c) => a + diemChang(cap, c), 0);
 // Mỗi nhóm chuyện một hình nhỏ để bé chưa đọc được vẫn nhận ra
