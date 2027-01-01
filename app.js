@@ -352,6 +352,15 @@ function sangCau(i, luotDau) {
   ds.length ? cauHoi(ds.find((j) => j > i) ?? ds[0]) : ketThuc();
 }
 
+// ---- pháo hoa giấy nho nhỏ bắn lên từ ô bé vừa chọn đúng: gần một giây là hết, không có tiếng để không lấn lời khen của cô, không chặn ngón tay, không làm chậm việc sang câu
+const MAU_PHAO = ["#ffcf3f", "#ff7f6e", "#4fc3ea", "#57c785", "#b58cf0", "#ff8fc0"];
+function phaoHoa(o) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const r = o.getBoundingClientRect(), co = Math.min(1.4, Math.max(1, r.width / 150)), xa = 95 * co, p = document.createElement("div");
+  p.className = "phao"; p.setAttribute("aria-hidden", "true"); p.style.left = r.left + r.width / 2 + "px"; p.style.top = r.top + r.height * .3 + "px"; p.style.setProperty("--co", co);
+  p.innerHTML = Array.from({ length: 18 }, (_, i) => { const g = Math.PI * (1.08 + .84 * (i + Math.random() * .6) / 18), d = xa * (.65 + Math.random() * .5); return `<i class="p${i % 3}" style="--x:${(Math.cos(g) * d).toFixed(0)}px;--y:${(Math.sin(g) * d).toFixed(0)}px;--r:${(Math.random() * 540 - 270).toFixed(0)}deg;--m:${MAU_PHAO[i % 6]}"></i>`; }).join("");
+  $(".cau").append(p); setTimeout(() => p.remove(), 1100);
+}
 // ---- câu hỏi: chỉ được chọn MỘT lần
 function cauHoi(i) {
   moc("choi", { ma: de.ma, thu: !!thu });
@@ -393,7 +402,7 @@ function cauHoi(i) {
     const them = thu ? diemCau(de.cap, i) : diemBai(d) - truoc;
     im(); $("[data-v=sau]")?.remove(); $(".nut-so")?.remove(); $(".cau").classList.add("da-chon"); $("[data-v=giup]").disabled = true; $("[data-v=nghe]").classList.remove("goi"); nhan.textContent = "";
     b.style.setProperty("--nhay", SO_LAN_NHAY); b.style.setProperty("--mot", MOT_NHAY + "ms");
-    b.classList.add(dung ? "dung" : "sai"); if (dung) $(".loi-dom img").src = "hinh/dom-vui.webp";
+    b.classList.add(dung ? "dung" : "sai"); if (dung) { $(".loi-dom img").src = "hinh/dom-vui.webp"; phaoHoa(b); }
     noi(loi ? loi.en : dung ? KHEN[i % KHEN.length] : "Good try! Keep going!");
     await cho(SO_LAN_NHAY * MOT_NHAY + 100);
     if (!b.isConnected) return;
