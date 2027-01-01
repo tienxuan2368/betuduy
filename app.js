@@ -181,7 +181,17 @@ function batNhac() {
 for (const s of ["pointerdown", "pointerup", "keydown", "click"]) document.addEventListener(s, (e) => { if (s === "click" || !e.target.closest?.(".nut-nhac")) batNhac(); });
 document.addEventListener("visibilitychange", batNhac);
 addEventListener("pagehide", () => { chay = false; ac?.suspend(); }); addEventListener("pageshow", (e) => { if (e.persisted) batNhac(); });
-const ve = (html, lop) => { im(); choNhac = false; setTimeout(batNhac); app.className = lop; app.innerHTML = html; scrollTo(0, 0); };
+// Sang trang khác: trang cũ mất hẳn đã, rồi trang mới mới hiện dần cùng lúc cả chữ lẫn hình. Nếu hiện ngay thì iPad, điện thoại vẽ chữ trước, hình sau, nhìn như hai trang đè lên nhau. Vẽ lại trong cùng một trang (đổi thẻ, lưu tên) thì hiện ngay
+let trangCu = null, lanVe = 0;
+const ve = (html, lop) => {
+  im(); choNhac = false; setTimeout(batNhac); const m = history.state?.m, khac = m !== trangCu || m === "choi", lan = ++lanVe; trangCu = m;
+  app.className = lop; if (khac) app.classList.add("doi"); app.innerHTML = html; scrollTo(0, 0); if (!khac) return;
+  const hien = () => { if (lan !== lanVe || !app.classList.contains("doi")) return; app.classList.replace("doi", "hien"); setTimeout(() => { if (lan === lanVe) app.classList.remove("hien"); }, 300); };
+  setTimeout(hien, 250); // mạng chậm, hình chưa về thì cũng không để bé chờ
+  requestAnimationFrame(() => requestAnimationFrame(() => Promise.allSettled($$("#app img").filter((h) => { const r = h.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0; }).map((h) => h.decode())).then(hien)));
+};
+// Lúc máy rảnh thì tải sẵn hình của trang Chọn cấp độ và tranh bìa các đề của Level bé đang học, bấm vào là có ngay
+const hinhSan = new Map(), sanHinh = (ds) => (window.requestIdleCallback ?? ((f) => setTimeout(f, 800)))(() => { for (const f of ds) if (!hinhSan.has(f)) { const h = new Image(); h.src = f; hinhSan.set(f, h); h.onerror = () => hinhSan.delete(f); } });
 
 const changCua = (i) => { let n = 0; for (let c = 0; c < de.chang.length; c++) { if (i < n + de.chang[c].so) return { c, dau: i === n, trong: i - n }; n += de.chang[c].so; } };
 // mảnh chưa mở vẫn thấy tranh mờ và biểu tượng chặng, để không giống bị thiếu hình
@@ -190,16 +200,17 @@ const taiTruoc = (i) => { const c = de.cau[i]; if (c) for (const f of ((c.hinh ?
 
 // ---- khung chung của trang chủ, Chọn cấp độ và Góc ba mẹ: menu, nội dung, chân trang. Lúc bé làm đề thì không có khung để bé khỏi chạm nhầm
 const MUC = [["nha", "Trang chủ", BT.nha], ["kho", "Chọn cấp độ", BT.tranh], ["cach", "Cách chơi", BT.hoi], ["ba-me", "Góc ba mẹ", BT.bame]];
-const cuon = (id) => { const e = document.getElementById(id); if (!e) return; if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+const cuon = (id, ngay) => { const e = document.getElementById(id); if (!e) return; if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ behavior: ngay || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
 const DI = {
   nha: () => trangChu(), kho: () => chonDe(), "ba-me": () => cong(), kq: () => cong({ n: "kq" }), da: () => cong({ n: "da" }), qua: () => cong({ n: "qua" }), cd: () => cong({ n: "cd" }),
-  den: (e) => { const id = e.dataset.den; if (!document.getElementById(id)) trangChu(); cuon(id); },
+  den: (e) => { const id = e.dataset.den; const ngay = !document.getElementById(id); if (ngay) trangChu(); cuon(id, ngay); },
 };
 function khung(muc, html) {
   nen.pause();
   const nut = ([m, ten, hinh]) => `<button ${m === "cach" ? `data-di="den" data-den="cach-choi"` : `data-di="${m}"`} ${m === muc ? `aria-current="page"` : ""}>${hinh}<span>${ten}</span></button>`;
   ve(`<header class="dau"><div class="rong"><button class="logo" data-di="nha" aria-label="Bé Tư Duy, trang chủ"><img src="hinh/bieu-tuong.png" alt=""><b>Bé <i>Tư Duy</i></b></button><nav aria-label="Menu">${MUC.map(nut).join("")}</nav>${muc === "nha" || muc === "kho" ? `<button class="nut-nhac" aria-pressed="${S.nhac}" aria-label="Nhạc">${BT.nhac}<span>Nhạc</span></button>` : ""}</div></header><div class="vuon" aria-hidden="true">${[["cay", "hoa", "kho/snail"], ["cay", "kho/ladybug", "hoa"]].map((h, i) => `<div class="v${i}">${h.map((x) => `<img src="hinh/${x.startsWith("kho/") ? x.replace("kho/", "nho/") : x}.webp" alt="" loading="lazy">`).join("")}<i></i><i></i><i></i></div>`).join("")}</div>${html}${chanTrang()}`, "trang");
   choNhac = muc === "nha" || muc === "kho";
+  if (choNhac) sanHinh(["hinh/dom-vui.webp", ...XE.map((x) => `hinh/nho/${x}.webp`), ...(muc === "kho" ? DANH_MUC.filter((d) => d.cap === de.cap).map((d) => `hinh/${d.tranh}`) : [])]);
   const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { if (!S.nhac || chay) S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
   $$("[data-di]").forEach((e) => (e.onclick = () => DI[e.dataset.di](e)));
 }
