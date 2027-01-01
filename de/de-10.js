@@ -108,8 +108,8 @@ export default {
       hinh: ["xep", 620, 230, "", ["svg", '<rect width="620" height="230" rx="16" fill="#2d3a80"/><g fill="#ffe9a3"><circle cx="252" cy="30" r="4"/><circle cx="282" cy="92" r="3"/><circle cx="270" cy="160" r="3"/><circle cx="560" cy="112" r="4"/><circle cx="590" cy="160" r="3"/><circle cx="528" cy="24" r="3"/></g><path d="M578 26a30 30 0 1 0 24 48 25 25 0 0 1-24-48z" fill="#ffe27a"/>'], ["$dongho", 20, 14, 200, 12], ["family", 290, 4, 224]],
       chon: [{ anh: "kho/peach-blossom.webp", en: "Happy New Year!" }, { anh: "kho/sun.webp", en: "Good morning!" }, { anh: "kho/cake.webp", en: "Happy birthday!" }], dung: 0,
       goiY: "What are we celebrating?", goiYVi: "Cả nhà đang mừng dịp gì nhỉ?",
-      giai: "Happy New Year, everyone!", giaiVi: "Happy New Year là chúc mừng năm mới. Good morning là chào buổi sáng, Happy birthday là chúc mừng sinh nhật.",
-      kyNang: "Chúc mừng năm mới bằng tiếng Anh", neuSai: "Cả nhà cùng tập nói Happy New Year với ông bà.",
+      giai: "Happy New Year, everyone!", giaiVi: "Ngày Tết thì mình chúc mừng năm mới. Hai câu kia là chào buổi sáng và chúc mừng sinh nhật.",
+      kyNang: "Chúc mừng năm mới bằng tiếng Anh", neuSai: "Cả nhà cùng tập chúc mừng năm mới ông bà bằng tiếng Anh.",
     },
     {
       dang: "y-cua-ban", chuDe: "pháo hoa giao thừa", tuDo: true,

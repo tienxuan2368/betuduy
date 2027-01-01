@@ -17,9 +17,9 @@ export default {
       en: "Someone is hiding under the table. Who is it?", vi: "Có bạn đang trốn dưới gầm bàn. Bạn nào thế nhỉ?",
       hinh: ["duoi-ban", "mouse", "cat", "teddy-bear"],
       chon: [{ anh: "kho/mouse.webp", en: "mouse" }, { anh: "kho/teddy-bear.webp", en: "teddy bear" }, { anh: "kho/cat.webp", en: "cat" }], dung: 2,
-      goiY: "Look below the table.", goiYVi: "Under là ở dưới. Bạn nhìn xuống gầm bàn nhé.",
+      goiY: "Look below the table.", goiYVi: "Bạn nhìn xuống gầm bàn nhé.",
       giai: "It is Cat! Cat is hiding under the table!", giaiVi: "Mèo trốn dưới bàn, Chuột ở trên bàn, gấu bông ở cạnh bàn.",
-      kyNang: "Vị trí (chỉ số 47)", neuSai: "Chơi trốn tìm với gấu bông: on the bed, under the bed. Con đi tìm và nói to chỗ của gấu.",
+      kyNang: "Vị trí (chỉ số 47)", neuSai: "Chơi trốn tìm với gấu bông: lúc trên giường, lúc dưới gầm giường. Con đi tìm và nói to chỗ của gấu.",
     },
     {
       dang: "ghep-doi",
@@ -109,7 +109,7 @@ export default {
       chon: [{ anh: "kho/wash-hands.webp", en: "Wash my hands." }, { anh: "kho/kite.webp", en: "Fly my kite." }, { anh: "kho/wear-helmet.webp", en: "Put on a helmet." }], dung: 0, docChon: true,
       goiY: "What do you do before eating?", goiYVi: "Bạn nhớ xem trước khi ăn mình thường làm gì nhé.",
       giai: "Wash your hands first. Then eat!", giaiVi: "Chúng mình rửa tay bằng xà phòng trước, rồi mới ăn.",
-      kyNang: "Việc trước, việc sau; vệ sinh", neuSai: "Trước bữa ăn, để con tự nói: First, wash. Then, eat.",
+      kyNang: "Việc trước, việc sau; vệ sinh", neuSai: "Trước bữa ăn, để con tự nói: rửa tay trước, ăn sau.",
     },
     {
       dang: "chao-hoi",
@@ -117,8 +117,8 @@ export default {
       hinh: ["moi-banh"],
       chon: [{ anh: "noi-goodnight.webp", en: "Good night!" }, { anh: "kho/say-thank-you.webp", en: "Thank you!" }, { anh: "kho/say-sorry.webp", en: "I'm sorry!" }], dung: 1, docChon: true,
       goiY: "Rabbit is kind to you.", goiYVi: "Thỏ tốt bụng với bạn. Bạn nghĩ xem nên nói gì nhé.",
-      giai: "Thank you, Rabbit!", giaiVi: "Thank you là cảm ơn, nói khi được ai cho hoặc giúp mình. Good night là chúc ngủ ngon, I'm sorry là xin lỗi.",
-      kyNang: "Nói lời cảm ơn", neuSai: "Trong bữa ăn, ba mẹ gắp thức ăn cho con và đợi con nói thank you. Ba mẹ cũng nói thank you khi con giúp mình.",
+      giai: "Thank you, Rabbit!", giaiVi: "Được ai cho hoặc giúp thì mình nói cảm ơn. Chúc ngủ ngon là trước lúc đi ngủ, xin lỗi là khi mình làm sai.",
+      kyNang: "Nói lời cảm ơn", neuSai: "Trong bữa ăn, ba mẹ gắp thức ăn cho con và đợi con nói cảm ơn. Ba mẹ cũng nói cảm ơn khi con giúp mình.",
     },
   ],
 };

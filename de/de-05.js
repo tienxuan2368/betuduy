@@ -18,8 +18,8 @@ export default {
       hinh: ["xep", 520, 220, "co", ["bee", 176, 20, 168]],
       chon: [{ ve: ["bong", "vang"], en: "yellow flower" }, { ve: ["bong", "tim"], en: "purple flower" }, { ve: ["bong", "do"], en: "red flower" }], dung: 1,
       goiY: "Look at the petals.", goiYVi: "Bạn nhìn màu cánh hoa nhé.",
-      giai: "This flower is purple. Thank you from Bee!", giaiVi: "Purple là màu tím. Ong bay tới hoa để hút mật đấy.",
-      kyNang: "Nghe và nhận màu", neuSai: "Cùng con tìm đồ màu tím trong nhà và gọi tên purple.",
+      giai: "This flower is purple. Thank you from Bee!", giaiVi: "Đây là bông hoa màu tím. Ong bay tới hoa để hút mật đấy.",
+      kyNang: "Nghe và nhận màu", neuSai: "Cùng con tìm đồ màu tím trong nhà và cho con gọi tên màu bằng tiếng Anh.",
     },
     {
       dang: "dem", chuDe: "mâm ngũ quả Tết",

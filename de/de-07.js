@@ -36,7 +36,7 @@ export default {
       chon: [{ ve: ["chau", "kumquat-tree", "do"], en: "kumquat tree" }, { ve: ["chau", "peach-tree", "xanh"], en: "peach tree" }, { ve: ["chau", "chrysanthemum", "nau"], en: "chrysanthemums" }], dung: 1,
       goiY: "Find both yellow pots first.", goiYVi: "Bạn tìm đủ hai chậu vàng trước đã.",
       giai: "The peach tree is between the yellow pots!", giaiVi: "Cây đào hoa hồng đứng giữa hai cây mai vàng.",
-      kyNang: "Hiểu từ between, ở giữa", neuSai: "Đặt hai cái gối, nhờ con ngồi vào giữa rồi nói between.",
+      kyNang: "Hiểu từ chỉ vị trí ở giữa", neuSai: "Đặt hai cái gối, nhờ con ngồi vào giữa rồi nói mình đang ở đâu.",
     },
     {
       dang: "lan-duong", chuDe: "ong lấy mật",
@@ -105,8 +105,8 @@ export default {
       en: "Your friend really wants a turn. What can you say?", vi: "Bạn của mình cũng rất muốn chơi. Nói gì để nhường bạn?",
       chon: [{ anh: "kho/bear.webp", en: "Me first!" }, { anh: "kho/rabbit.webp", en: "You go first!" }, { anh: "kho/cat.webp", en: "That is mine!" }], dung: 1,
       goiY: "Who goes first? Your friend!", goiYVi: "Ai được chơi trước? Là bạn của mình mà.",
-      giai: "You go first! That is so kind!", giaiVi: "You go first nghĩa là bạn chơi trước đi. Nói vậy là nhường bạn.",
-      kyNang: "Nói lời nhường bạn", neuSai: "Khi chơi cờ, ba mẹ nói You go first rồi lần sau để con nói.",
+      giai: "You go first! That is so kind!", giaiVi: "Mời bạn chơi trước là mình đang nhường bạn.",
+      kyNang: "Nói lời nhường bạn", neuSai: "Khi chơi cờ, ba mẹ nhường con đi trước, lần sau tới lượt con nhường.",
     },
     {
       dang: "y-cua-ban", chuDe: "bưu điện", tuDo: true,

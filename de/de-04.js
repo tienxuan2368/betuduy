@@ -52,8 +52,8 @@ export default {
       hinh: ["muon-den"], noi: ["kho/lamp"],
       chon: [{ anh: "kho/say-thank-you.webp", en: "Thank you!" }, { anh: "xin-muon.webp", en: "May I use it, please?" }, { anh: "kho/share-toys.webp", en: "Here you are!" }], dung: 1, docChon: true,
       goiY: "It is not yours. Ask first.", goiYVi: "Đèn là của Ếch. Bạn nghĩ xem phải hỏi thế nào trước khi dùng nhé.",
-      giai: "Ask first. May I use it, please?", giaiVi: "Muốn dùng đồ của bạn thì hỏi trước. Thank you là cảm ơn, nói sau khi bạn đồng ý. Here you are là của bạn đây, nói khi mình đưa đồ.",
-      kyNang: "Hỏi mượn, quan hệ với bạn bè", neuSai: "Ở nhà, mỗi lần con mượn đồ của anh chị hay ba mẹ, tập nói: May I use it, please? Ba mẹ mượn đồ của con cũng hỏi như vậy.",
+      giai: "Ask first. May I use it, please?", giaiVi: "Muốn dùng đồ của bạn thì hỏi trước. Bạn đồng ý rồi thì mình nói cảm ơn. Còn câu kia để nói lúc mình đưa đồ cho bạn.",
+      kyNang: "Hỏi mượn, quan hệ với bạn bè", neuSai: "Ở nhà, mỗi lần con mượn đồ của anh chị hay ba mẹ, tập hỏi xin phép trước. Ba mẹ mượn đồ của con cũng hỏi như vậy.",
     },
     {
       dang: "noi-quy-luat",
@@ -105,8 +105,8 @@ export default {
       hinh: ["cay-nha"],
       chon: [{ anh: "kho/mother.webp", en: "Your mother." }, { anh: "kho/grandmother.webp", en: "Your grandmother." }, { anh: "kho/grandfather.webp", en: "Your grandfather." }], dung: 1, docChon: true,
       goiY: "Start with your mother. Then find her mother.", goiYVi: "Bạn nghĩ tới mẹ trước. Rồi nghĩ xem mẹ gọi ai là mẹ.",
-      giai: "Your mother's mother is your grandmother!", giaiVi: "Mẹ của mẹ là bà ngoại, tiếng Anh là grandmother.",
-      kyNang: "Quan hệ trong gia đình", neuSai: "Chọn mẹ là con mới nghe một chữ mother. Mở ảnh gia đình, chỉ từng người và hỏi: đây là mẹ của ai, ba của ai? Tiếng Anh gọi bà nội, bà ngoại đều là grandmother.",
+      giai: "Your mother's mother is your grandmother!", giaiVi: "Mẹ của mẹ là bà ngoại.",
+      kyNang: "Quan hệ trong gia đình", neuSai: "Chọn mẹ là con mới nghe được nửa từ. Mở ảnh gia đình, chỉ từng người và hỏi: đây là mẹ của ai, ba của ai? Tiếng Anh gọi bà nội, bà ngoại bằng cùng một từ.",
     },
     {
       dang: "an-toan",
