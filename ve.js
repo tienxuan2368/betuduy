@@ -46,6 +46,16 @@ const VAT = {
   banh: (goc) => banh({ 45: 33, 90: 26, 180: 27 }[goc], goc > 120 ? 50 : 74, 48, -90, goc - 90),
   // cây có n con chim đậu, mỗi con một chỗ riêng
   caychim: (n) => `<rect x="43" y="78" width="14" height="21" rx="4" fill="#a8714f" stroke="#232a54" stroke-width="2"/><path d="M50 1C72 1 86 9 89 23C102 31 102 65 89 73C78 87 22 87 11 73C-2 65 -2 31 11 23C14 9 28 1 50 1z" fill="#b5e3a6" stroke="#232a54" stroke-width="2"/>` + [[4, 42], [36, 50], [68, 42], [19, 10], [52, 10]].slice(0, n).map(([x, y]) => mot("chim", x - 1, y, 31, 31)).join("").replaceAll("<image", `<image class="vat"`),
+  // cây chim có biển Đóm ghi số đếm được
+  caybien: (n, so) => `<g transform="translate(11 0) scale(.78)">${VAT.caychim(n)}</g><rect x="31" y="73" width="38" height="26" rx="5" fill="#fff" stroke="#232a54" stroke-width="2.500"/><text x="50" y="94" text-anchor="middle" font-size="24" font-weight="800" fill="#1f2a55">${so}</text>`,
+  // tim hoặc sao nhiều màu cho câu đổi tiêu chí
+  nhan: (k, m) => `<path d="${k === "tim" ? "M50 88C18 66 8 48 8 32 8 18 19 9 31 9c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 23 0 16-10 34-42 56z" : "M50 6L63 36 95 39 71 60 78 92 50 75 22 92 29 60 5 39 37 36z"}" fill="${MAU[m][0]}" stroke="#232a54" stroke-width="4" stroke-linejoin="round"/>${k === "tim" ? `<path d="M22 34q1-11 11-12" stroke="${MAU[m][1]}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<path d="M45 30l-5 12-12 2" stroke="${MAU[m][1]}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}`,
+  // đèn hoặc mũi tên kèm thẻ tên A, B, C giống thẻ trong hình
+  "co-the": (t, i) => `<g transform="translate(14 0) scale(.72)">${["phai", "trai", "xuong"].includes(t) ? oLenh(t) : mot("kho/" + t)}</g>${the(50, 86, i, 13)}`,
+  // con vật và vòng tròn phóng to dấu chân của nó
+  chan: (t, k) => mot(t, 0, 2, 62, 94) + `<circle cx="74" cy="66" r="24" fill="#fff" stroke="#232a54" stroke-width="2.500"/><g transform="translate(74 67) scale(1.5)" fill="#e8721c" stroke="#e8721c">${{ ga: DAU_NGON, tron: DAU_TRON, mang: DAU_MANG }[k]}</g>`,
+  // que dài hay ngắn, ghép với một đầu vợt
+  "cap-do": (dai, dau) => `<g stroke="#232a54" stroke-width="2.500"><rect x="8" y="${dai ? 3 : 32}" width="11" height="${dai ? 94 : 36}" rx="5" fill="#d9a04f"/></g>${dai ? [22, 41, 60, 79].map((y) => `<path d="M9 ${y}h9" stroke="#8a5a2b" stroke-width="2"/>`).join("") : '<path d="M9 50h9" stroke="#8a5a2b" stroke-width="2"/>'}<path d="M25 50h12M31 44v12" stroke="#232a54" stroke-width="3.500" stroke-linecap="round"/>${mot("kho/" + dau, 40, 21, 58, 58)}`,
   thiep: (c) => `<g transform="translate(2 6) scale(.64)">${thiep(c)}</g>`,
   hinh: (k) => ({ tron: `<circle cx="50" cy="50" r="40" fill="#8e6ad8" stroke="#232a54" stroke-width="3"/>${mat(46)}`, vuong: `<rect x="14" y="14" width="72" height="72" rx="3" fill="#8e6ad8" stroke="#232a54" stroke-width="3"/>${mat(46)}`, tamgiac: `<path d="M50 8L95 88H5z" fill="#8e6ad8" stroke="#232a54" stroke-width="3" stroke-linejoin="round"/>${mat(58)}` })[k],
   hop: (n) => {
@@ -89,7 +99,12 @@ const banh = (x, y, r, a, b) => {
 const thiep = (c) => `<g class="vat"><rect width="150" height="140" rx="16" fill="${{ heart: "#ffe1ec", star: "#dcecff", butterfly: "#dff5df" }[c]}" stroke="#1f2a55" stroke-width="4"/>${mot("kho/" + c, 26, 20, 98, 100)}</g>`;
 
 // dấu chân: ba ngón của gà, hoặc dấu chân tròn có bốn ngón
-const DAU_GA = `<g stroke="none"><path d="M0 11C-7 11-8 3-6-2H6C8 3 7 11 0 11z"/><ellipse cy="-7" rx="4" ry="6.500"/><ellipse cx="-7" cy="-4" rx="3.800" ry="6" transform="rotate(-28 -7 -4)"/><ellipse cx="7" cy="-4" rx="3.800" ry="6" transform="rotate(28 7 -4)"/></g>`, DAU_TRON = `<ellipse cy="5" rx="7.500" ry="6" stroke="none"/><g stroke="none"><circle cx="-8" cy="-4" r="3"/><circle cx="-3" cy="-8" r="3"/><circle cx="3" cy="-8" r="3"/><circle cx="8" cy="-4" r="3"/></g>`;
+// dấu chân vịt: ba ngón nối liền bằng màng
+const NGON = '<path d="M0 10L0-13M0 8L-10-8M0 8L10-8" fill="none" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>';
+const DAU_MANG = `<path d="M0 9L-10-8Q-5-7 0-13 5-7 10-8z" opacity=".75" stroke="none"/>${NGON}`, DAU_NGON = `${NGON}<path d="M0 10L0 15" stroke-width="3.600" stroke-linecap="round"/>`;
+const the = (x, y, i, r = 17) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1f2a55" stroke="#fff" stroke-width="${r / 6}"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-size="${r * 1.1}" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
+const oLenh = (l) => { const [u, v] = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1] }[l]; return `<rect x="6" y="6" width="88" height="88" rx="16" fill="#2f7fe0" stroke="#232a54" stroke-width="4"/>${muiTen(50 - u * 27, 50 - v * 27, 50 + u * 31, 50 + v * 31, "#fff", 11)}`; };
+const DAU_TRON = `<ellipse cy="5" rx="7.500" ry="6" stroke="none"/><g stroke="none"><circle cx="-8" cy="-4" r="3"/><circle cx="-3" cy="-8" r="3"/><circle cx="3" cy="-8" r="3"/><circle cx="8" cy="-4" r="3"/></g>`;
 // phố đêm: trời xanh thẫm, trăng, mặt đường sáng hơn để vật nổi rõ
 const dem = (w, h, dat, tr = w - 46) => `<rect width="${w}" height="${h}" rx="16" fill="#35458f"/><circle cx="${tr}" cy="34" r="20" fill="#ffe89a"/><g fill="#ffe89a">${[[30, 24], [120, 44], [214, 20], [330, 40], [436, 22]].filter(([x]) => Math.abs(x - tr) > 44 && x < w - 10).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g><path d="M0 ${dat}H${w}V${h - 16}a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#dfe6f7"/>`;
 const vuon = (w, h, dat) => `<rect width="${w}" height="${h}" rx="16" fill="#dff1ff"/><path d="M0 ${dat}H${w}V${h - 16}a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#bfe3a8"/>`;
@@ -101,7 +116,7 @@ const CANH = {
   // ba hàng dấu chân từ bạn Cún tới ba nơi; hàng thứ nhất là dấu chân gà màu cam. noi[i]: hàng i dẫn tới đích thứ mấy
   "dau-chan": (dich, noi) => {
     const y = (i) => 52 + i * 98, mau = ["#e8721c", "#8e6ad8", "#1f8f86"], diem = noi.map((d, i) => Array.from({ length: 12 }, (_, k) => { const t = k / 11, m = t * t * (3 - 2 * t), px = 166 + t * 322, py = y(i) + (y(d) - y(i)) * m + (d === i ? 15 * Math.sin(t * 9) : 0), v = 6 * t * (1 - t) * (y(d) - y(i)) + (d === i ? 135 * Math.cos(t * 9) : 0); return [px, py, (Math.atan2(v, 322) * 180) / Math.PI + 90]; }));
-    const t = diem.map((h, i) => h.filter(([x, y]) => !i || diem[0].every(([a, b]) => Math.hypot(a - x, b - y) > 34)).map(([x, y, g], k) => `<g transform="translate(${x.toFixed(1)} ${(y + (k % 2 ? 5 : -5)).toFixed(1)}) rotate(${g.toFixed(0)}) scale(1.3)" stroke="${mau[i]}" fill="${mau[i]}">${i ? DAU_TRON : DAU_GA}</g>`).join("")).join("");
+    const t = diem.map((h, i) => h.filter(([x, y]) => !i || diem[0].every(([a, b]) => Math.hypot(a - x, b - y) > 34)).map(([x, y, g], k) => `<g transform="translate(${x.toFixed(1)} ${(y + (k % 2 ? 5 : -5)).toFixed(1)}) rotate(${g.toFixed(0)}) scale(1.3)" stroke="${mau[i]}" fill="${mau[i]}">${i ? DAU_TRON : DAU_NGON}</g>`).join("")).join("");
     return svg("620 300", `<rect width="620" height="300" rx="16" fill="#f3f8e6"/>` + t + dich.map((d, i) => dat(VAT[d] ? d : "kho", 516, y(i) - 47, 94, VAT[d] ? [] : [d])).join("") + mot("kho/dog", 4, 78, 140, 140));
   },
   // hàng rào gỗ thủng một lỗ chữ nhật đứng
@@ -201,6 +216,24 @@ const CANH = {
     for (let h = 0; h < 3; h++) for (let c = 0; c < 4; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="${(h + c) % 2 ? "#f4f9ee" : "#e6f2dc"}" stroke="#9fb0c4" stroke-width="2.500"/>`;
     return svg("500 356", t + mot("soc", x0 + cot * o + 5, y0 + 4, 82, 84) + dich.map(([d, c, h]) => mot(VAT[d] ? d : "kho/" + d, x0 + c * o + 8, y0 + h * o + 8, 76, 76)).join("") + `<path class="duong-di" d="${p}" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>`);
   },
+  // Đóm treo đèn sai một chỗ: the[i] là vị trí mang thẻ A, B, C
+  "day-sai": (day, the3) => svg(`${day.length * 84 + 16} 168`, `<path d="M0 12H${day.length * 84 + 16}" stroke="#232a54" stroke-width="5"/>` + day.map((t, i) => dat2(t, 10 + i * 84, 12, 80)).join("") + the3.map((v, i) => the(50 + v * 84, 130, i, 22)).join("")),
+  // Đóm vẽ sai một mũi tên: the3[i] là mũi tên mang thẻ A, B, C; dung là lệnh đã sửa, đường đúng chỉ hiện khi đã trả lời
+  "ban-do-sai": (cot, lenh, the3, dung, dich) => {
+    const o = 92, x0 = 66, y0 = 122, H = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1] }; let t = "", x = cot, y = 0, p = `M${x0 + x * o + 46} ${y0 + 46}`;
+    lenh.forEach((l, i) => { const a = 250 - lenh.length * 44 + i * 88, k = the3.indexOf(i); t += `<g transform="translate(${a + 8} 2) scale(.72)">${oLenh(l)}</g>${k < 0 ? "" : the(a + 44, 92, k, 17)}`; });
+    dung.forEach((l) => { x += H[l][0]; y += H[l][1]; p += `L${x0 + x * o + 46} ${y0 + y * o + 46}`; });
+    for (let h = 0; h < 3; h++) for (let c = 0; c < 4; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="${(h + c) % 2 ? "#f4f9ee" : "#e6f2dc"}" stroke="#9fb0c4" stroke-width="2.500"/>`;
+    return svg("500 404", t + mot("soc", x0 + cot * o + 5, y0 + 4, 82, 84) + dat2(dich[0], x0 + dich[1] * o + 8, y0 + dich[2] * o + 8, 76) + `<path class="duong-di" d="${p}" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>`);
+  },
+  // bóng của lân rơi giữa ao, xa bờ
+  "bong-ao": () => svg("640 260", dem(640, 260, 150) + `<path d="M196 196c0-44 92-62 222-62s206 24 206 62-88 56-214 56-214-14-214-56z" fill="#4db4ee" stroke="#232a54" stroke-width="4"/><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"><path d="M270 176q16-8 32 0M300 226q16-8 32 0M540 214q14-7 28 0"/><path d="M372 220q42 18 84 0"/></g>` + dat2("ball-red", 372, 128, 84) + `<g transform="translate(190 42) scale(-1.800 1.800)">${VAT.kho("lion-dance")}</g>`),
+  // hai màu rồi hai hình: hàng trên ghép cùng màu, hàng dưới ghép cùng hình
+  "doi-luat": () => { const h = (y, a, b, nen) => `<rect x="4" y="${y}" width="412" height="122" rx="22" fill="${nen}"/><g transform="translate(40 ${y + 11})">${VAT.nhan(...a)}</g><path d="M164 ${y + 61}h90" stroke="#1f2a55" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/><g fill="#1f2a55"><circle cx="160" cy="${y + 61}" r="10"/><circle cx="258" cy="${y + 61}" r="10"/></g><g transform="translate(278 ${y + 11})">${b ? VAT.nhan(...b) : `<rect x="2" y="2" width="96" height="96" rx="16" fill="#fff" stroke="#1f2a55" stroke-width="4" stroke-dasharray="9 7"/><text x="50" y="70" text-anchor="middle" font-size="60" font-weight="800" fill="#1f2a55">?</text>`}</g>`; return svg("420 264", h(4, ["tim", "do"], ["sao", "do"], "#fde4e1") + h(138, ["tim", "xanh"], null, "#e0edfc")); },
+  // n bạn dê, Đóm mới chia cho co bạn, mỗi bạn một củ; bạn còn lại đĩa trống
+  "chia-thieu": (ten, qua, n, co) => svg(`${n * 142 + 10} 216`, Array.from({ length: n }, (_, i) => dat2(ten, 10 + i * 142, 0, 134) + `<ellipse cx="${77 + i * 142}" cy="180" rx="56" ry="26" fill="#fff" stroke="#232a54" stroke-width="3"/><ellipse cx="${77 + i * 142}" cy="179" rx="42" ry="17" fill="#e8f0f8"/>` + (i < co ? dat2(qua, 46 + i * 142, 138, 62) : "")).join("")),
+  // hàng dấu chân gà dẫn tới cái giỏ
+  "dau-la": () => svg("560 220", vuon(560, 220, 66) + Array.from({ length: 7 }, (_, i) => `<g transform="translate(${48 + i * 58} ${(i % 2 ? 168 : 122) + 4}) rotate(84) scale(2)" fill="#c2571a" stroke="#c2571a">${DAU_NGON}</g>`).join("") + mot("gio-chay", 430, 40, 130, 150)),
   // dây đèn lồng bị rèm che ở giữa: tổng, số đèn bên trái, số đèn bên phải. Trả lời xong thì rèm hé ra
   rem: (tong, a, b) => {
     const k = 84, x1 = 14 + a * k, w = 190, an = tong - a - b, den = (x) => mot("kho/round-lantern", x, 62, 80, 120);
@@ -226,7 +259,8 @@ const CANH = {
   },
   den: () => svg("220 240", `<rect x="100" y="170" width="20" height="70" fill="#59637a"/><rect x="55" y="6" width="110" height="176" rx="20" fill="#2b3246"/><circle cx="110" cy="54" r="38" fill="#e5484d"/><circle cx="110" cy="136" r="38" fill="#3e485f"/><g fill="#fff"><circle cx="110" cy="31" r="7"/><rect x="101" y="40" width="18" height="24" rx="6"/><rect x="102" y="60" width="7" height="22" rx="3"/><rect x="111" y="60" width="7" height="22" rx="3"/></g><g fill="#59637a"><circle cx="112" cy="114" r="7"/><path d="M104 123h15l3 18-7 2 8 20-8 3-9-20-9 19-7-3 10-24z"/></g>`),
 // Một em nhỏ (chính là bé) đứng chờ trên vỉa hè, trường ở bên kia đường; không vẽ bé bước xuống đường
-"via-he": () => svg("420 310", `<rect width="420" height="310" rx="16" fill="#dff1ff"/><rect y="78" width="420" height="34" fill="#a9d98a"/><rect y="108" width="420" height="10" fill="#e9dcc3"/><rect y="118" width="420" height="72" fill="#6f7a8d"/><g fill="#fff">${[0, 1, 2, 3, 4].map((i) => `<rect x="${176 + i * 26}" y="120" width="15" height="68"/>`).join("")}</g><rect y="190" width="420" height="120" rx="12" fill="#f1e4cb"/><path d="M0 190H420" stroke="#d3c19b" stroke-width="5"/>` + mot("kho/school", 176, 2, 116, 112) + anh("na.webp", 66, 198, 110, 108)),
+// vạch qua đường: các vạch trắng nằm dọc theo chiều xe chạy, xếp nối nhau từ lề này sang lề kia (người dùng sửa 01/01/2027)
+"via-he": () => svg("420 310", `<rect width="420" height="310" rx="16" fill="#dff1ff"/><rect y="78" width="420" height="34" fill="#a9d98a"/><rect y="108" width="420" height="10" fill="#e9dcc3"/><rect y="118" width="420" height="72" fill="#6f7a8d"/><g fill="#fff">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="172" y="${120.5 + i * 11.8}" width="124" height="6.800"/>`).join("")}</g><rect y="190" width="420" height="120" rx="12" fill="#f1e4cb"/><path d="M0 190H420" stroke="#d3c19b" stroke-width="5"/>` + mot("kho/school", 176, 2, 116, 112) + anh("na.webp", 66, 198, 110, 108)),
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
 export const canh = (ten, ...a) => CANH[ten](...a);

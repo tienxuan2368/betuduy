@@ -139,3 +139,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 @media (min-width:1700px) and (min-height:850px){#app{--z:1.3}.chuyen{zoom:var(--z)}.chuyen .tranh{width:min(100%,calc(32dvh*4/3))}.xong .tranh{width:min(100%,calc(24dvh*4/3))}}
 @media (min-width:2300px) and (min-height:1150px){#app{--z:1.6}.chuyen .tranh{width:min(100%,calc(27dvh*4/3))}.xong .tranh{width:min(100%,calc(20dvh*4/3))}}
 @media (prefers-reduced-motion:reduce){.dom-dom i,.bay,.manh.moi,.goi{animation:none}.goi{box-shadow:0 0 0 6px #f2ae1c}}
+
+/* câu mở "Ý của bạn": chọn gì cũng được, khung tím để bé biết khác câu đố */
+.nhan-y{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 12px;border-radius:99px;background:#8e6ad8;color:#fff;font-size:.9rem;vertical-align:middle}.nhan-y .bt{width:16px;height:16px}
+.tu-do .chon{border-color:#b79cec;background:#f8f4ff}
