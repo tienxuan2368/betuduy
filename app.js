@@ -119,7 +119,7 @@ async function noi(ds, cham = false) {
 const I = (d, t = "") => `<svg class="bt" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}`;
 const BT = {
   loa: I('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
-  rua: I('<g stroke="#1f2a55" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"><path d="M3.600 15.400L1.600 16.600" fill="none"/><g fill="#8ed36e"><rect x="5" y="14.600" width="3.300" height="4.200" rx="1.500"/><rect x="13" y="14.600" width="3.300" height="4.200" rx="1.500"/><path d="M16.400 15.600c1.200-.3 1.500-1.300 1.600-2.600a2.450 2.450 0 1 1 4.500 1.300c-.5 1.300-2.200 2.100-4.500 2.100z"/></g><path d="M3.200 15.700C3.200 9.700 6.400 6.400 10.500 6.400s7.300 3.300 7.300 9.300z" fill="#2fa982"/><path d="M8 15.400L7.300 11.600 10.500 9l3.200 2.600-.7 3.800M7.300 11.600L4.700 10.700M13.700 11.600l2.600-.9M10.500 9V6.600" fill="none" stroke="#d8f5e4"/></g><circle cx="20.700" cy="12.700" r=".75" fill="#1f2a55"/>'),
+  rua: '<img class="bt rua" src="hinh/nho/turtle.webp" alt="">',
   den: I('<path d="M12 3a6.500 6.500 0 0 0-3.800 11.800V17h7.600v-2.200A6.500 6.500 0 0 0 12 3z" fill="currentColor"/><path d="M9.500 20h5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>'),
   tiep: I('<path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
   lui: I('<path d="M20 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),

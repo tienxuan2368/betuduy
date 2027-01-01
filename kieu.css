@@ -155,12 +155,15 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 /* quầng sáng sau vật mà câu hỏi nói tới */
 .noi{animation:noi 1.6s ease-in-out 3}@keyframes noi{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.noi{animation:none}}
 /* Khung chung lúc làm đề: mọi màn cùng một cỡ nút, cùng một chỗ. Đổi cỡ thì chỉ đổi ở đây, rồi chạy do-nut.mjs */
-:root{--nha:68px;--loa:64px;--phu:54px;--cao-nut:56px;--rong-back:124px;--rong-vang:200px;--thanh:72px}
+:root{--nha:68px;--loa:64px;--rua:64px;--phu:54px;--cao-nut:56px;--rong-back:124px;--rong-vang:200px;--thanh:72px}
 @media (max-width:900px){:root{--rong-vang:180px}}
-@media (max-width:520px){:root{--nha:56px;--loa:58px;--phu:42px;--cao-nut:50px;--rong-back:80px;--rong-vang:132px;--thanh:62px}}
+/* iPad, máy tính bảng dọc và ngang: máy các bé hay dùng nhất, còn rộng nên nút to cho ngón tay nhỏ */
+@media (min-width:700px) and (min-height:620px) and (pointer:coarse),(min-width:700px) and (max-width:1100px) and (min-height:620px){:root{--nha:76px;--loa:80px;--rua:84px;--phu:68px;--cao-nut:64px;--rong-back:136px;--rong-vang:190px;--thanh:92px}}
+@media (max-width:520px){:root{--nha:56px;--loa:58px;--rua:52px;--phu:42px;--cao-nut:50px;--rong-back:80px;--rong-vang:132px;--thanh:62px}}
+@media (max-width:374px){:root{--rua:45px;--rong-vang:122px}}
 @media (max-width:350px){:root{--rong-back:52px;--rong-vang:112px}}
-@media (orientation:landscape) and (max-height:560px){:root{--nha:52px;--loa:50px;--phu:44px;--cao-nut:46px;--rong-back:104px;--rong-vang:150px;--thanh:52px}}
-.tron.ve-nha{width:var(--nha)!important;height:var(--nha)!important;align-self:start}.thanh .tron{width:var(--phu);height:var(--phu)}.thanh .tron.dam{width:var(--loa);height:var(--loa)}.thanh .cham .bt{width:72%;height:72%}
+@media (orientation:landscape) and (max-height:560px){:root{--nha:52px;--loa:50px;--rua:50px;--phu:44px;--cao-nut:46px;--rong-back:104px;--rong-vang:150px;--thanh:52px}}
+.tron.ve-nha{width:var(--nha)!important;height:var(--nha)!important;align-self:start}.thanh .tron{width:var(--phu);height:var(--phu)}.thanh .tron.dam{width:var(--loa);height:var(--loa)}.thanh .tron.cham{width:var(--rua);height:var(--rua);background:#ffe27a;border:3px solid #fff;box-shadow:0 0 0 2px #f2ae1c,0 3px 0 2px #f2ae1c}.thanh .tron.cham .bt{width:108%;height:108%;max-width:none;object-fit:contain;margin:0 -4%}.thanh .cham~[data-v=giup]{margin-inline:calc((var(--rua) - var(--phu))/2)}.thanh .tron.cham:active{transform:translateY(2px)}
 .back{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:var(--rong-back);height:var(--cao-nut);border-radius:99px;background:#fff;border:2px solid var(--vien);color:var(--muc);font-weight:800;font-size:1.05rem}.back .bt{width:24px;height:24px;flex:none}.back:hover{background:var(--muc);color:#fff}
 .di.start,.de-sau{width:var(--rong-vang);height:var(--cao-nut);min-width:0;min-height:0;padding:0;margin:0;font-size:1.25rem;letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center}.de-sau{letter-spacing:0;gap:8px}
 .cau .thanh,.thanh{grid-area:cuoi;min-height:0;height:var(--thanh);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;justify-content:normal}.thanh .phai{justify-self:end;display:flex}
@@ -181,3 +184,6 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .nhan-hang .loi-nhan:not(:empty)+.nut-so{display:none}.viec{margin-top:4px}
 @media (orientation:landscape) and (max-height:560px){.man-lam .xong{--tc:50dvh}.man-lam .xong .bong p{font-size:.82rem;line-height:1.3}.man-lam .xong .bong{padding:8px 12px}.man-lam .xong .hang .nhe{min-height:38px;padding:3px 12px;font-size:.85rem}.man-lam .xong{gap:6px 14px}}
 @media (max-width:350px){:root{--loa:52px;--phu:40px;--rong-back:48px;--rong-vang:108px}}
+p .bt.rua{width:1.9em;height:1.9em;object-fit:contain;vertical-align:middle;margin:-.4em .1em}
+@media (min-width:700px) and (min-height:620px) and (pointer:coarse),(min-width:700px) and (max-width:1100px) and (min-height:620px){.thanh .nut-nghe{gap:16px}.back,.de-sau{font-size:1.25rem}.tron.ve-nha .bt{width:46px;height:46px}.thanh .tron.dam .bt,.thanh .tron:not(.cham) .bt{width:36px;height:36px}}
+.cau header{min-width:0}.tien{min-width:0}@media (orientation:landscape) and (max-height:560px) and (max-width:760px){.cau header{gap:8px}.tien{gap:5px}.tien span{gap:2px}.tien .bt{width:15px;height:15px}.tien .day .bt{width:24px;height:24px;padding:4px}.diem-cau{padding:3px 6px 3px 4px;font-size:.9rem}.diem-cau .bt{width:16px;height:16px}}
