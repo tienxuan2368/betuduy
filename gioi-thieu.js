@@ -7,7 +7,6 @@ const NGUON = [
   ["Chương trình làm quen với tiếng Anh cho trẻ mẫu giáo, Thông tư 50/2020/TT-BGDĐT", "Chọn từ quen thuộc, số từ 1 đến 10 và câu ngắn vừa sức bé.", "https://luatvietnam.vn/giao-duc/thong-tu-50-2020-tt-bgddt-chuong-trinh-lam-quen-voi-tieng-anh-danh-cho-tre-em-mau-giao-200155-d1.html"],
   ["Luật Trật tự, an toàn giao thông đường bộ, Điều 30", "Trẻ dưới 7 tuổi qua đường phải có người lớn dẫn dắt.", "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-119240909105718285.htm"],
   ["Nghiên cứu của Fisher và cộng sự (2014) về trang trí lớp học và sự tập trung của trẻ mẫu giáo", "Lý do tranh trong câu hỏi đứng yên và ít chi tiết thừa. Áp dụng từ lớp học sang màn hình là suy luận của chúng tôi.", "https://pubmed.ncbi.nlm.nih.gov/24855019/"],
-  ["Trung tâm Bảo vệ Trẻ em Canada (MissingKids.ca)", "Dạy con khi bị lạc: đứng yên tại chỗ, gọi to ba mẹ, không đi theo ai.", "https://missingkids.ca/en/how-can-we-help/lost-child/prevention/"],
 ];
 export const LEVEL = [
   [1, "Trong phạm vi 5", "Nhìn kỹ rồi chọn, mỗi câu nghĩ một bước", "Có mấy quả táo?"],

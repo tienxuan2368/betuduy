@@ -209,7 +209,12 @@ const ganChuyen = () => $$("[data-ma]").forEach((b) => (b.onclick = () => choiDe
 
 // ---- trang chủ
 // Trang chủ chỉ gợi tò mò, không bày hết các đề: một ô tên, một nút Vào chơi (sang trang Chọn cấp độ), bức tranh bí mật và vài câu đố bóng đen
-const BI_MAT = [["den-ca", "Gió cuốn cái gì đi mất?"], ["cat", "Ai trốn dưới gầm bàn?"], ["gio-chay", "Cái gì mọc chân chạy thế?"]];
+const BI_MAT = [["den-ca", "Gió cuốn cái gì đi mất?"], ["cat", "Ai trốn dưới gầm bàn?"], ["gio-chay", "Cái gì mọc chân chạy thế?"],
+  ["snail", "Ai để lại vệt dài lấp lánh?"], ["okra", "Quả gì giấu ngôi sao bên trong?"], ["conical-hat", "Trời nắng, bà đội gì cho mát?"],
+  ["bee", "Ai thích hoa màu tím?"], ["treasure-chest", "Cáo đi tìm cái gì thế?"], ["broom", "Cái gì gom hết lá rơi?"]];
+// Mỗi lần ra trang chủ hiện 3 câu đố kế tiếp, hết 9 câu thì quay lại từ đầu; nhớ lượt trên máy để mở lại trang cũng thấy khác
+const KHOA_DO = "betuduy:do"; let luotDo = -1;
+const baDo = () => { if (luotDo < 0) { try { luotDo = (+localStorage.getItem(KHOA_DO) || 0) % 3; } catch { luotDo = 0; } } const k = luotDo * 3; luotDo = (luotDo + 1) % 3; try { localStorage.setItem(KHOA_DO, luotDo); } catch {} return BI_MAT.slice(k, k + 3); };
 let vuaLuu = false;
 function luuTen(t) { S.ten = t.trim().slice(0, 20); luu(); vuaLuu = !!S.ten; }
 // Gợi ý phần thưởng cho ba mẹ, từ nhỏ tới to
@@ -225,7 +230,7 @@ function trangChu() {
     <div class="rong hai-cot tren">${dangDo()}${daiQua()}</div>
     ${loiGioiThieu()}
     <div class="rong hai-cot">
-    <section class="rong muc"><header><div><h2>Bạn có đoán ra không?</h2><p>Câu trả lời nằm trong các đề đấy.</p></div></header><div class="bong-den">${BI_MAT.map(([h, c], i) => `<button data-di="kho" class="c${i}"><span><img src="hinh/nho/${h}.webp" alt=""></span><b>${c}</b></button>`).join("")}</div></section>
+    <section class="rong muc"><header><div><h2>Bạn có đoán ra không?</h2><p>Câu trả lời nằm trong các đề đấy.</p></div></header><div class="bong-den">${baDo().map(([h, c], i) => `<button data-di="kho" class="c${i}"><span><img src="hinh/nho/${h}.webp" alt=""></span><b>${c}</b></button>`).join("")}</div></section>
     ${gioiThieu(nhanh, BT, DANH_MUC.length, HINH_NHANH)}`);
   const o = $("#biet-danh"), giu = () => { if (o.value.trim() !== S.ten) { luuTen(o.value); return true; } }; // gõ tên rồi bấm nút khác luôn thì vẫn lưu
   o.onchange = () => { if (giu()) $(".chao h1").textContent = `Chào ${S.ten || "bạn"}!`; };
