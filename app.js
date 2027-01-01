@@ -218,7 +218,7 @@ function khung(muc, html) {
   const nut = ([m, ten, hinh]) => `<button ${m === "cach" ? `data-di="den" data-den="cach-choi"` : `data-di="${m}"`} ${m === muc ? `aria-current="page"` : ""}>${hinh}<span>${ten}</span></button>`;
   ve(`<header class="dau"><div class="rong"><button class="logo" data-di="nha" aria-label="Bé Tư Duy, trang chủ"><img src="hinh/bieu-tuong.png" alt=""><b>Bé <i>Tư Duy</i></b></button><nav aria-label="Menu">${MUC.map(nut).join("")}</nav>${muc === "nha" || muc === "kho" ? `<button class="nut-nhac" aria-pressed="${S.nhac}" aria-label="Nhạc">${BT.nhac}<span>Nhạc</span></button>` : ""}</div></header><div class="vuon" aria-hidden="true">${[["cay", "hoa", "kho/snail"], ["cay", "kho/ladybug", "hoa"]].map((h, i) => `<div class="v${i}">${h.map((x) => `<img src="hinh/${x.startsWith("kho/") ? x.replace("kho/", "nho/") : x}.webp" alt="" loading="lazy">`).join("")}<i></i><i></i><i></i></div>`).join("")}</div>${html}${chanTrang()}`, "trang");
   choNhac = muc === "nha" || muc === "kho";
-  if (choNhac) sanHinh(["hinh/dom-vui.webp", ...XE.map((x) => `hinh/nho/${x}.webp`), ...(muc === "kho" ? DANH_MUC.filter((d) => d.cap === de.cap).map((d) => `hinh/${d.tranh}`) : [])]);
+  if (choNhac) sanHinh(["hinh/dom-vui.webp", ...XE.map((x) => `hinh/nho/${x}.webp`), ...(muc === "kho" ? DANH_MUC.filter((d) => d.cap === de.cap).slice(0, 10).map((d) => `hinh/${d.tranh}`) : [])]);
   const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { if (!S.nhac || chay) S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
   $$("[data-di]").forEach((e) => (e.onclick = () => DI[e.dataset.di](e)));
 }
@@ -334,7 +334,7 @@ const NUT_LOA = `<button class="tron dam" data-v="nghe" aria-label="Nghe lại">
 const thanh = (giua, phai) => `<footer class="thanh">${NUT_BACK}<div class="nut-nghe">${giua}</div><div class="phai">${phai}</div></footer>`;
 const manLam = (trong, phai) => `${domDom()}<section class="man-lam"><header>${NUT_NHA}</header><div class="giua">${trong}</div>${thanh(NUT_LOA, phai)}</section>`;
 const ganVe = () => { $("[data-v=nha]").onclick = trangChu; $("[data-v=back]").onclick = () => chonDe(de.cap, true); };
-const diemEn = (n) => `${n} Star${n === 1 ? "" : "s"}`, saoSo = (n) => `<span class="so-sao" role="img" aria-label="${n} ngôi sao">${BT.sao}${n}</span>`; // chữ trong bóng nói của Đóm là tiếng Anh, chỉ dòng dịch nhỏ là tiếng Việt
+const diemEn = (n) => `<span class="lien">${n} Star${n === 1 ? "" : "s"}</span>`, saoSo = (n) => `<span class="so-sao" role="img" aria-label="${n} ngôi sao">${BT.sao}${n}</span>`; // chữ trong bóng nói của Đóm là tiếng Anh, chỉ dòng dịch nhỏ là tiếng Việt
 const nutVang = (tiep) => `<button class="di start" data-v="di" lang="en">${tiep ? "CONTINUE" : "START"}</button>`, chiNut = (tiep) => `<p class="chi-nut" lang="en">${(tiep ? LOI_TIEP : LOI_BAT).replace(/Start|Continue/, (x) => `<b>${x.toUpperCase()}</b>`)}</p>`;
 
 // ---- màn chuyển chặng

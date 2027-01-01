@@ -141,7 +141,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.dom-dom i,.bay,.manh.moi,.goi,.ca-tranh{animation:none}.goi{box-shadow:0 0 0 4px #f2ae1c}}
 
 /* câu mở "Ý của bạn": chọn gì cũng được, khung tím để bé biết khác câu đố */
-.nhan-y{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 12px;border-radius:99px;background:#8e6ad8;color:#fff;font-size:.9rem;vertical-align:middle}.nhan-y .bt{width:16px;height:16px}
+.nhan-y{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;background:#8e6ad8;color:#fff;font-size:.9rem;vertical-align:middle}.nhan-y .bt{width:16px;height:16px}
 .tu-do .chon{border-color:#b79cec;background:#f8f4ff}
 /* nút về trang chủ to, rõ; nút đọc chậm có bạn rùa ở chính giữa */
 .tron.ve-nha{width:68px;height:68px;background:#2f7fe0;color:#fff;border:3px solid #fff;box-shadow:0 3px 0 #1c5bab,0 0 0 2px #2f7fe0}.tron.ve-nha .bt{width:38px;height:38px}
