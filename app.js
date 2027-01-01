@@ -269,7 +269,7 @@ function trangChu() {
       ${hanhTrinh(xongChang(lam))}</div></section>
     ${luuDuoc ? "" : `<p class="rong bao" role="alert">Trình duyệt không cho lưu. Kết quả sẽ mất khi đóng trang; ba mẹ hãy tắt chế độ ẩn danh.</p>`}
     <div class="rong hai-cot tren">${dangDo()}${daiQua()}</div>
-    ${loiGioiThieu()}
+    ${loiGioiThieu(DANH_MUC.length)}
     <div class="rong hai-cot">
     <section class="rong muc"><header><div><h2>Bạn có đoán ra không?</h2><p>Câu trả lời nằm trong các đề đấy.</p></div></header><div class="bong-den">${baDo().map(([h, c], i) => `<button data-di="kho" class="c${i}"><span><img src="hinh/nho/${h}.webp" alt=""></span><b>${c}</b></button>`).join("")}</div></section>
     ${gioiThieu(nhanh, BT, DANH_MUC.length, HINH_NHANH)}`);
@@ -305,13 +305,15 @@ function cuaSo(ten, html, lop = "", lui = null) { // lui: chỉ khi xem một đ
 // Năm ô Level, bấm vào ô nào thì mở cửa sổ có mọi đề của Level đó. Càng lên Level, bé càng đi xa: xe đạp, xe buýt, tàu hoả, thuyền, máy bay
 const XE = ["bicycle", "bus", "train", "boat", "airplane"];
 const oLevel = () => `<div class="hang-the nam o-level" role="group" aria-label="Chọn cấp độ">${LEVEL.map(([n, , t], i) => { const c = DANH_MUC.filter((d) => d.cap === +n), x = c.filter((d) => xongDe(d.ma)).length; return `<button class="the-goc l${n}" data-cap="${n}"><span><img src="hinh/nho/${XE[i]}.webp" alt=""></span><b>Level ${n}</b><small>${t}</small><em>${c.length ? `${c.length} đề, xong ${x}` : "Sắp có"}</em></button>`; }).join("")}</div>`;
+// Ô cuối lưới đề: cho biết cấp độ này còn được thêm đề. Không phải nút, không bấm được
+const conNua = (loi) => `<div class="the-moi"><span><i>?</i><img src="hinh/dom-vui.webp" alt=""><i>?</i></span><b>Còn nhiều đề nữa!</b><p>${loi}</p></div>`;
 const sapCo = (cap) => `<div class="sap-co"><img src="hinh/dom-vui.webp" alt=""><b>Cấp độ ${cap} sắp đến</b><p>Đóm đang chuẩn bị đề cho cấp độ này. Bạn chơi cấp độ khác trước nhé!</p></div>`;
 
 // Lọc đề trong cửa sổ Level: đề đang làm lại thì tính là Đang làm. Nhớ lựa chọn tới khi rời trang
 const LOC = [["tat", "Tất cả", () => true], ["moi", "Chưa làm", (d) => !S.bai[d.ma]?.tl.length && !xongDe(d.ma)], ["dang", "Đang làm", (d) => S.bai[d.ma]?.tl.length > 0 && !S.bai[d.ma].xong], ["xong", "Đã xong", (d) => xongDe(d.ma) && !(S.bai[d.ma]?.tl.length > 0 && !S.bai[d.ma].xong)]];
 let locDe = "tat";
 function luoiLoc(ds) {
-  const v = () => { $$("[data-loc]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.loc === locDe)); const co = ds.filter(LOC.find((l) => l[0] === locDe)[2]); $(".cua-so .luoi-chuyen").innerHTML = co.length ? co.map(theChuyen).join("") : `<p class="khong-de">Không có đề nào ở mục này.</p>`; ganChuyen(); };
+  const v = () => { $$("[data-loc]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.loc === locDe)); const co = ds.filter(LOC.find((l) => l[0] === locDe)[2]); $(".cua-so .luoi-chuyen").innerHTML = (co.length ? co.map(theChuyen).join("") : `<p class="khong-de">Không có đề nào ở mục này.</p>`) + (["tat", "moi"].includes(locDe) ? conNua("Đề mới được bổ sung hàng tuần.<br>Bạn nhớ ghé lại nhé!") : ""); ganChuyen(); };
   $$("[data-loc]").forEach((b) => (b.onclick = () => { locDe = b.dataset.loc; v(); })); v();
 }
 
@@ -558,7 +560,7 @@ function baMe(mo) {
   $$("[data-n]").forEach((b) => (b.onclick = () => { const y = scrollY; baMe({ n: b.dataset.n }); scrollTo(0, y); $(`[data-n=${b.dataset.n}]`).focus({ preventScroll: true }); }));
   $$("[data-ngay]").forEach((e) => (e.ontoggle = async () => { if (!e.open || e.dataset.xong) return; e.dataset.xong = 1; try { $(".trong", e).innerHTML = await moNgay(cacNgay[e.dataset.ngay]); } catch { delete e.dataset.xong; $(".trong", e).innerHTML = "<p>Chưa tải được. Ba mẹ kiểm tra mạng, đóng lại rồi mở ra nhé.</p>"; } }));
   const xoaDe = (d) => { if (confirm(`Xoá mọi kết quả Level ${d.cap}, Đề ${d.so}? Lần làm tới sẽ được tính là lần 1.`)) { delete S.bai[d.ma]; luu(); baMe({ n: muc }); } };
-  const luoiDe = (c) => { const k = ds.filter((d) => d.cap === c); cuaSo(`Level ${c}`, k.length ? `<div class="luoi-chuyen">${k.map(theBm).join("")}</div>` : sapCo(c), `l${c}`); $$("[data-xem]").forEach((b) => (b.onclick = () => motDe(ds.find((d) => d.ma === b.dataset.xem)))); };
+  const luoiDe = (c) => { const k = ds.filter((d) => d.cap === c); cuaSo(`Level ${c}`, k.length ? `<div class="luoi-chuyen">${k.map(theBm).join("")}${conNua("Đề mới được bổ sung hàng tuần.")}</div>` : sapCo(c), `l${c}`); $$("[data-xem]").forEach((b) => (b.onclick = () => motDe(ds.find((d) => d.ma === b.dataset.xem)))); };
   const motDe = async (d) => {
     const ten = `Đề ${d.so}. <span lang="en">${d.ten}</span>`, lui = () => luoiDe(d.cap); let h = cuaSo(ten, "<p>Đang mở...</p>", `l${d.cap}`, lui);
     try {
