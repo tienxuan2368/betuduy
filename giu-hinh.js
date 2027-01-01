@@ -1,5 +1,5 @@
 // Giữ hình trên máy để lần sau mở nhanh. Chỉ giữ hình của chính trang này; mã và giọng đọc luôn lấy theo cách thường để không bị cũ.
-const KHO = "hinh-3";
+const KHO = "hinh-4";
 addEventListener("install", () => skipWaiting());
 addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== KHO).map((x) => caches.delete(x)))).then(() => clients.claim())));
 addEventListener("fetch", (e) => {

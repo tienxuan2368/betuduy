@@ -1,6 +1,6 @@
 // ĐỀ 02. Chỉ sửa nội dung ở đây; sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-02", so: "02", ten: "Rabbit's Birthday", tenVi: "Sinh nhật Thỏ", muc: "co-ban", cap: 2, ban: 3, truyen: "sinh-nhat",
+  ma: "de-02", ten: "Rabbit's Birthday", tenVi: "Sinh nhật Thỏ", muc: "co-ban", cap: 2, ban: 3, truyen: "sinh-nhat",
   tranh: "canh-sinh-nhat.webp",
   nhiemVu: { en: "Say thank you to someone today!", vi: "Nói cảm ơn một người đã giúp bạn hôm nay." },
   chaoVi: "Suỵt! Hôm nay là sinh nhật bạn Thỏ. Chúng mình làm tiệc bất ngờ nhé!",
@@ -15,7 +15,6 @@ export default {
     {
       dang: "vi-tri",
       en: "Someone is hiding under the table. Who is it?", vi: "Có bạn đang trốn dưới gầm bàn. Bạn nào thế nhỉ?",
-      goiHinh: ["kho/table", "xuong", "kinh", "hoi"],
       hinh: ["duoi-ban", "mouse", "cat", "teddy-bear"],
       chon: [{ anh: "kho/mouse.webp", en: "mouse" }, { anh: "kho/teddy-bear.webp", en: "teddy bear" }, { anh: "kho/cat.webp", en: "cat" }], dung: 2,
       goiY: "Look below the table.", goiYVi: "Under là ở dưới. Bạn nhìn xuống gầm bàn nhé.",
@@ -25,7 +24,6 @@ export default {
     {
       dang: "ghep-doi",
       en: "Match the balloons by color. Which one has no friend?", vi: "Cùng màu là bạn của nhau. Quả bóng bay nào không có bạn?",
-      goiHinh: ["doi", "dung", "le", "hoi"],
       hinh: ["cum", "balloon-red", "balloon-blue", "balloon-yellow", "balloon-red", "balloon-blue"],
       chon: [{ anh: "kho/balloon-red.webp", en: "red" }, { anh: "kho/balloon-yellow.webp", en: "yellow" }, { anh: "kho/balloon-blue.webp", en: "blue" }], dung: 1,
       goiY: "Red and red are friends.", goiYVi: "Hai quả đỏ là một đôi. Bạn tìm tiếp các đôi khác nhé.",
@@ -35,7 +33,6 @@ export default {
     {
       dang: "ghep-manh",
       en: "Which piece makes the cake round again?", vi: "Ghép miếng nào vào thì bánh lại tròn?",
-      goiHinh: ["khuyet", "cong", "hoi", "bang", "tron"],
       hinh: ["banh-khuyet", 90],
       chon: [{ ve: ["banh", 45], en: "small piece" }, { ve: ["banh", 180], en: "big piece" }, { ve: ["banh", 90], en: "medium piece" }], dung: 2, oTo: true,
       goiY: "Look at the empty space.", goiYVi: "Bạn nhìn kỹ chỗ trống trên bánh nhé.",
@@ -45,7 +42,6 @@ export default {
     {
       dang: "doi-tieu-chi",
       en: "Top row, same color. Bottom row, same shape! Which one fits?", vi: "Hàng trên ghép cùng màu. Hàng dưới đổi luật, ghép cùng hình nhé! Hình nào đúng?",
-      goiHinh: ["cungmau", "sai", "cunghinh", "dung"],
       hinh: ["doi-luat"],
       chon: [{ ve: ["nhan", "tim", "vang"], en: "yellow heart" }, { ve: ["nhan", "sao", "xanh"], en: "blue star" }, { ve: ["nhan", "sao", "do"], en: "red star" }], dung: 0,
       goiY: "Same shape! Any color is okay.", goiYVi: "Bạn quên màu đi, chỉ nhìn hình thôi nhé.",
@@ -55,7 +51,6 @@ export default {
     {
       dang: "lop-chong",
       en: "Which card covers the other two?", vi: "Tấm thiệp nào che lên hai tấm kia?",
-      goiHinh: ["trencung", "hoi"],
       hinh: ["chong-thiep", "star", "butterfly", "heart"],
       chon: [{ ve: ["thiep", "star"], en: "star" }, { ve: ["thiep", "heart"], en: "heart" }, { ve: ["thiep", "butterfly"], en: "butterfly" }], dung: 1,
       goiY: "Which card can you see completely?", goiYVi: "Bạn tìm tấm thiệp không bị che chỗ nào.",
@@ -65,7 +60,6 @@ export default {
     {
       dang: "dem-loc",
       en: "Look at both trays. How many strawberries?", vi: "Bạn nhìn cả hai khay. Có tất cả mấy quả dâu?",
-      goiHinh: ["kinh", "kho/strawberry", "so", "hoi"],
       hinh: ["hai-khay", "strawberry", ["strawberry", "orange", "strawberry", "strawberry"], ["orange", "strawberry", "strawberry", "orange"]],
       chon: [{ so: 5 }, { so: 3 }, { so: 8 }], dung: 0,
       goiY: "Count only the strawberries.", goiYVi: "Bạn chỉ đếm dâu thôi, đếm hết khay này rồi sang khay kia.",
@@ -75,7 +69,6 @@ export default {
     {
       dang: "bot",
       en: "There are 7 cookies. Bear eats 2. How many are left?", vi: "Có 7 cái bánh quy. Gấu ăn vụng 2 cái. Còn lại mấy cái?",
-      goiHinh: ["n7", "kho/cookie", "tru", "n2", "bang", "hoi"],
       hinh: ["an-banh", 7, 2, true],
       chon: [{ so: 2 }, { so: 7 }, { so: 5 }], dung: 2,
       goiY: "Count the cookies on the plate.", goiYVi: "Bạn đếm những cái bánh còn trên đĩa nhé.",
@@ -85,7 +78,6 @@ export default {
     {
       dang: "sua-quy-luat", lamThay: true,
       en: "Firefly made a mistake! Which lantern is wrong?", vi: "Đóm treo nhầm một chiếc đèn rồi! Bạn tìm giúp xem chiếc nào sai nhé?",
-      goiHinh: ["kho/star-lantern", "kho/round-lantern", "timsai"],
       hinh: ["day-sai", ["star-lantern", "round-lantern", "round-lantern", "star-lantern", "round-lantern", "round-lantern", "star-lantern", "star-lantern", "round-lantern"], [5, 6, 7]],
       chon: [{ ve: ["co-the", "round-lantern", 0], en: "lantern A" }, { ve: ["co-the", "star-lantern", 1], en: "lantern B" }, { ve: ["co-the", "star-lantern", 2], en: "lantern C" }], dung: 2,
       goiY: "Star, round, round. Say it again.", goiYVi: "Bạn đọc theo nhịp: sao, tròn, tròn. Đọc tới đâu thấy lạc nhịp?",
@@ -95,8 +87,7 @@ export default {
     {
       dang: "lan-duong",
       en: "Which balloon is tied to the gift box?", vi: "Dây của quả bóng nào dẫn tới hộp quà?",
-      goiHinh: ["kho/box-closed", "day", "hoi"],
-      hinh: ["day-bong", ["balloon-red", "balloon-yellow", "balloon-green"], ["bicycle", "chair", "box-closed"], [1, 2, 0]],
+      hinh: ["day-bong", ["balloon-red", "balloon-yellow", "balloon-green"], ["bicycle", "chair", "box-closed"], [1, 2, 0]], noi: ["kho/box-closed"],
       chon: [{ anh: "kho/balloon-red.webp", en: "red" }, { anh: "kho/balloon-yellow.webp", en: "yellow" }, { anh: "kho/balloon-green.webp", en: "green" }], dung: 1,
       goiY: "Start at the gift box. Go up the string.", goiYVi: "Bạn đặt ngón tay ở hộp quà rồi lần ngược lên theo sợi dây.",
       giai: "Yellow! Its string goes to the gift box.", giaiVi: "Dây của bóng vàng tới hộp quà, của bóng đỏ tới cái ghế, của bóng xanh tới xe đạp.",
@@ -105,7 +96,6 @@ export default {
     {
       dang: "thu-tu",
       en: "They bring gifts to Rabbit. Who is second in line?", vi: "Các bạn xếp hàng tặng quà Thỏ. Ai đứng thứ hai?",
-      goiHinh: ["n3", "v2", "n1", "muiten", "kho/rabbit"],
       hinh: ["xep-hang", "duck", "frog", "cat", "turtle"],
       thu: 2, chon: [{ anh: "kho/frog.webp", en: "frog" }, { anh: "kho/cat.webp", en: "cat" }, { anh: "kho/duck.webp", en: "duck" }], dung: 0,
       goiY: "Duck is first.", goiYVi: "Vịt đứng sát Thỏ nên là thứ nhất. Vậy ai là thứ hai?",
@@ -115,7 +105,6 @@ export default {
     {
       dang: "trinh-tu",
       en: "You want to eat cake. What do you do first?", vi: "Bạn muốn ăn bánh kem. Bạn làm gì trước?",
-      goiHinh: ["v1", "hoi", "muiten", "n2", "kho/cake"],
       hinh: ["ban-banh"],
       chon: [{ anh: "kho/wash-hands.webp", en: "Wash my hands." }, { anh: "kho/kite.webp", en: "Fly my kite." }, { anh: "kho/wear-helmet.webp", en: "Put on a helmet." }], dung: 0, docChon: true,
       goiY: "What do you do before eating?", goiYVi: "Bạn nhớ xem trước khi ăn mình thường làm gì nhé.",
@@ -125,7 +114,6 @@ export default {
     {
       dang: "chao-hoi",
       en: "Rabbit gives you some cake. What do you say?", vi: "Thỏ mời bạn ăn bánh kem. Bạn nói gì với Thỏ?",
-      goiHinh: ["kho/cake", "muiten", "be", "noi", "hoi"],
       hinh: ["moi-banh"],
       chon: [{ anh: "noi-goodnight.webp", en: "Good night!" }, { anh: "kho/say-thank-you.webp", en: "Thank you!" }, { anh: "kho/say-sorry.webp", en: "I'm sorry!" }], dung: 1, docChon: true,
       goiY: "Rabbit is kind to you.", goiYVi: "Thỏ tốt bụng với bạn. Bạn nghĩ xem nên nói gì nhé.",

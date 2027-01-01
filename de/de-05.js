@@ -1,6 +1,6 @@
 // ĐỀ 05. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-05", so: "05", ten: "Bees, Crabs and a Cookie Moon", tenVi: "Ong, cua và vầng trăng bánh quy", muc: "co-ban", cap: 1, ban: 1, truyen: "ong-cua-trang",
+  ma: "de-05", ten: "Bees, Crabs and a Cookie Moon", tenVi: "Ong, cua và vầng trăng bánh quy", muc: "co-ban", cap: 1, ban: 1, truyen: "ong-cua-trang",
   tranh: "canh-ong-cua.webp",
   nhiemVu: { en: "Find three round things at home!", vi: "Tìm 3 đồ vật hình tròn trong nhà và chỉ cho ba mẹ xem." },
   chaoVi: "Hôm nay mình bay đi khắp nơi, từ vườn hoa ra tận bãi biển. Bạn đi cùng nhé!",
@@ -50,7 +50,6 @@ export default {
     {
       dang: "ghep-doi", chuDe: "trời mưa", lamThay: true,
       en: "Firefly mixed up the boots! Which two are not the same?", vi: "Đóm xếp ủng đi mưa bị lẫn rồi! Bạn tìm giúp đôi nào sai nhé?",
-      goiHinh: ["doi", "timsai"],
       chon: [{ ve: ["ung", "soc", "cham"], en: "stripes and dots" }, { ve: ["ung", "sao", "sao"], en: "two stars" }, { ve: ["ung", "hoa", "hoa"], en: "two flowers" }], dung: 0,
       goiY: "A pair looks the same.", goiYVi: "Một đôi thì hai chiếc phải giống nhau.",
       giai: "Stripes and dots do not match. Thank you!", giaiVi: "Một chiếc sọc, một chiếc chấm thì không thành đôi. Cảm ơn bạn đã sửa giúp Đóm!",
@@ -59,7 +58,7 @@ export default {
     {
       dang: "lan-duong", chuDe: "tàu hoả",
       en: "Follow the track. Where does the train stop?", vi: "Bạn lần theo đường ray nhé. Tàu sẽ dừng ở nhà ga nào?",
-      hinh: ["ray-tau", ["vang", "do", "la"], [1, 0, 2], 0],
+      hinh: ["ray-tau", ["vang", "do", "la"], [1, 0, 2], 0], noi: ["kho/train"],
       chon: [{ ve: ["nhaga", "la"], en: "green station" }, { ve: ["nhaga", "do"], en: "red station" }, { ve: ["nhaga", "vang"], en: "yellow station" }], dung: 1,
       goiY: "Put your finger on the train.", goiYVi: "Bạn đặt ngón tay vào đoàn tàu rồi đi theo ray của nó.",
       giai: "The train stops at the red station!", giaiVi: "Ray của tàu chạy chéo xuống nhà ga mái đỏ.",

@@ -1,7 +1,7 @@
 // ĐỀ 03. Chỉ sửa nội dung ở đây; sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 // Cốt truyện: chiếc giỏ tre của bà mọc chân chạy mất. Cún lần theo dấu chân, nhặt lông vàng, rồi lật giỏ ra: ba gà con chơi trốn tìm.
 export default {
-  ma: "de-03", so: "03", ten: "The Running Basket", tenVi: "Chiếc giỏ biết chạy", muc: "co-ban", cap: 1, ban: 2, truyen: "vuon-ba",
+  ma: "de-03", ten: "The Running Basket", tenVi: "Chiếc giỏ biết chạy", muc: "co-ban", cap: 1, ban: 2, truyen: "vuon-ba",
   tranh: "canh-vuon-ba.webp",
   nhiemVu: { en: "Find three yellow things at home!", vi: "Tìm 3 đồ vật màu vàng trong nhà và chỉ cho ba mẹ xem." },
   chaoVi: "Giỏ của bà mọc chân chạy mất rồi! Chúng mình đuổi theo nhé!",

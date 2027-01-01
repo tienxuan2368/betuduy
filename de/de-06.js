@@ -1,6 +1,6 @@
 // ĐỀ 06. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-06", so: "06", ten: "Ants, Fire Trucks and a Singing Leaf", tenVi: "Kiến, xe cứu hoả và chiếc lá biết hát", muc: "co-ban", cap: 2, ban: 1, truyen: "kien-xe-la",
+  ma: "de-06", ten: "Ants, Fire Trucks and a Singing Leaf", tenVi: "Kiến, xe cứu hoả và chiếc lá biết hát", muc: "co-ban", cap: 2, ban: 1, truyen: "kien-xe-la",
   tranh: "canh-kien-ech.webp",
   nhiemVu: { en: "Put your shoes in a neat line!", vi: "Xếp giày dép của cả nhà thành một hàng ngay ngắn, đếm xem có mấy đôi." },
   chaoVi: "Nghe kìa, có tiếng hát vang từ đâu đó! Mình vừa bay vừa tìm nhé!",
@@ -15,7 +15,6 @@ export default {
     {
       dang: "nhan-hinh", chuDe: "gói bánh chưng Tết",
       en: "This Tet cake is square. Which frame fits?", vi: "Bánh chưng ngày Tết hình vuông. Gói bánh thì dùng khuôn nào?",
-      goiHinh: ["kho/banh-chung", "bang", "hoi"],
       hinh: ["mot", "kho/banh-chung"],
       chon: [{ ve: ["khuon", "vuong"], en: "square frame" }, { ve: ["khuon", "chunhat"], en: "long frame" }, { ve: ["khuon", "tron"], en: "round frame" }], dung: 0,
       goiY: "Look at the four sides.", goiYVi: "Bốn cạnh bánh dài bằng nhau. Khuôn cũng phải thế.",
@@ -25,7 +24,6 @@ export default {
     {
       dang: "vi-tri", chuDe: "bệnh viện",
       en: "Look at the hospital bed. Find the thing under it!", vi: "Bạn nhìn giường bệnh nhé. Dưới gầm giường có gì?",
-      goiHinh: ["kho/hospital-bed", "xuong", "hoi"],
       hinh: ["xep", 620, 290, "san", ["hospital-bed", 40, 10, 330], ["teddy-bear", 192, 46, 96], ["svg", '<g fill="#a9c6dd" stroke="#232a54" stroke-width="3"><rect x="430" y="150" width="120" height="112" rx="8"/><path d="M430 204h120"/></g><circle cx="490" cy="178" r="5" fill="#232a54"/><circle cx="490" cy="232" r="5" fill="#232a54"/>'], ["water-bottle", 444, 58, 94], ["slippers", 168, 204, 84]],
       chon: [{ anh: "kho/teddy-bear.webp", en: "teddy bear" }, { anh: "kho/water-bottle.webp", en: "water bottle" }, { anh: "kho/slippers.webp", en: "slippers" }], dung: 2,
       goiY: "Look near the floor.", goiYVi: "Bạn nhìn sát mặt sàn nhé.",
@@ -35,7 +33,6 @@ export default {
     {
       dang: "thu-tu", chuDe: "đàn kiến", thu: 3,
       en: "The ants go home. What does the third one carry?", vi: "Đàn kiến đi về tổ. Bạn kiến thứ ba mang gì?",
-      goiHinh: ["n1", "n2", "v3", "hoi"],
       hinh: ["dan-kien", ["me", "gao", "la", "vun", "canhhoa"]],
       chon: [{ ve: ["mon", "gao"], en: "grain of rice" }, { ve: ["mon", "la"], en: "leaf" }, { ve: ["mon", "vun"], en: "crumb" }], dung: 1,
       goiY: "Start at the door of the nest.", goiYVi: "Bạn đếm từ bạn kiến gần cửa tổ nhất nhé.",
@@ -45,7 +42,6 @@ export default {
     {
       dang: "bot", chuDe: "trạm cứu hoả",
       en: "Seven fire trucks. Two drive away. How many stay?", vi: "Có bảy xe cứu hoả, hai xe chạy đi. Còn lại mấy xe?",
-      goiHinh: ["n7", "kho/fire-truck", "tru", "n2", "bang", "hoi"],
       hinh: ["roi-di", "fire-truck", 7, 2],
       chon: [{ so: 2 }, { so: 5 }, { so: 7 }], dung: 1,
       goiY: "Count the trucks inside.", goiYVi: "Bạn đếm những xe còn đỗ trong sân.",
@@ -55,7 +51,6 @@ export default {
     {
       dang: "dem-loc", chuDe: "vườn rau",
       en: "Count the orange carrots still in the ground!", vi: "Còn mấy củ cà rốt ở dưới đất?",
-      goiHinh: ["kho/carrot-plant", "xuong", "so", "hoi"],
       hinh: ["xep", 840, 320, "dat", ["carrot", 10, 3, 80], ["carrot", 62, 3, 80], ["basket", 22, 40, 104], ["carrot-plant", 150, 96, 156], ["carrot-plant", 258, 96, 156], ["white-radish", 366, 96, 156], ["carrot-plant", 474, 96, 156], ["carrot-plant", 582, 96, 156], ["tomato-plant", 704, 2, 136]],
       demTen: ["carrot-plant"],
       chon: [{ so: 4 }, { so: 5 }, { so: 6 }], dung: 0,
@@ -66,7 +61,6 @@ export default {
     {
       dang: "sua-quy-luat", chuDe: "áo dài Tết", lamThay: true,
       en: "Firefly copied the top row. Which one is wrong?", vi: "Đóm xếp hình thêu áo dài theo hàng trên mà bị nhầm. Hình nào sai?",
-      goiHinh: ["bang", "timsai"],
       hinh: ["hai-dai", ["butterfly", "lotus", "la"], ["butterfly", "lotus", "star"]],
       chon: [{ ve: ["cothe2", "butterfly", 0], en: "butterfly" }, { ve: ["cothe2", "lotus", 1], en: "lotus" }, { ve: ["cothe2", "star", 2], en: "star" }], dung: 2,
       goiY: "Look up, then look down.", goiYVi: "Bạn so từng hình ở dưới với hình ngay phía trên nó.",
@@ -76,8 +70,7 @@ export default {
     {
       dang: "theo-mui-ten", chuDe: "ao sen",
       en: "Frog follows the arrows. Who is waiting there?", vi: "Ếch nhảy theo các mũi tên. Ai đang đợi ở đó?",
-      goiHinh: ["kho/frog", "lenh", "muiten", "hoi"],
-      hinh: ["ao-sen", ["len", "phai", "phai", "len"], ["frog", 0, 2], [["dragonfly", 2, 0], ["ladybug", 1, 0], ["snail", 2, 2]]],
+      hinh: ["ao-sen", ["len", "phai", "phai", "len"], ["frog", 0, 2], [["dragonfly", 2, 0], ["ladybug", 1, 0], ["snail", 2, 2]]], noi: ["kho/frog"],
       chon: [{ anh: "kho/dragonfly.webp", en: "dragonfly" }, { anh: "kho/ladybug.webp", en: "ladybug" }, { anh: "kho/snail.webp", en: "snail" }], dung: 0,
       goiY: "One arrow is one jump.", goiYVi: "Mỗi mũi tên là một lần nhảy sang lá bên cạnh.",
       giai: "Up, right, right, up. Hello, Dragonfly!", giaiVi: "Lên, phải, phải, lên là tới lá của Chuồn Chuồn.",
@@ -86,7 +79,6 @@ export default {
     {
       dang: "them", chuDe: "sân bay",
       en: "Four blue bags. Two more blue ones come. How many blue?", vi: "Có bốn va li xanh đang đợi, thêm hai va li xanh tới nữa. Giờ có mấy va li xanh?",
-      goiHinh: ["n4", "$vali:xanh", "cong", "n2", "bang", "hoi"],
       hinh: ["xep", 700, 240, "", ["svg", '<rect x="290" y="176" width="400" height="26" rx="10" fill="#5d6b8a" stroke="#232a54" stroke-width="3"/><g fill="#232a54"><circle cx="330" cy="216" r="15"/><circle cx="650" cy="216" r="15"/></g>'], ["$vali", 296, 78, 100, "xanh"], ["$vali", 390, 78, 100, "xanh"], ["$vali", 484, 78, 100, "xanh"], ["$vali", 578, 78, 100, "xanh"], ["$vali", -8, 110, 94, "xanh"], ["$vali", 74, 110, 94, "do"], ["$vali", 156, 110, 94, "xanh"], ["mt", 130, 88, 282, 88, -50, 13]],
       demTen: ["$vali:xanh"],
       chon: [{ so: 5 }, { so: 6 }, { so: 7 }], dung: 1,
@@ -96,9 +88,8 @@ export default {
     },
     {
       dang: "bo-bot", chuDe: "thư viện",
-      en: "All the friends want to sit together. What must move?", vi: "Ba bạn muốn ngồi liền nhau. Phải cất món nào đi?",
-      goiHinh: ["kho/chair", "kho/chair", "kho/chair", "hoi", "len"],
-      hinh: ["xep", 900, 280, "", ["panda", 276, 0, 106], ["penguin", 396, 0, 106], ["monkey", 516, 0, 106], ["chair", 6, 106, 172], ["chair", 184, 106, 172], ["chair", 362, 106, 172], ["chair", 540, 106, 172], ["chair", 718, 106, 172], ["@cap-xanh", 46, 118, 92], ["@sach", 402, 122, 92], ["conical-hat", 758, 122, 92]],
+      en: "Three friends want to sit side by side. What must move?", vi: "Ba bạn muốn ngồi sát cạnh nhau như trong khung vàng. Phải cất món nào đi?",
+      hinh: ["xep", 680, 340, "", ["svg", '<rect x="164" y="4" width="352" height="156" rx="28" fill="#fff6d6" stroke="#f2ae1c" stroke-width="5"/>'], ["chair", 190, 30, 116], ["chair", 282, 30, 116], ["chair", 374, 30, 116], ["panda", 206, 16, 86], ["penguin", 298, 16, 86], ["monkey", 390, 16, 86], ["chair", 6, 176, 160], ["chair", 132, 176, 160], ["chair", 258, 176, 160], ["chair", 384, 176, 160], ["chair", 510, 176, 160], ["@cap-xanh", 42, 188, 86], ["@sach", 295, 192, 86], ["conical-hat", 547, 192, 86]],
       chon: [{ anh: "cap-xanh.webp", en: "school bag" }, { anh: "kho/conical-hat.webp", en: "hat" }, { anh: "sach.webp", en: "book" }], dung: 2,
       goiY: "Find the two empty chairs first.", goiYVi: "Bạn tìm hai ghế trống trước nhé.",
       giai: "Move the book. Now three empty chairs are together!", giaiVi: "Cất quyển sách ở giữa thì có ba ghế trống liền nhau. Cất cặp hay nón thì chỉ có hai ghế liền nhau.",
@@ -107,8 +98,7 @@ export default {
     {
       dang: "khoang-trong", chuDe: "tổ ong",
       en: "Look at the bee's room. Which gap has the same shape?", vi: "Bạn nhìn căn phòng của ong nhé. Khoảng trống nào có hình giống như thế?",
-      goiHinh: ["kho/honeycomb", "bang", "hoi"],
-      hinh: ["xep", 560, 240, "", ["honeycomb", 60, 4, 232], ["bee", 330, 40, 160]],
+      hinh: ["xep", 560, 240, "", ["honeycomb", 60, 4, 232], ["bee", 330, 40, 160]], noi: ["kho/honeycomb"],
       chon: [{ ve: ["khoang", "luc"], en: "six sides" }, { ve: ["khoang", "vuong"], en: "square" }, { ve: ["khoang", "thoi"], en: "diamond" }], dung: 0,
       goiY: "Look at the white space. Count its sides.", goiYVi: "Bạn nhìn chỗ trống màu trắng ở giữa, đếm xem có mấy cạnh.",
       giai: "This gap has six sides, just like a bee room!", giaiVi: "Khoảng trống A có sáu cạnh. Nhờ sáu cạnh mà các phòng của ong xếp khít, không hở chỗ nào.",
@@ -117,7 +107,6 @@ export default {
     {
       dang: "bien-bao", chuDe: "phân loại rác",
       en: "The can is empty. Which bin is for it?", vi: "Uống hết nước rồi, còn lon rỗng. Bỏ lon vào thùng nào?",
-      goiHinh: ["kho/soda-can", "muiten", "kho/recycle-bin", "hoi"],
       hinh: ["mot", "kho/soda-can"],
       chon: [{ ve: ["thung", "newspaper"], en: "paper bin" }, { ve: ["thung", "plastic-bottle"], en: "plastic bin" }, { ve: ["thung", "lon-xanh"], en: "can bin" }], dung: 2,
       goiY: "Look at the picture on each bin.", goiYVi: "Bạn xem hình dán trên từng thùng nhé.",
@@ -127,7 +116,6 @@ export default {
     {
       dang: "y-cua-ban", chuDe: "ao sen", tuDo: true,
       en: "You are tiny now! What could this leaf be?", vi: "Giờ bạn bé xíu như hạt đậu! Lá sen thành cái gì nào?",
-      goiHinh: ["kho/lotus-leaf", "muiten", "hoi"],
       hinh: ["xep", 560, 250, "", ["svg", '<rect width="560" height="250" rx="16" fill="#8fd6f2"/><ellipse cx="286" cy="140" rx="200" ry="88" fill="#6cc35b" stroke="#232a54" stroke-width="4" stroke-linejoin="round"/><path d="M286 140L150 186M286 140V218M286 140L422 186M286 140L120 116M286 140L452 116M286 140L210 70M286 140L362 70" stroke="#4a9c44" stroke-width="4" stroke-linecap="round"/>'], ["frog", 222, 52, 130]],
       chon: [
         { anh: "kho/drum.webp", en: "drum", ket: { en: "Raindrops play a little song!", vi: "Mưa rơi tí tách, gõ thành một bài hát nhỏ!" } },

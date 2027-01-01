@@ -125,7 +125,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 }
 @media (max-width:520px){.chu-cai{width:25px;height:25px;left:-9px;top:-9px;font-size:.85rem}.de{flex-direction:column;gap:6px;text-align:left}.diem-cau{padding:3px 7px 3px 5px;font-size:.95rem}.diem-cau .bt{width:16px;height:16px}.tien{gap:7px}.tien span{gap:2px}.tien .bt{width:15px;height:15px}.tien .day .bt{width:24px;height:24px;padding:4px}}
 /* điện thoại dọc: câu chọn tranh xếp 3 hàng ngang để hình to */
-@media (max-width:520px) and (orientation:portrait){.khong-hinh .dap-an{--cao:min(18vh - 14px,150px);width:min(100%,330px);grid-template-columns:minmax(0,1fr)}.khong-hinh .chon{padding:4px}
+@media (max-width:520px) and (orientation:portrait){.dap-rong.co-hinh .dap-an{--cao:min(9vh,74px);width:min(100%,300px);grid-template-columns:minmax(0,1fr);gap:9px}.dap-rong.co-hinh .chon{padding:2px}.khong-hinh .dap-an{--cao:min(18vh - 14px,150px);--dong:3;height:min(100%,calc(var(--cao)*var(--dong) + 30px));width:min(100%,330px);grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}.khong-hinh .so-4{--dong:4}.bi-mat .tranh{width:min(100%,calc(28dvh*4/3))}.khong-hinh .chon{padding:4px}
   .khong-hinh .kieu-doc .o{grid-template:minmax(0,1fr)/minmax(0,1fr) 56px;gap:8px}.khong-hinh .kieu-doc .chon{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr)}.co-hinh .kieu-doc .loi-chon{font-size:min(3.050vw,.95rem)}
 }
 
@@ -149,9 +149,8 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 @media (max-width:520px){.tron.ve-nha{width:56px;height:56px}.tron.ve-nha .bt{width:32px;height:32px}}
 @media (max-height:520px){.tron.ve-nha{width:52px;height:52px}.tron.ve-nha .bt{width:30px;height:30px}.tron.cham{width:48px;height:48px}.tron.cham .bt{width:32px;height:32px}}
 /* dải hình gợi câu hỏi, nằm ngay dưới câu hỏi */
-.goi-hinh{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:16px;background:#fff;border:2px solid #cfe0f1}.goi-hinh svg{width:clamp(32px,6.6vh,54px);height:clamp(32px,6.6vh,54px);flex:none}
-.chu-hoi:has(.goi-hinh){grid-template-columns:auto 1fr;column-gap:10px}.chu-hoi:has(.goi-hinh) h1{grid-column:1/-1}.chu-hoi:has(.goi-hinh) .nut-dich{align-self:center}.chu-hoi:has(.goi-hinh) .nut-dich.mo{grid-column:1/-1}
-@media (max-width:520px){.goi-hinh{gap:3px;padding:3px 7px}.goi-hinh svg{width:28px;height:28px}}
 .tron.cham .bt{width:44px;height:44px}.tron.ve-nha .bt{width:42px;height:42px}
 @media (max-width:520px){.tron.ve-nha .bt{width:34px;height:34px}}
-@media (max-height:520px){.tron.ve-nha .bt,.tron.cham .bt{width:32px;height:32px}.goi-hinh svg{width:26px;height:26px}}
+@media (max-height:520px){.tron.ve-nha .bt,.tron.cham .bt{width:32px;height:32px}}
+/* quầng sáng sau vật mà câu hỏi nói tới */
+.noi{animation:noi 1.6s ease-in-out 3}@keyframes noi{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.noi{animation:none}}
