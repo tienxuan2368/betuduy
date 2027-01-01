@@ -578,5 +578,10 @@ async function batDau() {
   catch { ve(`<section class="chuyen"><div class="cong"><h1>Chưa tải được</h1><p>Ba mẹ kiểm tra mạng rồi bấm thử lại nhé.</p><button class="di chu">Thử lại</button></div></section>`, "dem"); $(".di").onclick = () => location.reload(); }
 }
 batDau();
-// Lần sau mở trang, hình lấy ngay từ máy rồi mới tải bản mới ở phía sau
-navigator.serviceWorker?.register("giu-hinh.js").catch(() => {});
+// Lần sau mở trang, khung và hình lấy ngay từ máy, bản mới tải ở phía sau. Vừa có bản mới mà bé còn ở trang chủ, chưa chạm gì thì mở luôn bản mới. Trên localhost không cất để sửa là thấy ngay
+if (navigator.serviceWorker && location.hostname !== "localhost") {
+  const coSan = !!navigator.serviceWorker.controller; let cham = false;
+  addEventListener("pointerdown", () => (cham = true), { once: true }); addEventListener("keydown", () => (cham = true), { once: true });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (coSan && !cham && $(".dong-chao")) location.reload(); });
+  navigator.serviceWorker.register("giu-hinh.js", { updateViaCache: "none" }).catch(() => {});
+}

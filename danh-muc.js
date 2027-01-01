@@ -17,6 +17,13 @@ export const DANH_MUC = [
   { ma: "de-14", ten: "The Smiling Cloud", tenVi: "Đám mây biết cười", tranh: "canh-may-cuoi.webp", toMo: "Đám mây thả xuống thứ gì thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-15", ten: "Turtle Takes a Walk", tenVi: "Rùa đi dạo", tranh: "canh-rua-di-dao.webp", toMo: "Rùa đi dạo cùng ai nhỉ?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-16", ten: "Who Drank the Milk?", tenVi: "Ai uống hết sữa?", tranh: "canh-ai-uong-sua.webp", toMo: "Cái gì thò ra sau tấm rèm?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-17", ten: "One Tiny Door", tenVi: "Cánh cửa tí hon", tranh: "canh-cua-ti-hon.webp", toMo: "Ai nhòm qua cánh cửa tí hon?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-18", ten: "Can a Stone Swim?", tenVi: "Hòn đá biết bơi không?", tranh: "canh-da-boi.webp", toMo: "Cái gì chở hòn đá trên ao thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-19", ten: "Boom, Boom, Shh!", tenVi: "Tùng, tùng, suỵt!", tranh: "canh-trong-suyt.webp", toMo: "Ai ngủ khì cạnh chiếc trống to?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-20", ten: "Catch That Kite!", tenVi: "Đuổi theo cánh diều!", tranh: "canh-dieu-do.webp", toMo: "Ai cưỡi trên cánh diều đỏ thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-21", ten: "Where Did the Rainbow Go?", tenVi: "Cầu vồng đi đâu rồi?", tranh: "canh-cau-vong-tron.webp", toMo: "Ai phun nước ra cầu vồng thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-22", ten: "Shadows Come to Play", tenVi: "Những chiếc bóng đi chơi", tranh: "canh-bong-choi.webp", toMo: "Bóng con gì bay trên tường thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-23", ten: "What's in the Pot?", tenVi: "Trong nồi có gì thế?", tranh: "canh-noi-banh.webp", toMo: "Món gì xanh xanh gói lá thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
