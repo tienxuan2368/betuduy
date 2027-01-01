@@ -77,6 +77,8 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .bong h1{font-size:clamp(1.15rem,min(4.8vw,4vh),2rem)}.ten-chang{font-weight:700;color:#55617f;white-space:nowrap;font-size:clamp(.85rem,3.6vw,1rem)}.dem .tron{color:var(--muc)}.dem .tron.dam{color:#fff;border-color:#ffffff66}
 .loi-dom{display:flex;align-items:center;gap:10px;min-width:0}
 .loi-dom img{width:clamp(48px,9vh,84px);height:clamp(48px,9vh,84px);object-fit:contain;flex:none}
+/* nút dịch nhỏ dưới câu hỏi: bấm thì chính nó thành câu tiếng Việt, bấm lại thì ẩn */
+.chu-hoi{display:grid;justify-items:start;gap:4px;min-width:0}.nut-dich{min-height:32px;padding:3px 12px;border-radius:99px;background:#fff;border:2px solid #c3d4e8;color:#3f5a86;font-weight:700;font-size:.85rem;line-height:1.25;text-align:left}.nut-dich.mo{background:none;border-color:transparent;padding:3px 0;font-weight:600;font-size:clamp(.88rem,2.2vh,1.02rem);color:#4a5878}
 .nut-nghe{display:flex;gap:8px;align-items:center}
 .hinh{grid-area:hinh;min-height:0;background:#fff;border-radius:var(--r);padding:clamp(6px,1.4vh,18px)}
 .hinh svg{width:100%;height:100%;display:block}
