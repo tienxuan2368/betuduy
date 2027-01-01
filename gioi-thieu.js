@@ -1,7 +1,7 @@
 // Phần giới thiệu, cách chơi ở trang chủ và các mục giải thích dưới đáy trang.
 // Nguồn chỉ ghi những văn bản đã thật sự dùng để soạn đề. Trang chủ không đặt liên kết ra ngoài vì bé có thể chạm nhầm; liên kết chỉ có trong Góc ba mẹ.
 import { diemChang, diemDe } from "./danh-muc.js";
-const CHU_DE = [["Toán tư duy", "block"], ["Kỹ năng sống", "wash-hands"], ["Màu sắc, số", "crayon"], ["Hình, quy luật", "star"], ["Động vật", "elephant"], ["An toàn", "wear-helmet"]];
+const CHU_DE = [["Toán tư duy", "block"], ["Kỹ năng, an toàn", "wash-hands"], ["Màu sắc, số", "crayon"], ["Hình, quy luật", "star"], ["Động vật", "elephant"], ["Gia đình, bạn bè", "family"]];
 const NGUON = [
   ["Bộ chuẩn phát triển trẻ em 5 tuổi, Quyết định 4222/QĐ-BGDĐT ngày 27/12/2024", "Phạm vi số và các dạng toán: tách, gộp, so sánh, thêm, bớt trong phạm vi 10; hình; quy tắc sắp xếp; vị trí.", "https://hoatieu.vn/phap-luat/quyet-dinh-4222-qd-bgddt-2024-228061"],
   ["Chương trình làm quen với tiếng Anh cho trẻ mẫu giáo, Thông tư 50/2020/TT-BGDĐT", "Chọn từ quen thuộc, số từ 1 đến 10 và câu ngắn vừa sức bé.", "https://luatvietnam.vn/giao-duc/thong-tu-50-2020-tt-bgddt-chuong-trinh-lam-quen-voi-tieng-anh-danh-cho-tre-em-mau-giao-200155-d1.html"],

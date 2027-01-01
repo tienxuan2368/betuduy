@@ -121,10 +121,18 @@ addEventListener("popstate", (e) => {
   history.replaceState({ m: "nha" }, ""); trangChu();
 });
 // ---- nhạc trang chủ: tự soạn (tools/soan-nhac.py), nhỏ nhẹ, chỉ ở Trang chủ và Chọn chuyện. Vào làm đề hay Góc ba mẹ thì tắt để không lấn giọng cô
-const nhac = new Audio(); nhac.loop = true; nhac.volume = .25; nhac.preload = "none"; nhac.src = "nhac-nen.mp3"; let choNhac = false;
-const batNhac = () => { if (choNhac && S.nhac && !document.hidden) nhac.play().catch(() => {}); else nhac.pause(); };
-document.addEventListener("click", batNhac); document.addEventListener("visibilitychange", batNhac); // trình duyệt chỉ cho phát sau khi chạm vào trang
-const ve = (html, lop) => { im(); choNhac = false; nhac.pause(); app.className = lop; app.innerHTML = html; scrollTo(0, 0); };
+// Nhạc to dần, nhỏ dần cho êm. Đổi qua lại giữa hai trang đó thì nhạc chạy liền, không dừng. Máy tính: che cửa sổ hay Alt+Tab thì nhạc vẫn phát (người dùng chốt 01/01/2027). Điện thoại, máy tính bảng: tắt màn hình hoặc thoát ra thì dừng
+const nhac = new Audio(); nhac.loop = true; nhac.volume = 0; nhac.preload = "none"; nhac.src = "nhac-nen.mp3"; let choNhac = false, dongHo = 0; const anDi = () => document.hidden && matchMedia("(pointer: coarse)").matches;
+const toNho = (den, xong) => { clearInterval(dongHo); dongHo = setInterval(() => { const v = nhac.volume + (den > nhac.volume ? .04 : -.1); if (den ? v >= den : v <= 0) { clearInterval(dongHo); nhac.volume = den; xong?.(); } else nhac.volume = v; }, 40); };
+const nutNhac = (cho) => $(".nut-nhac")?.classList.toggle("cho", cho); // trình duyệt chưa cho phát thì nút nhấp nháy mời chạm
+const batNhac = () => {
+  if (choNhac && S.nhac && !anDi()) { if (nhac.dataset.chay) return; nhac.dataset.chay = 1; nhac.play().then(() => { nutNhac(false); if (nhac.dataset.chay) toNho(.9); }, () => { delete nhac.dataset.chay; nutNhac(true); }); }
+  else if (nhac.dataset.chay) { delete nhac.dataset.chay; if (anDi()) { clearInterval(dongHo); nhac.pause(); nhac.volume = 0; } else toNho(0, () => nhac.pause()); }
+};
+for (const s of ["pointerdown", "pointerup", "keydown", "click"]) document.addEventListener(s, (e) => { if (s === "click" || !e.target.closest?.(".nut-nhac")) batNhac(); });
+document.addEventListener("visibilitychange", batNhac); // trình duyệt chỉ cho phát sau khi chạm vào trang
+addEventListener("pagehide", () => nhac.pause());
+const ve = (html, lop) => { im(); choNhac = false; setTimeout(batNhac); app.className = lop; app.innerHTML = html; scrollTo(0, 0); };
 
 const changCua = (i) => { let n = 0; for (let c = 0; c < de.chang.length; c++) { if (i < n + de.chang[c].so) return { c, dau: i === n, trong: i - n }; n += de.chang[c].so; } };
 // mảnh chưa mở vẫn thấy tranh mờ và biểu tượng chặng, để không giống bị thiếu hình
@@ -142,8 +150,8 @@ function khung(muc, html) {
   nen.pause();
   const nut = ([m, ten, hinh]) => `<button ${m === "cach" ? `data-di="den" data-den="cach-choi"` : `data-di="${m}"`} ${m === muc ? `aria-current="page"` : ""}>${hinh}<span>${ten}</span></button>`;
   ve(`<header class="dau"><div class="rong"><button class="logo" data-di="nha" aria-label="Bé Tư Duy, trang chủ"><img src="hinh/bieu-tuong.png" alt=""><b>Bé <i>Tư Duy</i></b></button><nav aria-label="Menu">${MUC.map(nut).join("")}</nav>${muc === "nha" || muc === "kho" ? `<button class="nut-nhac" aria-pressed="${S.nhac}" aria-label="Nhạc">${BT.nhac}<span>Nhạc</span></button>` : ""}</div></header><div class="vuon" aria-hidden="true">${[["cay", "hoa", "kho/snail"], ["cay", "kho/ladybug", "hoa"]].map((h, i) => `<div class="v${i}">${h.map((x) => `<img src="hinh/${x.startsWith("kho/") ? x.replace("kho/", "nho/") : x}.webp" alt="" loading="lazy">`).join("")}<i></i><i></i><i></i></div>`).join("")}</div>${html}${chanTrang()}`, "trang");
-  choNhac = muc === "nha" || muc === "kho"; batNhac();
-  const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
+  choNhac = muc === "nha" || muc === "kho";
+  const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { if (!S.nhac || nhac.dataset.chay) S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
   $$("[data-di]").forEach((e) => (e.onclick = () => DI[e.dataset.di](e)));
 }
 function vaoDe() { thu = null; if (bai().xong) lamMoi(); const n = bai().tl.length; n && !changCua(n).dau ? cauHoi(n) : vaoChang(n); }
