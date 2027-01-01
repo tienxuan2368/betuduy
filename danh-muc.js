@@ -4,6 +4,8 @@ export const DANH_MUC = [
   { ma: "de-02", so: "02", ten: "Rabbit's Birthday", tenVi: "Sinh nhật Thỏ", tranh: "canh-sinh-nhat.webp", cap: 2, ban: 3, nhom: "Ngày vui", soCau: 12 },
   { ma: "de-03", so: "03", ten: "The Running Basket", tenVi: "Chiếc giỏ biết chạy", tranh: "canh-vuon-ba.webp", cap: 1, ban: 2, nhom: "Nhà bà", soCau: 12 },
   { ma: "de-04", so: "04", ten: "The Lost Lantern", tenVi: "Đèn lồng đi lạc", tranh: "canh-den-long.webp", cap: 3, ban: 2, nhom: "Phố đèn lồng", soCau: 12 },
+  { ma: "de-05", so: "05", ten: "Bees, Crabs and a Cookie Moon", tenVi: "Ong, cua và vầng trăng bánh quy", tranh: "canh-ong-cua.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-06", so: "06", ten: "Ants, Fire Trucks and a Singing Leaf", tenVi: "Kiến, xe cứu hoả và chiếc lá biết hát", tranh: "canh-kien-ech.webp", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
 ];
 // Điểm của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ điểm: Level 1 là 24, Level 5 là 120. Muốn nhiều điểm thì phải làm được cái khó
 const KHO = [1, 2, 3, 2], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
@@ -12,4 +14,4 @@ export const changCau = (i) => CHANG[i];
 export const diemCau = (cap, i) => diemChang(cap, CHANG[i]);
 export const diemDe = (cap) => CHANG.reduce((a, c) => a + diemChang(cap, c), 0);
 // Mỗi nhóm chuyện một hình nhỏ để bé chưa đọc được vẫn nhận ra
-export const HINH_NHOM = { "Trường học": "school", "Ngày vui": "cake", "Nhà bà": "basket", "Phố đèn lồng": "round-lantern" };
+export const HINH_NHOM = { "Trường học": "school", "Ngày vui": "cake", "Nhà bà": "basket", "Phố đèn lồng": "round-lantern", "Đóm đi khắp nơi": "airplane" };
