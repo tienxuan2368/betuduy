@@ -1,6 +1,6 @@
 import { DANH_MUC, changCau, diemCau, diemChang, diemDe } from "./danh-muc.js";
 import { vat, canh, datCap, lamNoi, RONG } from "./ve.js";
-import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, docDap } from "./am-thanh.js";
+import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, LOI_BAT, LOI_TIEP, LOI_VE, docDap } from "./am-thanh.js";
 import { gioiThieu, timHieu, chanTrang, bangDiem, TEN_CHANG, LEVEL } from "./gioi-thieu.js";
 
 const KHOA = "betuduy:v1", app = document.getElementById("app");
@@ -104,6 +104,7 @@ const BT = {
   rua: I('<g stroke="#1f2a55" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"><path d="M3.600 15.400L1.600 16.600" fill="none"/><g fill="#8ed36e"><rect x="5" y="14.600" width="3.300" height="4.200" rx="1.500"/><rect x="13" y="14.600" width="3.300" height="4.200" rx="1.500"/><path d="M16.400 15.600c1.200-.3 1.500-1.300 1.600-2.600a2.450 2.450 0 1 1 4.500 1.300c-.5 1.300-2.200 2.100-4.500 2.100z"/></g><path d="M3.200 15.700C3.200 9.700 6.400 6.400 10.500 6.400s7.300 3.300 7.300 9.300z" fill="#2fa982"/><path d="M8 15.400L7.300 11.600 10.500 9l3.200 2.600-.7 3.800M7.300 11.600L4.700 10.700M13.700 11.600l2.600-.9M10.500 9V6.600" fill="none" stroke="#d8f5e4"/></g><circle cx="20.700" cy="12.700" r=".75" fill="#1f2a55"/>'),
   den: I('<path d="M12 3a6.500 6.500 0 0 0-3.800 11.800V17h7.600v-2.200A6.500 6.500 0 0 0 12 3z" fill="currentColor"/><path d="M9.500 20h5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>'),
   tiep: I('<path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
+  lui: I('<path d="M20 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
   sau: I('<path d="M4 14a7.500 7.500 0 0 1 14-2.500M19 5.500v6.500h-6.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="18.500" r="2" fill="currentColor"/>'),
   chon: I('<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>'),
   tranh: I('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/>'),
@@ -184,7 +185,7 @@ function khung(muc, html) {
   const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { if (!S.nhac || chay) S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
   $$("[data-di]").forEach((e) => (e.onclick = () => DI[e.dataset.di](e)));
 }
-function vaoDe() { thu = null; if (bai().xong) lamMoi(); nhay = null; const n = bai().tl.length, het = n === de.cau.length; if (n && !het && !changCua(n).dau) return cauHoi(n); const ds = het ? deSau(bai().tl) : n ? cungChang(n - 1) : []; ds.length ? quayLai(ds) : vaoChang(n); }
+function vaoDe() { thu = null; if (bai().xong) lamMoi(); nhay = null; const n = bai().tl.length, het = n === de.cau.length; if (n && !het && !changCua(n).dau) return vaoChang(n, true); const ds = het ? deSau(bai().tl) : n ? cungChang(n - 1) : []; ds.length ? quayLai(ds) : vaoChang(n, n > 0); }
 const choiDe = (ma) => moDe(ma).then(() => { luu(); vaoDe(); }, () => { const n = $(".loi-tai"); if (!n) return alert("Chưa tải được chuyện này. Ba mẹ kiểm tra mạng rồi thử lại nhé."); n.textContent = "Chưa tải được chuyện này. Ba mẹ kiểm tra mạng rồi thử lại nhé."; n.scrollIntoView({ block: "center" }); });
 function theChuyen(d) {
   const diem = diemBai(d), tl = S.bai[d.ma]?.tl ?? [], lam = daLam(tl), xong = xongDe(d.ma), dang = tl.length > 0 && !S.bai[d.ma].xong;
@@ -239,7 +240,7 @@ function cuaSo(ten, html, lop = "", lui = null) { // lui: chỉ khi xem một đ
   let h = $(".cua-so"); const moi = !h;
   if (moi) { h = document.createElement("dialog"); app.append(h); h.oncancel = (e) => { e.preventDefault(); dongCuaSo(); }; h.onclick = (e) => { if (e.target === h) dongCuaSo(); }; }
   h.className = `cua-so ${lop}`; h.setAttribute("aria-label", ten);
-  h.innerHTML = `<header>${lui ? `<button class="lui" data-v="lui">${BT.tiep}<span lang="en">Back</span></button>` : ""}<h2>${ten}</h2><button class="dong" data-v="dong" aria-label="Đóng cửa sổ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></svg></button></header><div class="ruot-cs">${html}</div>`;
+  h.innerHTML = `<header>${lui ? `<button class="lui" data-v="lui">${BT.lui}<span lang="en">Back</span></button>` : ""}<h2>${ten}</h2><button class="dong" data-v="dong" aria-label="Đóng cửa sổ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></svg></button></header><div class="ruot-cs">${html}</div>`;
   $("[data-v=dong]", h).onclick = dongCuaSo; if (lui) $("[data-v=lui]", h).onclick = lui;
   if (moi) { h.showModal(); if (!history.state?.cs) history.pushState({ ...history.state, cs: 1 }, ""); }
   return h;
@@ -264,16 +265,18 @@ function chonDe(cap = de.cap, mo = false) {
 }
 
 // Trong lúc làm đề: Trang chủ ở góc trên, Back ở hàng dưới, về cửa sổ các đề cùng Level (người dùng chốt 01/01/2027). Câu đã làm vẫn lưu
-const NUT_NHA = `<button class="tron ve-nha goc-tren" data-v="nha" aria-label="Trang chủ">${BT.nha}</button>`, NUT_BACK = `<button class="nhe back" data-v="back" aria-label="Back, về các đề cùng Level">${BT.tiep}<span lang="en">Back</span></button>`;
+const NUT_NHA = `<button class="tron ve-nha goc-tren" data-v="nha" aria-label="Trang chủ">${BT.nha}</button>`, NUT_BACK = `<button class="nhe back" data-v="back" aria-label="Back, về các đề cùng Level">${BT.lui}<span lang="en">Back</span></button>`;
+const diemEn = (n) => `${n} point${n > 1 ? "s" : ""}`; // chữ trong bóng nói của Đóm là tiếng Anh, chỉ dòng dịch nhỏ là tiếng Việt
+const nutVang = (tiep) => `<button class="di start" data-v="di" lang="en">${tiep ? "CONTINUE" : "START"}</button>`, chiNut = (tiep) => `<p class="chi-nut" lang="en">${(tiep ? LOI_TIEP : LOI_BAT).replace(/Start|Continue/, (x) => `<b>${x.toUpperCase()}</b>`)}</p>`;
 const ganVe = () => { $("[data-v=nha]").onclick = trangChu; $("[data-v=back]").onclick = () => chonDe(de.cap, true); };
 
 // ---- màn chuyển chặng
-function vaoChang(i) {
+function vaoChang(i, tiep = false) { // tiep: bé vào lại đề đang làm dở, nút vàng là CONTINUE
   moc("choi", { ma: de.ma, thu: !!thu });
   nhay = null; const { c } = changCua(i), ch = de.chang[c], co = !thu && bai().lan?.length;
-  ve(`${domDom()}${NUT_NHA}<section class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang c${c}">${HINH_CHANG[c]} Chặng ${c + 1}: ${ch.ten}</p><h1 lang="en">${ch.ke}</h1><p>${goi(ch.keVi)}</p><p class="bao-sao">${BT.sao} ${co ? "Sửa đúng một câu từng sai" : "Mỗi câu đúng"} được ${diemChang(de.cap, c)} điểm.${co ? " Câu nào có điểm rồi thì không cộng nữa." : c ? "" : " Làm lại để gom thêm điểm nhé."}</p></div></div>
-    <div class="hang">${NUT_BACK}<button class="tron dam" data-v="nghe" aria-label="Nghe lại">${BT.loa}</button><button class="di" data-v="di" aria-label="Đi tiếp">${BT.tiep}</button></div></section>`, "dem");
-  taiTruoc(i); const keChuyen = () => noi(ch.ke); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); keChuyen(); };
+  ve(`${domDom()}${NUT_NHA}<section class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang c${c}" lang="en">${HINH_CHANG[c]} Part ${c + 1}: ${ch.en}</p><h1 lang="en">${tiep ? LOI_VE : ch.ke}</h1><p>${goi(tiep ? `Chào {bạn}! Mình làm tiếp từ câu ${i + 1} nhé.` : ch.keVi)}</p>${chiNut(tiep)}<p class="bao-sao" lang="en">${BT.sao} ${co ? "Fix a missed one" : "Each right answer"}: ${diemEn(diemChang(de.cap, c))}!${co ? " No points twice." : ""}</p></div></div>
+    <div class="hang">${NUT_BACK}<button class="tron dam" data-v="nghe" aria-label="Nghe lại">${BT.loa}</button>${nutVang(tiep)}</div></section>`, "dem");
+  taiTruoc(i); const keChuyen = () => noi([tiep ? LOI_VE : ch.ke, tiep ? LOI_TIEP : LOI_BAT]); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); keChuyen(); };
   keChuyen(); $("[data-v=di]").onclick = () => cauHoi(i); ganVe();
 }
 
@@ -282,9 +285,9 @@ const cungChang = (i) => deSau(bai().tl).filter((j) => changCua(j).c === changCu
 let nhay = null; // bé bấm nút số để quay lại một câu: nhớ câu đang làm, xong thì về đúng chỗ đó
 function quayLai(ds) {
   moc("choi", { ma: de.ma, thu: !!thu }); nhay = null; const n = bai().tl.length, het = n === de.cau.length;
-  ve(`${domDom()}${NUT_NHA}<section class="chuyen">${manhTranh(changCua(n - 1).c)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_NOT}</h1><p>${goi(`${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu${het ? "" : " ở chặng này"}. Mình cùng nghĩ lại nhé!`)}</p><p class="bao-sao">${BT.sao} Làm đúng vẫn được điểm.</p></div></div>
-    <div class="hang">${NUT_BACK}<button class="tron dam" data-v="nghe" aria-label="Nghe lại">${BT.loa}</button><button class="di" data-v="di" aria-label="Đi tiếp">${BT.tiep}</button></div></section>`, "dem");
-  taiTruoc(ds[0]); noi(LOI_NOT); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); noi(LOI_NOT); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
+  ve(`${domDom()}${NUT_NHA}<section class="chuyen">${manhTranh(changCua(n - 1).c)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_NOT}</h1><p>${goi(`${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu${het ? "" : " ở chặng này"}. Mình cùng nghĩ lại nhé!`)}</p>${chiNut(true)}<p class="bao-sao" lang="en">${BT.sao} You still get the points!</p></div></div>
+    <div class="hang">${NUT_BACK}<button class="tron dam" data-v="nghe" aria-label="Nghe lại">${BT.loa}</button>${nutVang(true)}</div></section>`, "dem");
+  taiTruoc(ds[0]); const ke = () => noi([LOI_NOT, LOI_TIEP]); ke(); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); ke(); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
 }
 // Câu tiếp theo sau câu i. luotDau: câu i vừa gặp lần đầu
 function sangCau(i, luotDau) {
