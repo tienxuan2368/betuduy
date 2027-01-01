@@ -15,6 +15,7 @@ export default {
     {
       dang: "nhan-hinh",
       en: "Squirrel's fish has a triangle tail. Which one?", vi: "Đèn cá của Sóc có cái đuôi hình tam giác. Đèn nào thế nhỉ?",
+      goiHinh: ["kho/fish", "tamgiac", "hoi"],
       chon: [{ ve: ["ca", "vuong", 5, "xanh", 6.6], en: "square tail" }, { ve: ["ca", "tamgiac", 5, "xanh", 6.6], en: "triangle tail" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "round tail" }], dung: 1,
       goiY: "The tail is at the back.", goiYVi: "Đuôi ở phía sau con cá. Bạn đếm xem đuôi nào có ba cạnh nhé.",
       giai: "This tail has three sides. It is a triangle!", giaiVi: "Đuôi đèn B có ba cạnh. Cái vây trên lưng đèn nào cũng nhọn nên không dùng để chọn được.",
@@ -23,6 +24,7 @@ export default {
     {
       dang: "so-luong", loai: "it-nhat",
       en: "Look at the three fish. Which has the fewest dots?", vi: "Bạn nhìn ba đèn cá nhé. Đèn nào có ít chấm nhất?",
+      goiHinh: ["itcham", "hoi"],
       chon: [{ ve: ["ca", "tron", 6, "xanh", 4.6], en: "6" }, { ve: ["ca", "tron", 7, "xanh", 3], en: "7" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "5" }], dung: 2,
       goiY: "Count the dots on each fish.", goiYVi: "Chấm to chưa chắc đã nhiều. Bạn đếm từng đèn nhé.",
       giai: "Six, seven, five. Five is the fewest!", giaiVi: "Ba đèn có 6, 7 và 5 chấm. Đèn C chấm to nhưng ít nhất.",
@@ -31,6 +33,7 @@ export default {
     {
       dang: "dem-loc",
       en: "Look at the road. How many big blue dots?", vi: "Có nhiều chấm rơi trên đường! Có mấy chấm vừa to vừa xanh dương?",
+      goiHinh: ["chamto", "so", "hoi"],
       hinh: ["cham-roi", ["xanh", 1], ["xanh", 1], ["vang", 1], ["xanh", 0], ["xanh", 1], ["xanh", 1], ["xanh", 1], ["xanh", 0]],
       chon: [{ so: 5 }, { so: 7 }, { so: 6 }], dung: 0,
       goiY: "Big and blue. Count only those.", goiYVi: "Chấm phải to và phải màu xanh dương. Thiếu một điều là không đếm.",
@@ -40,6 +43,7 @@ export default {
     {
       dang: "ghep-do",
       en: "The ball is in the water! Which two can get it out?", vi: "Bóng của Lân rơi giữa ao rồi! Ghép hai món nào thì vớt được bóng?",
+      goiHinh: ["hoi", "cong", "hoi", "bang", "kho/ball-red"],
       hinh: ["bong-ao"],
       chon: [{ ve: ["cap-do", 1, "hoop"], en: "long stick and ring" }, { ve: ["cap-do", 0, "scoop-net"], en: "short stick and net" }, { ve: ["cap-do", 1, "scoop-net"], en: "long stick and net" }], dung: 2,
       goiY: "The ball is far. The ball can fall.", goiYVi: "Bóng ở xa, mà không có gì đỡ thì bóng lại rơi xuống ao. Cần cả hai điều nhé.",
@@ -49,6 +53,7 @@ export default {
     {
       dang: "chao-hoi",
       en: "You want to borrow this from Frog. What do you say?", vi: "Bạn muốn dùng cây đèn của Ếch. Bạn nói gì với Ếch?",
+      goiHinh: ["kho/frog", "kho/lamp", "muiten", "be", "noi", "hoi"],
       hinh: ["muon-den"],
       chon: [{ anh: "kho/say-thank-you.webp", en: "Thank you!" }, { anh: "xin-muon.webp", en: "May I use it, please?" }, { anh: "kho/share-toys.webp", en: "Here you are!" }], dung: 1, docChon: true,
       goiY: "It is not yours. Ask first.", goiYVi: "Đèn là của Ếch. Bạn nghĩ xem phải hỏi thế nào trước khi dùng nhé.",
@@ -58,6 +63,7 @@ export default {
     {
       dang: "noi-quy-luat",
       en: "The pictures make a pattern. What comes next?", vi: "Các hình xếp theo một quy luật. Tiếp theo là hình nào?",
+      goiHinh: ["kinh", "muiten", "hoi"],
       hinh: ["day", "moon", "moon", "lotus", "fish", "moon", "moon", "lotus"],
       chon: [{ anh: "kho/fish.webp", en: "fish" }, { anh: "kho/moon.webp", en: "moon" }, { anh: "kho/lotus.webp", en: "lotus" }], dung: 0,
       goiY: "Find where the pattern starts again.", goiYVi: "Bạn tìm xem dãy hình bắt đầu lặp lại ở đâu, rồi đọc tiếp nhé.",
@@ -67,6 +73,7 @@ export default {
     {
       dang: "sua-lenh", lamThay: true,
       en: "Firefly drew the way to the drum. Which arrow is wrong?", vi: "Đóm vẽ đường cho Sóc tới cái trống mà nhầm một mũi tên. Mũi tên nào sai nhỉ?",
+      goiHinh: ["lenh", "timsai"],
       hinh: ["ban-do-sai", 0, ["phai", "xuong", "trai", "xuong", "phai"], [0, 2, 4], ["phai", "xuong", "phai", "xuong", "phai"], ["school-drum", 3, 2]],
       chon: [{ ve: ["co-the", "phai", 0], en: "arrow A" }, { ve: ["co-the", "trai", 1], en: "arrow B" }, { ve: ["co-the", "phai", 2], en: "arrow C" }], dung: 1,
       goiY: "One arrow is one step.", goiYVi: "Mỗi mũi tên là một ô. Bạn đặt ngón tay lên Sóc rồi đi từng bước, tới đâu thì đi xa cái trống?",
@@ -76,6 +83,7 @@ export default {
     {
       dang: "bu-thieu",
       en: "Eight lanterns in all. How many are behind the curtain?", vi: "Có tất cả tám đèn lồng. Mấy đèn đang ở sau tấm rèm?",
+      goiHinh: ["n8", "kho/round-lantern", "rem"],
       hinh: ["rem", 8, 2, 3],
       chon: [{ so: 5 }, { so: 6 }, { so: 3 }], dung: 2,
       goiY: "Count the ones you see. Then count on to eight.", goiYVi: "Bạn đếm những đèn nhìn thấy trước, rồi đếm tiếp cho tới tám.",
@@ -85,6 +93,7 @@ export default {
     {
       dang: "tranh-vat-can", loai: "duong",
       en: "Go to three lanterns. Stay dry. Which road?", vi: "Sóc cần tới chỗ có ba đèn lồng mà không bị ướt. Đi đường nào?",
+      goiHinh: ["n3", "kho/round-lantern", "nuoc", "sai"],
       hinh: ["duong-nuoc", [2, 3, 3], [0, 2, 1], 1],
       chon: [{ duong: 0, en: "Road A" }, { duong: 1, en: "Road B" }, { duong: 2, en: "Road C" }], dung: 2,
       goiY: "Find three lanterns first. Then look for water.", goiYVi: "Bạn tìm chỗ có ba đèn trước, rồi xem đường nào không có vũng nước.",
@@ -94,6 +103,7 @@ export default {
     {
       dang: "giao-dieu-kien",
       en: "Triangle tail. Big blue dots. Which fish is ours?", vi: "Đuôi hình tam giác, chấm to màu xanh dương. Đèn nào là của chúng mình?",
+      goiHinh: ["tamgiac", "cong", "chamto", "hoi"],
       chon: [{ ve: ["ca", "tamgiac", 5, "xanh", 6.6], en: "triangle tail, big blue dots" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "round tail, big blue dots" }, { ve: ["ca", "tamgiac", 5, "xanh", 2.8], en: "triangle tail, small blue dots" }], dung: 0,
       goiY: "Check the tail. Then check the dots.", goiYVi: "Bạn xem đuôi trước, bỏ đèn sai. Rồi xem chấm to hay nhỏ.",
       giai: "A triangle tail and big blue dots. This is ours!", giaiVi: "Đèn B có đuôi tròn. Đèn C có chấm nhỏ. Chỉ đèn A đúng cả hai điều.",
@@ -102,6 +112,7 @@ export default {
     {
       dang: "gia-dinh",
       en: "She is your mother's mother. Who is she?", vi: "Người này là mẹ của mẹ bạn. Đó là ai nhỉ?",
+      goiHinh: ["be", "muiten", "kho/mother", "muiten", "hoi"],
       hinh: ["cay-nha"],
       chon: [{ anh: "kho/mother.webp", en: "Your mother." }, { anh: "kho/grandmother.webp", en: "Your grandmother." }, { anh: "kho/grandfather.webp", en: "Your grandfather." }], dung: 1, docChon: true,
       goiY: "Start with your mother. Then find her mother.", goiYVi: "Bạn nghĩ tới mẹ trước. Rồi nghĩ xem mẹ gọi ai là mẹ.",
@@ -111,6 +122,7 @@ export default {
     {
       dang: "an-toan",
       en: "You are lost in a crowd. Where do you wait?", vi: "Bạn bị lạc mẹ giữa chỗ đông người. Bạn đứng chờ ở đâu?",
+      goiHinh: ["be", "xa", "kho/family", "hoi"],
       chon: [{ anh: "goi-me.webp", en: "Right here." }, { anh: "cong-truong.webp", en: "At the school gate." }, { anh: "nha.webp", en: "At home." }], dung: 0, docChon: true,
       goiY: "Your mother is looking for you, too.", goiYVi: "Mẹ cũng đang quay lại tìm bạn đấy. Bạn đứng ở đâu thì mẹ dễ thấy nhất?",
       giai: "Stay right here and call your mother!", giaiVi: "Đứng yên ngay tại chỗ và gọi to thì mẹ dễ tìm thấy nhất. Đi sang chỗ khác, dù là chỗ quen, mẹ sẽ khó tìm hơn.",

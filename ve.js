@@ -265,3 +265,37 @@ const CANH = {
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
 export const canh = (ten, ...a) => CANH[ten](...a);
+
+// ---- dải hình gợi câu hỏi: bé chưa đọc, chưa nghe được tiếng Anh nhìn hình là đoán ra câu hỏi (KHUNG mục 0c5)
+// mỗi mẩu: "kho/ten" là hình trong kho, "n7" là số 7, "v2" là số 2 khoanh vàng, còn lại là ký hiệu dưới đây
+const net = (d, m = "#1f2a55", r = 9) => `<path d="${d}" fill="none" stroke="${m}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bongGoi = (x, y, m, r = 17) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${m}" stroke="#1f2a55" stroke-width="4"/>`;
+const GOI = {
+  hoi: () => `<rect x="10" y="10" width="80" height="80" rx="18" fill="#fff" stroke="#1f2a55" stroke-width="5" stroke-dasharray="11 8"/><text x="50" y="74" text-anchor="middle" font-size="68" font-weight="800" fill="#1f2a55">?</text>`,
+  kinh: () => `<circle cx="42" cy="42" r="27" fill="#d5ecff" stroke="#1f2a55" stroke-width="9"/>` + net("M63 63L86 86", "#1f2a55", 14),
+  sai: () => net("M22 22L78 78M78 22L22 78", "#e5484d", 17), dung: () => net("M18 54L42 77 83 26", "#2a9d62", 16),
+  muiten: () => net("M12 50H84M58 24L86 50 58 76"), len: () => net("M50 88V16M24 42L50 14 76 42"), xuong: () => net("M50 12V84M24 58L50 86 76 58"),
+  cong: () => net("M50 20V80M20 50H80", "#1f2a55", 13), tru: () => net("M20 50H80", "#1f2a55", 13), bang: () => net("M20 36H80M20 64H80", "#1f2a55", 12),
+  so: () => `<g fill="#f2ae1c" stroke="#1f2a55" stroke-width="4"><circle cx="17" cy="76" r="12"/><circle cx="50" cy="76" r="12"/><circle cx="83" cy="76" r="12"/></g><g font-size="44" font-weight="800" fill="#1f2a55" text-anchor="middle"><text x="17" y="50">1</text><text x="50" y="50">2</text><text x="83" y="50">3</text></g>`,
+  timsai: () => GOI.kinh() + net("M31 31L53 53M53 31L31 53", "#e5484d", 10), be: () => mot("na"),
+  cungmau: () => `<circle cx="20" cy="50" r="17" fill="#e5484d" stroke="#1f2a55" stroke-width="5"/>` + net("M44 43H56M44 57H56", "#1f2a55", 6) + `<rect x="64" y="34" width="32" height="32" fill="#e5484d" stroke="#1f2a55" stroke-width="5"/>`,
+  cunghinh: () => `<rect x="4" y="34" width="32" height="32" fill="#e5484d" stroke="#1f2a55" stroke-width="5"/>` + net("M44 43H56M44 57H56", "#1f2a55", 6) + `<rect x="64" y="34" width="32" height="32" fill="#2f7fe0" stroke="#1f2a55" stroke-width="5"/>`,
+  itcham: () => [[20, 5], [50, 3], [80, 1]].map(([x, n], j) => `<rect x="${x - 14}" y="8" width="28" height="84" rx="9" fill="${j === 2 ? "#ffc93c" : "#fff"}" stroke="#1f2a55" stroke-width="4"/>` + Array.from({ length: n }, (_, k) => `<circle cx="${x}" cy="${80 - k * 15}" r="6" fill="#2f7fe0"/>`).join("")).join(""),
+  chamto: () => bongGoi(38, 44, "#2f7fe0", 32) + bongGoi(82, 78, "#2f7fe0", 11) + net("M68 64L96 92M96 64L68 92", "#e5484d", 7),
+  rem: () => `<rect x="14" y="20" width="72" height="72" rx="5" fill="#c2354a" stroke="#1f2a55" stroke-width="5"/><rect x="6" y="10" width="88" height="16" rx="7" fill="#f2b81f" stroke="#1f2a55" stroke-width="5"/><text x="50" y="82" text-anchor="middle" font-size="58" font-weight="800" fill="#fff">?</text>`,
+  xa: () => `<path d="M6 50H94" stroke="#1f2a55" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/>` + net("M36 30L64 70M64 30L36 70", "#e5484d", 10),
+  noi: () => `<path d="M16 14h68a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H48L26 90V70H16A10 10 0 0 1 6 60V24a10 10 0 0 1 10-10z" fill="#fff" stroke="#1f2a55" stroke-width="6" stroke-linejoin="round"/><g fill="#1f2a55"><circle cx="30" cy="42" r="6"/><circle cx="50" cy="42" r="6"/><circle cx="70" cy="42" r="6"/></g>`,
+  doi: () => net("M26 50H74", "#1f2a55", 7) + bongGoi(22, 50, "#9db4cd") + bongGoi(78, 50, "#9db4cd"), le: () => bongGoi(50, 50, "#9db4cd", 22),
+  mau: () => bongGoi(50, 27, "#e5484d") + bongGoi(27, 68, "#2f7fe0") + bongGoi(73, 68, "#f2b81f"),
+  hinh: () => `<g fill="#fff" stroke="#1f2a55" stroke-width="7" stroke-linejoin="round"><circle cx="27" cy="30" r="18"/><rect x="58" y="12" width="34" height="34"/><path d="M50 56L72 92H28z"/></g>`,
+  khuyet: () => `<path d="M50 50V12A38 38 0 1 0 88 50z" fill="#f4b183" stroke="#1f2a55" stroke-width="6" stroke-linejoin="round"/>`, tron: () => `<circle cx="50" cy="50" r="38" fill="#f4b183" stroke="#1f2a55" stroke-width="6"/>`,
+  trencung: () => `<g stroke="#1f2a55" stroke-width="5"><rect x="8" y="46" width="46" height="42" rx="7" fill="#c3d0e0"/><rect x="46" y="46" width="46" height="42" rx="7" fill="#c3d0e0"/><rect x="26" y="14" width="48" height="48" rx="7" fill="#ffe08a"/></g>`,
+  day: () => net("M12 78C40 90 30 20 56 40S70 80 90 18", "#6b5bb5", 8), nhieu: () => `<g fill="#c3d0e0" stroke="#1f2a55" stroke-width="4"><rect x="8" y="60" width="22" height="30"/><rect x="39" y="44" width="22" height="46"/><rect x="70" y="12" width="22" height="78" fill="#ffc93c"/></g>`,
+  it: () => `<g fill="#c3d0e0" stroke="#1f2a55" stroke-width="4"><rect x="8" y="12" width="22" height="78"/><rect x="39" y="36" width="22" height="54"/><rect x="70" y="64" width="22" height="26" fill="#ffc93c"/></g>`,
+  tamgiac: () => `<path d="M50 14L90 84H10z" fill="#9db4cd" stroke="#1f2a55" stroke-width="7" stroke-linejoin="round"/>`, chamxanh: () => bongGoi(50, 50, "#2f7fe0", 34),
+  nuoc: () => `<path d="M50 10C66 34 80 48 80 64a30 27 0 0 1-60 0C20 48 34 34 50 10z" fill="#4db4f0" stroke="#1f2a55" stroke-width="6"/>`,
+  lenh: () => oLenh("phai"),
+};
+const mauGoi = (t) => t.startsWith("kho/") ? mot(t) : /^[nv]\d+$/.test(t) ? (t[0] === "v" ? `<circle cx="50" cy="50" r="44" fill="#ffe08a" stroke="#f2ae1c" stroke-width="7"/>` : "") + `<text x="50" y="74" text-anchor="middle" font-size="68" font-weight="800" fill="#1f2a55">${t.slice(1)}</text>` : GOI[t]();
+export const coGoi = (t) => t.startsWith("kho/") || /^[nv]\d+$/.test(t) || !!GOI[t];
+export const daiGoi = (ds) => `<div class="goi-hinh" aria-hidden="true">${ds.map((t) => `<svg viewBox="0 0 100 100">${mauGoi(t)}</svg>`).join("")}</div>`;

@@ -52,6 +52,7 @@ export default {
     {
       dang: "so-luong",
       en: "Which box has the most pencils?", vi: "Hộp nào có nhiều bút chì nhất?",
+      goiHinh: ["kinh", "nhieu"],
       chon: [{ ve: ["hop", 5], gt: 5 }, { ve: ["hop", 2], gt: 2 }, { ve: ["hop", 3], gt: 3 }], dung: 0, loai: "nhieu-nhat",
       goiY: "Count the pencils in each box.", goiYVi: "Bạn đếm bút trong từng hộp. Most là nhiều nhất.",
       giai: "Five pencils. That is the most!", giaiVi: "5 nhiều hơn 3, 3 nhiều hơn 2.",
@@ -78,6 +79,7 @@ export default {
     {
       dang: "dem", lamThay: true,
       en: "Firefly counted the birds. Which number is wrong?", vi: "Đóm đếm chim rồi ghi số dưới cây. Cây nào Đóm ghi sai nhỉ?",
+      goiHinh: ["so", "timsai"],
       chon: [{ ve: ["caybien", 3, 3] }, { ve: ["caybien", 4, 4] }, { ve: ["caybien", 5, 4] }], dung: 2,
       goiY: "Count the birds. Look at the number.", goiYVi: "Bạn đếm chim trên từng cây, rồi nhìn số ở dưới xem có khớp không.",
       giai: "Five birds, not four! Thank you!", giaiVi: "Cây C có 5 con chim mà Đóm ghi số 4. Hai cây kia Đóm ghi đúng.",

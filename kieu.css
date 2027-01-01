@@ -143,3 +143,15 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 /* câu mở "Ý của bạn": chọn gì cũng được, khung tím để bé biết khác câu đố */
 .nhan-y{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 12px;border-radius:99px;background:#8e6ad8;color:#fff;font-size:.9rem;vertical-align:middle}.nhan-y .bt{width:16px;height:16px}
 .tu-do .chon{border-color:#b79cec;background:#f8f4ff}
+/* nút về trang chủ to, rõ; nút đọc chậm có bạn rùa ở chính giữa */
+.tron.ve-nha{width:68px;height:68px;background:#2f7fe0;color:#fff;border:3px solid #fff;box-shadow:0 3px 0 #1c5bab,0 0 0 2px #2f7fe0}.tron.ve-nha .bt{width:38px;height:38px}
+.tron.cham{width:60px;height:60px;background:linear-gradient(#fff,#eefaf3);border:2px solid #9fdcc3;box-shadow:0 2px 0 #9fdcc3}.tron.cham .bt{width:40px;height:40px;display:block}
+@media (max-width:520px){.tron.ve-nha{width:56px;height:56px}.tron.ve-nha .bt{width:32px;height:32px}}
+@media (max-height:520px){.tron.ve-nha{width:52px;height:52px}.tron.ve-nha .bt{width:30px;height:30px}.tron.cham{width:48px;height:48px}.tron.cham .bt{width:32px;height:32px}}
+/* dải hình gợi câu hỏi, nằm ngay dưới câu hỏi */
+.goi-hinh{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:16px;background:#fff;border:2px solid #cfe0f1}.goi-hinh svg{width:clamp(32px,6.6vh,54px);height:clamp(32px,6.6vh,54px);flex:none}
+.chu-hoi:has(.goi-hinh){grid-template-columns:auto 1fr;column-gap:10px}.chu-hoi:has(.goi-hinh) h1{grid-column:1/-1}.chu-hoi:has(.goi-hinh) .nut-dich{align-self:center}.chu-hoi:has(.goi-hinh) .nut-dich.mo{grid-column:1/-1}
+@media (max-width:520px){.goi-hinh{gap:3px;padding:3px 7px}.goi-hinh svg{width:28px;height:28px}}
+.tron.cham .bt{width:44px;height:44px}.tron.ve-nha .bt{width:42px;height:42px}
+@media (max-width:520px){.tron.ve-nha .bt{width:34px;height:34px}}
+@media (max-height:520px){.tron.ve-nha .bt,.tron.cham .bt{width:32px;height:32px}.goi-hinh svg{width:26px;height:26px}}
