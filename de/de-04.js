@@ -66,12 +66,12 @@ export default {
     },
     {
       dang: "sua-lenh", lamThay: true,
-      en: "Firefly drew the way to the drum. Which arrow is wrong?", vi: "Đóm vẽ đường cho Sóc tới cái trống mà nhầm một mũi tên. Mũi tên nào sai nhỉ?",
-      hinh: ["ban-do-sai", 0, ["phai", "xuong", "trai", "xuong", "phai"], [0, 2, 4], ["phai", "xuong", "phai", "xuong", "phai"], ["school-drum", 3, 2]], noi: ["kho/school-drum"],
-      chon: [{ ve: ["co-the", "phai", 0], en: "arrow A" }, { ve: ["co-the", "trai", 1], en: "arrow B" }, { ve: ["co-the", "phai", 2], en: "arrow C" }], dung: 1,
-      goiY: "One arrow is one step.", goiYVi: "Mỗi mũi tên là một ô. Bạn đặt ngón tay lên Sóc rồi đi từng bước, tới đâu thì đi xa cái trống?",
-      giai: "Arrow B goes back. It should go right!", giaiVi: "Mũi tên B quay lại bên trái. Đổi thành sang phải thì Sóc tới đúng cái trống.",
-      kyNang: "Tìm và sửa chỗ sai trong một chuỗi lệnh", neuSai: "Dán 5 mũi tên giấy trên sàn, cố tình dán sai một cái. Con đi thử rồi sửa lại cho tới đích.",
+      en: "Oops! One arrow is wrong. Which arrow should go there?", vi: "Ối! Mũi tên khoanh đỏ sai rồi. Nên thay bằng mũi tên nào để Sóc tới cái trống?",
+      hinh: ["ban-do-sai", 0, ["phai", "xuong", "trai", "xuong", "phai"], 2, ["phai", "xuong", "phai", "xuong", "phai"], ["school-drum", 3, 2]], noi: ["kho/school-drum"],
+      chon: [{ ve: ["mot-lenh", "xuong"], en: "down" }, { ve: ["mot-lenh", "phai"], en: "right" }, { ve: ["mot-lenh", "len"], en: "up" }], dung: 1,
+      goiY: "One arrow is one step.", goiYVi: "Mỗi mũi tên là một ô. Bạn đặt ngón tay lên Sóc rồi đi hai bước đầu, tới đó thì nên rẽ hướng nào?",
+      giai: "Go right, not left! Now we reach the drum!", giaiVi: "Mũi tên khoanh đỏ quay lại bên trái. Thay bằng mũi tên sang phải thì Sóc tới đúng cái trống.",
+      kyNang: "Tìm cách sửa chỗ sai trong một chuỗi lệnh", neuSai: "Dán 5 mũi tên giấy trên sàn, cố tình dán sai một cái. Con đi thử rồi sửa lại cho tới đích.",
     },
     {
       dang: "bu-thieu",

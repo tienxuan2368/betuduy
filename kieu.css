@@ -78,7 +78,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .loi-dom{display:flex;align-items:center;gap:10px;min-width:0}
 .loi-dom img{width:clamp(48px,9vh,84px);height:clamp(48px,9vh,84px);object-fit:contain;flex:none}
 /* nút dịch nhỏ dưới câu hỏi: bấm thì chính nó thành câu tiếng Việt, bấm lại thì ẩn */
-.chu-hoi{display:grid;justify-items:start;gap:4px;min-width:0}.nut-dich{min-height:32px;padding:3px 12px;border-radius:99px;background:#fff;border:2px solid #c3d4e8;color:#3f5a86;font-weight:700;font-size:.85rem;line-height:1.25;text-align:left}.nut-dich.mo{background:none;border-color:transparent;padding:3px 0;font-weight:600;font-size:clamp(.88rem,2.2vh,1.02rem);color:#4a5878}
+.chu-hoi{display:grid;justify-items:start;gap:4px;min-width:0}.hang-dich{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.toa-do{font-size:.85rem;font-weight:600;color:#5b6f92;white-space:nowrap}.nut-dich{min-height:32px;padding:3px 12px;border-radius:99px;background:#fff;border:2px solid #c3d4e8;color:#3f5a86;font-weight:700;font-size:.85rem;line-height:1.25;text-align:left}.nut-dich.mo{background:none;border-color:transparent;padding:3px 0;font-weight:600;font-size:clamp(.88rem,2.2vh,1.02rem);color:#4a5878}
 .nut-nghe{display:flex;gap:8px;align-items:center}
 .hinh{grid-area:hinh;min-height:0;background:#fff;border-radius:var(--r);padding:clamp(6px,1.4vh,18px)}
 .hinh svg{width:100%;height:100%;display:block}

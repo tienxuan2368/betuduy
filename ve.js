@@ -53,6 +53,7 @@ const VAT = {
   // tim hoặc sao nhiều màu cho câu đổi tiêu chí
   nhan: (k, m) => `<path d="${k === "tim" ? "M50 88C18 66 8 48 8 32 8 18 19 9 31 9c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 23 0 16-10 34-42 56z" : "M50 6L63 36 95 39 71 60 78 92 50 75 22 92 29 60 5 39 37 36z"}" fill="${MAU[m][0]}" stroke="#232a54" stroke-width="4" stroke-linejoin="round"/>${k === "tim" ? `<path d="M22 34q1-11 11-12" stroke="${MAU[m][1]}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<path d="M45 30l-5 12-12 2" stroke="${MAU[m][1]}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}`,
   // đèn hoặc mũi tên kèm thẻ tên A, B, C giống thẻ trong hình
+  "mot-lenh": (l) => oLenh(l),
   "co-the": (t, i) => `<g transform="translate(14 0) scale(.72)">${["phai", "trai", "xuong"].includes(t) ? oLenh(t) : mot("kho/" + t)}</g>${the(50, 86, i, 13)}`,
   // con vật, bên cạnh là vòng tròn phóng to dấu chân của nó, không đè lên con vật
   chan: (t, k) => mot(t, 2, 1, 98, 98) + `<circle cx="145" cy="50" r="42" fill="#fff" stroke="#232a54" stroke-width="2.500"/><g transform="translate(145 50) scale(2.35)" fill="#e8721c" stroke="#e8721c">${{ ga: DAU_NGON, tron: DAU_TRON, mang: DAU_MANG }[k]}</g>`,
@@ -176,7 +177,7 @@ const NGON = '<path d="M0 10L0-13M0 8L-10-8M0 8L10-8" fill="none" stroke-width="
 const DAU_MANG = `<path d="M0 9L-10-8Q-5-7 0-13 5-7 10-8z" opacity=".75" stroke="none"/>${NGON}`, DAU_NGON = `${NGON}<path d="M0 10L0 15" stroke-width="3.600" stroke-linecap="round"/>`;
 const the = (x, y, i, r = 17) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1f2a55" stroke="#fff" stroke-width="${r / 6}"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-size="${r * 1.1}" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
 const oHoi = (x, y, c) => `<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="${c * .18}" fill="#fff" stroke="#1f2a55" stroke-width="4" stroke-dasharray="9 7"/><text x="${x + c / 2}" y="${y + c * .73}" text-anchor="middle" font-size="${c * .64}" font-weight="800" fill="#1f2a55">?</text>`; // chỗ bé phải tìm
-const oLenh = (l) => { const [u, v] = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1] }[l]; return `<rect x="6" y="6" width="88" height="88" rx="16" fill="#2f7fe0" stroke="#232a54" stroke-width="4"/>${muiTen(50 - u * 27, 50 - v * 27, 50 + u * 31, 50 + v * 31, "#fff", 11)}`; };
+const oLenh = (l) => { const [u, v] = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1], len: [0, -1] }[l]; return `<rect x="6" y="6" width="88" height="88" rx="16" fill="#2f7fe0" stroke="#232a54" stroke-width="4"/>${muiTen(50 - u * 27, 50 - v * 27, 50 + u * 31, 50 + v * 31, "#fff", 11)}`; };
 const DAU_TRON = `<ellipse cy="5" rx="7.500" ry="6" stroke="none"/><g stroke="none"><circle cx="-8" cy="-4" r="3"/><circle cx="-3" cy="-8" r="3"/><circle cx="3" cy="-8" r="3"/><circle cx="8" cy="-4" r="3"/></g>`;
 // phố đêm: trời xanh thẫm, trăng, mặt đường sáng hơn để vật nổi rõ
 const dem = (w, h, dat, tr = w - 46) => `<rect width="${w}" height="${h}" rx="16" fill="#35458f"/><circle cx="${tr}" cy="34" r="20" fill="#ffe89a"/><g fill="#ffe89a">${[[30, 24], [120, 44], [214, 20], [330, 40], [436, 22]].filter(([x]) => Math.abs(x - tr) > 44 && x < w - 10).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g><path d="M0 ${dat}H${w}V${h - 16}a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#dfe6f7"/>`;
@@ -363,13 +364,13 @@ const CANH = {
   },
   // Đóm treo đèn sai một chỗ: the[i] là vị trí mang thẻ A, B, C
   "day-sai": (day, the3) => svg(`${day.length * 84 + 16} 168`, `<path d="M0 12H${day.length * 84 + 16}" stroke="#232a54" stroke-width="5"/>` + day.map((t, i) => `<path d="M${50 + i * 84} 12v16" stroke="#232a54" stroke-width="3"/>` + dat2(t, 10 + i * 84, 24, 80)).join("") + the3.map((v, i) => the(50 + v * 84, 138, i, 22)).join("")),
-  // Đóm vẽ sai một mũi tên: the3[i] là mũi tên mang thẻ A, B, C; dung là lệnh đã sửa, đường đúng chỉ hiện khi đã trả lời
-  "ban-do-sai": (cot, lenh, the3, dung, dich) => {
+  // Đóm vẽ sai một mũi tên: saiO là mũi tên bị khoanh đỏ; dung là lệnh đã sửa, đường đúng chỉ hiện khi đã trả lời
+  "ban-do-sai": (cot, lenh, saiO, dung, dich) => {
     const o = 92, x0 = 66, y0 = 122, H = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1] }; let t = "", x = cot, y = 0, p = `M${x0 + x * o + 46} ${y0 + 46}`;
-    lenh.forEach((l, i) => { const a = 250 - lenh.length * 44 + i * 88, k = the3.indexOf(i); t += `<g transform="translate(${a + 8} 2) scale(.72)">${oLenh(l)}</g>${k < 0 ? "" : the(a + 44, 92, k, 17)}`; });
+    lenh.forEach((l, i) => { const a = 250 - lenh.length * 44 + i * 88, k = i === saiO; t += `<g transform="translate(${a + 8} 18) scale(.72)">${oLenh(l)}</g>${k ? `<circle cx="${a + 44}" cy="54" r="46" fill="none" stroke="#e5484d" stroke-width="7"/>` : ""}`; });
     dung.forEach((l) => { x += H[l][0]; y += H[l][1]; p += `L${x0 + x * o + 46} ${y0 + y * o + 46}`; });
     for (let h = 0; h < 3; h++) for (let c = 0; c < 4; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="${(h + c) % 2 ? "#f4f9ee" : "#e6f2dc"}" stroke="#9fb0c4" stroke-width="2.500"/>`;
-    return svg("660 404", `<g transform="translate(80 0)">` + t + mot("soc", -76, 0, 80, 84) + dat2(dich[0], 494, 2, 80) + mot("soc", x0 + cot * o + 5, y0 + 4, 82, 84) + dat2(dich[0], x0 + dich[1] * o + 8, y0 + dich[2] * o + 8, 76) + `<path class="duong-di" d="${p}" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/></g>`);
+    return svg("660 404", `<g transform="translate(80 0)">` + t + mot("soc", -76, 12, 80, 84) + dat2(dich[0], 494, 14, 80) + mot("soc", x0 + cot * o + 5, y0 + 4, 82, 84) + dat2(dich[0], x0 + dich[1] * o + 8, y0 + dich[2] * o + 8, 76) + `<path class="duong-di" d="${p}" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/></g>`);
   },
   // bóng của lân rơi giữa ao, xa bờ
   "bong-ao": () => svg("640 260", dem(640, 260, 150) + `<path d="M196 196c0-44 92-62 222-62s206 24 206 62-88 56-214 56-214-14-214-56z" fill="#4db4ee" stroke="#232a54" stroke-width="4"/><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"><path d="M270 176q16-8 32 0M300 226q16-8 32 0M540 214q14-7 28 0"/><path d="M372 220q42 18 84 0"/></g>` + dat2("ball-red", 372, 128, 84) + `<g transform="translate(190 42) scale(-1.800 1.800)">${VAT.kho("lion-dance")}</g>`),

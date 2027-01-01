@@ -27,11 +27,13 @@ export const DANH_MUC = [
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
-// Số sao của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ sao: Level 1 là 24, Level 5 là 120. Muốn nhiều sao thì phải làm được cái khó
-const KHO = [1, 2, 3, 2], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
+// Level 1-3: 12 câu (3-4-3-2). Level 4-5: 20 câu (5-7-5-3)
+export const CHIA = (cap) => (cap > 3 ? [5, 7, 5, 3] : [3, 4, 3, 2]), soCauCap = (cap) => CHIA(cap).reduce((a, b) => a + b);
+// Số sao của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ sao: Level 1 là 24, Level 2 là 48, Level 3 là 72, Level 4 là 160, Level 5 là 200. Muốn nhiều sao thì phải làm được cái khó
+const KHO = [1, 2, 3, 2], CHANG = Object.fromEntries([1, 4].map((cap) => [soCauCap(cap), CHIA(cap).flatMap((so, c) => Array(so).fill(c))]));
 export const diemChang = (cap, c) => cap * KHO[c];
-export const changCau = (i) => CHANG[i];
-export const diemCau = (cap, i) => diemChang(cap, CHANG[i]);
-export const diemDe = (cap) => CHANG.reduce((a, c) => a + diemChang(cap, c), 0);
+export const changCau = (i, so = 12) => CHANG[so][i]; // so: đề có mấy câu
+export const diemCau = (cap, i) => diemChang(cap, changCau(i, soCauCap(cap)));
+export const diemDe = (cap) => CHIA(cap).reduce((a, so, c) => a + so * diemChang(cap, c), 0);
 // Mỗi nhóm chuyện một hình nhỏ để bé chưa đọc được vẫn nhận ra
 export const HINH_NHOM = { "Trường học": "school", "Ngày vui": "cake", "Nhà bà": "basket", "Phố đèn lồng": "round-lantern", "Đóm đi khắp nơi": "airplane" };
