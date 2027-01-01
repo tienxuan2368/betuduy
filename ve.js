@@ -3,7 +3,7 @@ export const MAU = { do: "#e5484d", xanh: "#2f7fe0", vang: "#f7c325", la: "#3aa6
 export const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
 const svg = (vb, t, cls = "") => `<svg class="${cls}" viewBox="0 0 ${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${t}</svg>`;
 
-const ANH_VAT = ["tay", "but", "sach", "cap-do", "cap-xanh", "cap-vang", "tao", "hoa", "chim", "chim-bay", "nha", "ho", "cay", "cong-truong"];
+const ANH_VAT = ["tay", "but", "sach", "cap-do", "cap-xanh", "cap-vang", "tao", "hoa", "chim", "chim-bay", "nha", "ho", "cay", "cong-truong", "kho/school"];
 export const anhVat = ANH_VAT.map((t) => t + ".webp");
 const mot = (t, x = 0, y = 0, w = 100, h = 100) => `<image href="hinh/${t}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
 // Mặt cười cho hình phẳng: hình vẫn vẽ bằng mã để đúng chuẩn hình học
@@ -22,7 +22,7 @@ const VAT = {
   nha: () => mot("nha"),
   ho: () => mot("ho"),
   cay: () => mot("cay"),
-  truong: () => mot("cong-truong"),
+  truong: () => mot("kho/school"),
   co: (m) => {
     // Màu kèm hoa văn để bé khó phân biệt màu vẫn nhận ra
     const van = { do: "", xanh: `<g stroke="#fff" stroke-width="5" opacity=".85"><path d="M30 24h48M30 38h48M30 52h48"/></g>`, la: `<g fill="#fff" opacity=".9"><circle cx="40" cy="26" r="5"/><circle cx="58" cy="26" r="5"/><circle cx="49" cy="40" r="5"/><circle cx="67" cy="40" r="5"/><circle cx="40" cy="53" r="5"/><circle cx="58" cy="53" r="5"/></g>` }[m];
@@ -86,6 +86,8 @@ const CANH = {
     return svg("474 334", nen + tren + anh("na.webp", 0, 80, 96, 170));
   },
   den: () => svg("220 240", `<rect x="100" y="170" width="20" height="70" fill="#59637a"/><rect x="55" y="6" width="110" height="176" rx="20" fill="#2b3246"/><circle cx="110" cy="54" r="38" fill="#e5484d"/><circle cx="110" cy="136" r="38" fill="#3e485f"/><g fill="#fff"><circle cx="110" cy="31" r="7"/><rect x="101" y="40" width="18" height="24" rx="6"/><rect x="102" y="60" width="7" height="22" rx="3"/><rect x="111" y="60" width="7" height="22" rx="3"/></g><g fill="#59637a"><circle cx="112" cy="114" r="7"/><path d="M104 123h15l3 18-7 2 8 20-8 3-9-20-9 19-7-3 10-24z"/></g>`),
+// Na đứng chờ trên vỉa hè, trường ở bên kia đường; không vẽ bé bước xuống đường
+"via-he": () => svg("420 250", `<rect width="420" height="250" rx="16" fill="#dff1ff"/><rect y="78" width="420" height="34" fill="#a9d98a"/><rect y="108" width="420" height="10" fill="#e9dcc3"/><rect y="118" width="420" height="72" fill="#6f7a8d"/><g fill="#fff">${[0, 1, 2, 3, 4].map((i) => `<rect x="${176 + i * 26}" y="120" width="15" height="68"/>`).join("")}</g><rect y="190" width="420" height="60" fill="#f1e4cb"/><path d="M0 190H420" stroke="#d3c19b" stroke-width="5"/>` + mot("kho/school", 176, 2, 116, 112) + anh("na.webp", 66, 96, 100, 148)),
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
 export const canh = (ten, ...a) => CANH[ten](...a);
