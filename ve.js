@@ -28,6 +28,8 @@ const VAT = {
   // Cờ đỏ sao vàng: tỉ lệ 2:3, tâm sao ở giữa cờ, đầu cánh sao cách tâm 1/5 chiều dài
   covn: () => { const d = [...Array(10)].map((_, k) => { const r = k % 2 ? 16.8 * .382 : 16.8, g = ((k * 36 - 90) * Math.PI) / 180; return `${55 + r * Math.cos(g)},${37 + r * Math.sin(g)}`; }).join(" "); return `<rect x="6" y="5" width="7" height="92" rx="3" fill="#8a5a3b"/><circle cx="9.500" cy="5" r="5" fill="#f2c230"/><rect x="13" y="9" width="84" height="56" fill="#da251d"/><polygon points="${d}" fill="#ffff00"/>`; },
   banh: (goc) => banh({ 45: 33, 90: 26, 180: 27 }[goc], goc > 120 ? 50 : 74, 48, -90, goc - 90),
+  // cây có n con chim đậu, mỗi con một chỗ riêng
+  caychim: (n) => `<rect x="43" y="78" width="14" height="22" rx="4" fill="#a8714f"/><path d="M50 0C72 0 86 8 90 22C104 30 104 66 90 74C78 88 22 88 10 74C-4 66 -4 30 10 22C14 8 28 0 50 0z" fill="#b5e3a6"/>` + [[4, 42], [36, 50], [68, 42], [19, 10], [52, 10]].slice(0, n).map(([x, y]) => mot("chim", x - 1, y, 31, 31)).join("").replaceAll("<image", `<image class="vat"`),
   thiep: (c) => `<g transform="translate(2 6) scale(.64)">${thiep(c)}</g>`,
   hinh: (k) => ({ tron: `<circle cx="50" cy="50" r="40" fill="#8e6ad8"/>${mat(46)}`, vuong: `<rect x="14" y="14" width="72" height="72" rx="3" fill="#8e6ad8"/>${mat(46)}`, tamgiac: `<path d="M50 8L95 88H5z" fill="#8e6ad8"/>${mat(58)}` })[k],
   hop: (n) => {
@@ -82,9 +84,9 @@ const CANH = {
     let n = 0; const khay = (ds, x) => `<rect x="${x}" y="8" width="226" height="232" rx="26" fill="#f9cdb0" stroke="#ef7c5a" stroke-width="8"/>` + ds.map((c, i) => dat("kho", x + 18 + (i % 2) * 102, 34 + Math.floor(i / 2) * 106, 88, [c], c === ten ? ++n : "")).join("");
     return svg("490 250", khay(a, 8) + khay(b, 256));
   },
-  "banh-khuyet": (goc) => svg("220 220", `<circle cx="110" cy="110" r="106" fill="#eef4fa" stroke="#8fb6dd" stroke-width="4"/>` + banh(110, 110, 92, goc - 90, 270)),
+  "banh-khuyet": (goc) => svg("256 256", `<circle cx="128" cy="128" r="106" fill="#eef4fa" stroke="#8fb6dd" stroke-width="4"/>` + banh(128, 128, 92, goc - 90, 270)),
   // ba tấm thiệp chồng nhau, liệt kê từ dưới lên trên
-  "chong-thiep": (...m) => svg("350 262", m.map((c, i) => `<g transform="${["translate(98 112)", "translate(156 30) rotate(6 75 75)", "translate(36 12) rotate(-5 75 75)"][i]}">${thiep(c)}</g>`).join("")),
+  "chong-thiep": (...m) => svg("350 262", m.map((c, i) => `<g transform="${["translate(20 14) rotate(-6 75 70)", "translate(178 14) rotate(6 75 70)", "translate(100 112)"][i]}">${thiep(c)}</g>`).join("")),
   // xếp hàng chờ tới lượt: người đầu hàng đứng sát bạn nhận quà bên phải
   "xep-hang": (...m) => svg("720 214", `<ellipse cx="645" cy="196" rx="62" ry="12" fill="#e6edf5"/>` + anh("tho.webp", 565, 12, 160, 184) + m.map((c, i) => dat("kho", 404 - i * 134, 72, 92, [c], i + 1) + dat2("box-closed", 496 - i * 134, 126, 38)).join("") + muiTenCong(20, 196, 560, 196, 0, 12)),
   // dây bóng bay: noi[i] = dây của bóng thứ i dẫn tới đích thứ mấy
@@ -107,6 +109,12 @@ const CANH = {
   },
 
   "ban-banh": () => svg("520 300", `<ellipse cx="260" cy="286" rx="225" ry="13" fill="#eef2f7"/>` + ban(110, 132, 300, 154) + dat2("cake", 198, 8, 124) + dat2("balloon-red", 4, 20, 110) + dat2("balloon-yellow", 406, 20, 110)),
+  // trời mưa: Thỏ chưa có gì che
+  "troi-mua": () => svg("480 250", `<rect width="480" height="250" rx="16" fill="#dcebf7"/><rect y="206" width="480" height="44" rx="14" fill="#b9d9a6"/>` + dat2("cloud", 26, -6, 140) + dat2("cloud", 314, -6, 140) + `<g stroke="#4f9bd8" stroke-width="6" stroke-linecap="round">${[[60, 124], [110, 150], [84, 190], [150, 112], [340, 124], [396, 116], [366, 164], [424, 152], [404, 196], [142, 186]].map(([x, y]) => `<path d="M${x} ${y}l-7 22"/>`).join("")}</g>` + anh("tho.webp", 150, 84, 180, 156)),
+  // trống trường kêu: trống ở giữa, sóng âm hai bên
+  "trong-truong": () => svg("480 250", dat2("school-drum", 130, 14, 220) + `<g fill="none" stroke="#f2a24a" stroke-width="9" stroke-linecap="round"><path d="M104 74q-26 44 0 88M70 52q-42 66 0 132M376 74q26 44 0 88M410 52q42 66 0 132"/></g>`),
+  // Thỏ mời bé bánh kem: bánh ở giữa, mũi tên từ Thỏ sang bé
+  "moi-banh": () => svg("520 250", `<ellipse cx="95" cy="238" rx="74" ry="9" fill="#eef2f7"/><ellipse cx="428" cy="238" rx="66" ry="9" fill="#eef2f7"/>` + anh("tho.webp", -10, 12, 210, 230) + `<rect x="196" y="206" width="130" height="14" rx="7" fill="#8fb6dd"/>` + dat2("cake", 202, 98, 118) + muiTenCong(186, 62, 346, 62, -34, 11) + anh("na.webp", 330, 26, 200, 214)),
   "sinh-nhat": () => svg("480 250", dat2("star-lantern", 4, 4, 112) + dat2("round-lantern", 366, 4, 112) + anh("tho.webp", 120, 2, 240, 244) + dat2("box-closed", 24, 138, 108) + dat2("cake", 348, 130, 116)),
   // gộp, level thấp: bên cho đứng trái, bên nhận đứng phải, mũi tên cong từ trái sang phải
   them: (a, b) => {
@@ -130,7 +138,7 @@ const CANH = {
   luoi: (lenh, dich) => {
     const o = 100, x0 = 10, y0 = 70; let t = "";
     lenh.forEach((l, i) => { const x = 62 + i * 70; t += `<g class="the" data-i="${i}"><rect x="${x}" y="4" width="56" height="52" rx="10" fill="#1f2a55"/>${l === "phai" ? muiTen(x + 12, 30, x + 45, 30, "#fff", 6) : l === "xuong" ? muiTen(x + 28, 14, x + 28, 48, "#fff", 6) : muiTen(x + 44, 30, x + 11, 30, "#fff", 6)}</g>`; });
-    for (let h = 0; h < 2; h++) for (let c = 0; c < 3; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="${(h + c) % 2 ? "#eef6e4" : "#fff"}" stroke="#9fb0c4" stroke-width="3"/>`;
+    for (let h = 0; h < 2; h++) for (let c = 0; c < 3; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="#f4f9ee" stroke="#9fb0c4" stroke-width="3"/>`;
     t += anh("tho.webp", x0 + 4, y0 + 2, 92, 95);
     dich.forEach((d, c) => (t += dat(d, x0 + c * o + 12, y0 + o + 12, 76)));
     let x = x0 + 62, y = y0 + 50, p = `M${x} ${y}`;
@@ -141,7 +149,7 @@ const CANH = {
   duong: (dich, noi) => {
     const y = (i) => 52 + i * 112; let nen = "", tren = "";
     noi.forEach((d, i) => {
-      const p = `M128 ${y(i)}C190 ${y(i) - 70} 200 ${y(i) + 60} 235 ${(y(i) + y(d)) / 2}S300 ${y(d) + (d ? -46 : 56)} 372 ${y(d)}`;
+      const p = d === i ? `M128 ${y(i)}C168 ${y(i) - 62} 196 ${y(i) - 30} 222 ${y(i) + 4}S286 ${y(i) + 62} 318 ${y(i) + 8}S350 ${y(i) - 6} 372 ${y(i)}` : `M128 ${y(i)}C190 ${y(i) - 70} 200 ${y(i) + 60} 235 ${(y(i) + y(d)) / 2}S300 ${y(d) + (d ? -46 : 56)} 372 ${y(d)}`;
       nen += `<g class="duong" data-i="${i}"><path d="${p}" stroke="#fff" stroke-width="24" fill="none"/><path class="long" d="${p}" stroke="${DUONG[i]}" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
       tren += `<circle cx="122" cy="${y(i)}" r="27" fill="${DUONG[i]}" stroke="#fff" stroke-width="4"/><text x="122" y="${y(i) + 12}" text-anchor="middle" font-size="33" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
     });
