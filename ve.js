@@ -1,5 +1,6 @@
 import ve2 from "./ve2.js";
 import ve3 from "./ve3.js";
+import ve4 from "./ve4.js";
 // Mỗi vật là một ảnh riêng do Codex vẽ; số lượng và vị trí do mã xếp theo dữ liệu nên đếm luôn đúng.
 const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
 // Câu tìm đường: Level 1 mỗi đường một màu; từ Level 2 mọi đường cùng màu, có viền đậm và khoảng hở trắng để thấy đường nào đi trên
@@ -92,7 +93,7 @@ const VAT = {
   nuala: (k) => nuaLa(k),
   chongchong: (m) => `<path d="M50 44V97" stroke="#232a54" stroke-width="8" stroke-linecap="round"/><path d="M50 44V97" stroke="#d9a04f" stroke-width="4" stroke-linecap="round"/>` + [0, 90, 180, 270].map((g) => `<g transform="rotate(${g} 50 40)" stroke="#232a54" stroke-width="2.500" stroke-linejoin="round"><path d="M50 40L50 4 82 22z" fill="${MAU[m][0]}"/><path d="M50 40L82 22 66 40z" fill="${MAU[m][1]}"/></g>`).join("") + `<circle cx="50" cy="40" r="5.500" fill="#fff" stroke="#232a54" stroke-width="2.500"/>`,
   thunghang: (m) => `<rect x="3" y="26" width="94" height="52" rx="3" fill="${MAU[m][0]}" stroke="#232a54" stroke-width="3.500"/>` + [16, 28, 40, 52, 64, 76, 88].map((x) => `<path d="M${x - 2} 33V71" stroke="${MAU[m][1]}" stroke-width="4"/>`).join(""),
-  daylenh: (...ds) => ds.map((l, i) => { const a = 95 - ds.length * 23 + i * 46, [u, v] = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1], len: [0, -1] }[l]; return `<rect x="${a + 2}" y="29" width="42" height="42" rx="9" fill="#1f2a55"/>${muiTen(a + 23 - u * 12, 50 - v * 12, a + 23 + u * 14, 50 + v * 14, "#fff", 5)}`; }).join(""),
+  daylenh: (...ds) => ds.map((l, i) => { const a = (ds.length > 4 ? 118 : 95) - ds.length * 23 + i * 46, [u, v] = { phai: [1, 0], trai: [-1, 0], xuong: [0, 1], len: [0, -1] }[l]; return `<rect x="${a + 2}" y="29" width="42" height="42" rx="9" fill="#1f2a55"/>${muiTen(a + 23 - u * 12, 50 - v * 12, a + 23 + u * 14, 50 + v * 14, "#fff", 5)}`; }).join(""),
   aothun: (m) => aoThun(m),
   odien: () => `<rect x="12" y="12" width="76" height="76" rx="14" fill="#fff" stroke="#232a54" stroke-width="4"/><circle cx="50" cy="50" r="27" fill="#eef2f8" stroke="#232a54" stroke-width="3"/><circle cx="39" cy="50" r="5" fill="#232a54"/><circle cx="61" cy="50" r="5" fill="#232a54"/>`,
   nhomphao: (n) => `<rect x="2" y="2" width="96" height="96" rx="12" fill="#2d3a80" stroke="#232a54" stroke-width="3"/>` + { 1: [[50, 50]], 3: [[50, 26], [28, 68], [72, 68]], 5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[30, 22], [70, 22], [30, 50], [70, 50], [30, 78], [70, 78]], 7: [[30, 20], [70, 20], [20, 50], [50, 50], [80, 50], [30, 80], [70, 80]], 8: [[20, 20], [50, 20], [80, 20], [32, 50], [68, 50], [20, 80], [50, 80], [80, 80]] }[n].map(([x, y], i) => `<g class="cham">${tiaPhao(x, y, 11, ["#ffd34d", "#ff8fb0", "#8fe3ff"][i % 3])}</g>`).join(""),
@@ -139,9 +140,9 @@ const tamTham = (x, y, a, b) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}
 const vongDat = (x, y, a = 36, b = 15) => `<ellipse cx="${x}" cy="${y - 3}" rx="${a}" ry="${b}" fill="none" stroke="#232a54" stroke-width="6"/><ellipse cx="${x}" cy="${y - 3}" rx="${a}" ry="${b}" fill="none" stroke="#e5484d" stroke-width="3.500"/>`;
 // bóng nắng: chính hình đồ chơi lật xuống mặt đất, kéo về phía ngược với mặt trời
 const doChoiNang = (x, y, c, t = "toy-dinosaur") => { const d = y + c * .9; return `<filter id="den-bong"><feColorMatrix values="0 0 0 0 .14 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .6 0"/></filter><g transform="matrix(1 0 -.62 -.42 ${.62 * d} ${1.420 * d})" filter="url(#den-bong)">${mot("kho/" + t, x, y, c, c)}</g>` + mot("kho/" + t, x, y, c, c); };
-const DET = { hangca: 60, daylenh: 48, vancau: 34 }; // vật dẹt: bỏ bớt khoảng trống trên dưới
+const DET = { hangden: 50, hangca: 60, daylenh: 48, vancau: 34 }; // vật dẹt: bỏ bớt khoảng trống trên dưới
 export const RONG = new Set(["haiban", "hangvat", "chiathiep", "hangca", "vongbong", "daylenh", "vancau", "capvat", "chan"]); // vật vẽ trong ô ngang 190 x 100
-export const vat = (ten, ...a) => svg(DET[ten] ? "190 " + DET[ten] : RONG.has(ten) ? "190 100" : "100 100", DET[ten] ? `<g transform="translate(0 ${DET[ten] / 2 - 50})">${VAT[ten](...a)}</g>` : VAT[ten](...a), "vat-don");
+export const vat = (ten, ...a) => svg(DET[ten] ? (ten === "daylenh" && a.length > 4 ? "236 " : "190 ") + DET[ten] : RONG.has(ten) ? "190 100" : "100 100", DET[ten] ? `<g transform="translate(0 ${DET[ten] / 2 - 50})">${VAT[ten](...a)}</g>` : VAT[ten](...a), "vat-don");
 const dat = (ten, x, y, c, a = [], so = "") =>
   `<g class="vat" transform="translate(${x} ${y}) scale(${c / 100})">${VAT[ten](...a)}${so === "" ? "" : `<g class="so-dem"><circle cx="50" cy="-16" r="19" fill="#1f2a55"/><text x="50" y="-7" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">${so}</text></g>`}</g>`;
 const muiTen = (x1, y1, x2, y2, mau = "#1f2a55", w = 7) => {
@@ -409,7 +410,7 @@ const CANH = {
 "via-he": () => svg("420 310", `<rect width="420" height="310" rx="16" fill="#dff1ff"/><rect y="78" width="420" height="34" fill="#a9d98a"/><rect y="108" width="420" height="10" fill="#e9dcc3"/><rect y="118" width="420" height="72" fill="#6f7a8d"/><g fill="#fff">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="172" y="${120.5 + i * 11.8}" width="124" height="6.800"/>`).join("")}</g><rect y="190" width="420" height="120" rx="12" fill="#f1e4cb"/><path d="M0 190H420" stroke="#d3c19b" stroke-width="5"/>` + mot("kho/school", 176, 2, 116, 112) + anh("na.webp", 66, 198, 110, 108)),
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
-for (const f of [ve2, ve3]) { const m = f({ mot, dat, dat2, svg, hoaDao, muiTenCong, muiTen, oHoi, MAU, VAT, NEN, doiMau, mat }); Object.assign(VAT, m.VAT); Object.assign(CANH, m.CANH); m.RONG.forEach((x) => RONG.add(x)); } // Đề 11 tới 16, rồi Đề 17 tới 23
+for (const f of [ve2, ve3, ve4]) { const m = f({ mot, dat, dat2, svg, hoaDao, muiTenCong, muiTen, oHoi, MAU, VAT, NEN, doiMau, mat }); Object.assign(VAT, m.VAT); Object.assign(CANH, m.CANH); m.RONG.forEach((x) => RONG.add(x)); } // Đề 11 tới 16, Đề 17 tới 23, Đề 24 tới 27
 export const canh = (ten, ...a) => CANH[ten](...a);
 // Làm nổi vật mà câu hỏi nói tới: một quầng sáng vàng dịu phía sau. Chỉ dùng cho vật câu hỏi gọi tên, không bao giờ cho đáp án (KHUNG mục 0c5)
 let soNoi = 0;
