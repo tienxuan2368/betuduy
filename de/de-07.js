@@ -1,7 +1,7 @@
 // ĐỀ 07. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
   ma: "de-07", ten: "The Mystery Letter", tenVi: "Lá thư bí ẩn", muc: "co-ban", cap: 3, ban: 1, truyen: "tau-bong-muoi",
-  tranh: "canh-tau-muoi.webp",
+  tranh: "canh-la-thu.webp",
   nhiemVu: { en: "Find your shadow in the sun!", vi: "Ra nắng tìm bóng của mình, thử làm bóng to lên rồi nhỏ lại." },
   chaoVi: "Có một lá thư chưa ghi tên người nhận! Mình đi tìm xem thư gửi cho ai nhé!",
   ket: { tieuDe: "Thư gửi cho ai?", en: "Look! The letter is for you! Thank you, my friend!", vi: "Nhìn kìa! Lá thư ấy gửi cho chính {bạn} đấy! Cảm ơn vì đã đi cùng mình cả chặng đường nhé!" },

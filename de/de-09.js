@@ -1,7 +1,7 @@
 // ĐỀ 09. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
   ma: "de-09", ten: "Who Plays the Drum?", tenVi: "Ai đánh trống thế?", muc: "co-ban", cap: 2, ban: 1, truyen: "lan-tuyet",
-  tranh: "canh-lan-tuyet.webp",
+  tranh: "canh-ai-trong.webp",
   nhiemVu: { en: "Do a lion dance with your family!", vi: "Trùm chiếc khăn lên đầu, cả nhà cùng múa lân nhé." },
   chaoVi: "Ở đâu có tiếng tùng tùng tùng thế nhỉ? Mình cùng đi theo tiếng trống nhé!",
   ket: { tieuDe: "Ai đánh trống thế?", en: "Boom, boom! The penguins play the drum! Happy Tet, my friend!", vi: "Tùng tùng! Hoá ra các bạn cánh cụt đánh trống cho lân múa! Chúc {bạn} một cái Tết thật vui!" },

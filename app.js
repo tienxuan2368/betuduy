@@ -1,4 +1,4 @@
-import { DANH_MUC, HINH_NHOM, changCau, diemCau, diemChang, diemDe } from "./danh-muc.js";
+import { DANH_MUC, changCau, diemCau, diemChang, diemDe } from "./danh-muc.js";
 import { vat, canh, datCap, lamNoi, RONG } from "./ve.js";
 import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, docDap } from "./am-thanh.js";
 import { gioiThieu, timHieu, chanTrang, bangDiem, TEN_CHANG, LEVEL } from "./gioi-thieu.js";
@@ -249,15 +249,14 @@ function veNhanh(cay) {
   ve1(); new ResizeObserver(ve1).observe(cay);
 }
 
-// ---- chọn chuyện: chọn Level ở hàng trên, nhánh bên dưới toả ra các nhóm chuyện. Càng lên Level, bé càng đi xa: xe đạp, xe buýt, tàu hoả, thuyền, máy bay
+// ---- chọn chuyện: chọn Level ở hàng trên, bên dưới là lưới mọi chuyện cùng Level theo số đề, không chia nhóm vì cùng độ khó. Càng lên Level, bé càng đi xa: xe đạp, xe buýt, tàu hoả, thuyền, máy bay
 const XE = ["bicycle", "bus", "train", "boat", "airplane"];
 function chonDe(cap = de.cap) {
-  thu = null; moc("kho", { cap }); const ds = DANH_MUC.filter((d) => d.cap === cap), [, so, tap] = LEVEL[cap - 1], nhom = [...new Set(ds.map((d) => d.nhom))];
+  thu = null; moc("kho", { cap }); const ds = DANH_MUC.filter((d) => d.cap === cap), [, so, tap] = LEVEL[cap - 1];
   khung("kho", `<section class="bia dem-nhe"><div class="rong"><div><h1>Chọn chuyện</h1><p>Chọn Level, rồi chọn chuyện bạn thích.</p></div><img src="hinh/dom-vui.webp" alt=""></div></section>
-    <section class="rong cay l${cap}"><div class="hang-the nam" role="group" aria-label="Chọn Level">${LEVEL.map(([n, , t], i) => { const c = DANH_MUC.filter((d) => d.cap === +n), x = c.filter((d) => xongDe(d.ma)).length; return `<button class="the-goc l${n}" data-cap="${n}" aria-pressed="${+n === cap}" ${+n === cap ? "data-goc" : ""}><span><img src="hinh/nho/${XE[i]}.webp" alt=""></span><b>Level ${n}</b><small>${t}</small><em>${c.length ? `Xong ${x}/${c.length}` : "Sắp có"}</em></button>`; }).join("")}</div>
+    <section class="rong cay kho l${cap}"><div class="hang-the nam" role="group" aria-label="Chọn Level">${LEVEL.map(([n, , t], i) => { const c = DANH_MUC.filter((d) => d.cap === +n), x = c.filter((d) => xongDe(d.ma)).length; return `<button class="the-goc l${n}" data-cap="${n}" aria-pressed="${+n === cap}"><span><img src="hinh/nho/${XE[i]}.webp" alt=""></span><b>Level ${n}</b><small>${t}</small><em>${c.length ? `Xong ${x}/${c.length}` : "Sắp có"}</em></button>`; }).join("")}</div>
       <p class="mo-ta"><b>Level ${cap}.</b> ${tap}. Đếm và tính ${so[0].toLowerCase() + so.slice(1)}.</p><p class="loi-tai" aria-live="polite"></p>
-      ${nhom.map((t) => `<section class="nhom"><h2 data-con><img src="hinh/nho/${HINH_NHOM[t]}.webp" alt=""><span>${t}</span></h2><div class="luoi-chuyen">${ds.filter((d) => d.nhom === t).map((d, i) => theChuyen(d).replace("<button", i ? "<button" : "<button data-la")).join("")}${ds.filter((d) => d.nhom === t).length < 3 ? `<div class="sap-co"><img src="hinh/dom.webp" alt=""><b>Sắp có thêm chuyện</b></div>` : ""}</div></section>`).join("") || `<div class="sap-co" data-con><img src="hinh/dom-vui.webp" alt=""><b>Level ${cap} sắp đến</b><p>Đóm đang chuẩn bị chuyện cho Level này. Bạn chơi Level khác trước nhé!</p></div>`}</section>`);
-  veNhanh($(".cay"));
+      ${ds.length ? `<div class="luoi-chuyen">${ds.map(theChuyen).join("")}</div>` : `<div class="sap-co"><img src="hinh/dom-vui.webp" alt=""><b>Level ${cap} sắp đến</b><p>Đóm đang chuẩn bị chuyện cho Level này. Bạn chơi Level khác trước nhé!</p></div>`}</section>`);
   $$("[data-cap]").forEach((b) => (b.onclick = () => { const y = scrollY; chonDe(+b.dataset.cap); scrollTo(0, y); $(`[data-cap="${b.dataset.cap}"]`).focus({ preventScroll: true }); }));
   ganChuyen();
 }

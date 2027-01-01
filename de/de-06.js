@@ -1,7 +1,7 @@
 // ĐỀ 06. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
   ma: "de-06", ten: "Who Is Singing?", tenVi: "Ai đang hát thế?", muc: "co-ban", cap: 2, ban: 1, truyen: "kien-xe-la",
-  tranh: "canh-kien-ech.webp",
+  tranh: "canh-ai-hat.webp",
   nhiemVu: { en: "Put your shoes in a neat line!", vi: "Xếp giày dép của cả nhà thành một hàng ngay ngắn, đếm xem có mấy đôi." },
   chaoVi: "Nghe kìa, có tiếng hát vang từ đâu đó! Mình vừa bay vừa tìm nhé!",
   ket: { tieuDe: "Ai hát thế nhỉ?", en: "That big voice is one tiny frog! Thank you, my friend!", vi: "Tiếng hát vang thế mà của một bạn ếch bé xíu ngồi trên lá sen. Cảm ơn {bạn} đã đi tìm cùng mình nhé!" },
