@@ -53,6 +53,15 @@ const BT = {
   tiep: I('<path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
   nha: I('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor"/>'),
 };
+// Bốn chặng dùng chung cho trang web và mọi đề: mặt trời, kính lúp, ngôi sao, lá cờ
+const HINH_CHANG = [
+  I('<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>'),
+  I('<circle cx="10.500" cy="10.500" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/>'),
+  I('<path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.800-6-3.400L6 21l1.300-6.800-5-4.700 6.800-.8z" fill="currentColor"/>'),
+  I('<path d="M6 3v18" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/><path d="M7 4h12l-3 4.500 3 4.500H7z" fill="currentColor"/>'),
+];
+const xongChang = (n) => { let t = 0, k = 0; for (const c of de.chang) { t += c.so; if (n >= t) k++; } return k; }; // đã qua mấy chặng
+const hanhTrinh = (k) => `<ol class="hanh-trinh">${de.chang.map((c, j) => `<li class="c${j} ${j < k ? "qua" : j === k ? "nay" : ""}"><button ${j === k ? "data-v=vao" : "disabled"} aria-label="Chặng ${j + 1}: ${c.ten}${j < k ? ", đã xong" : ""}">${HINH_CHANG[j]}</button><b>${c.ten}</b></li>`).join("")}</ol>`;
 const domDom = () => `<div class="dom-dom" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 9) % 97}%;--y:${(i * 53 + 7) % 88}%;--t:${3 + (i % 4)}s;--d:-${i * .7}s"></i>`).join("")}</div>`;
 const ve = (html, lop) => { im(); app.className = lop; app.innerHTML = html; scrollTo(0, 0); };
 
@@ -65,11 +74,12 @@ function trangChu() {
   ve(`${domDom()}<section class="chu">
     <header><b class="hieu">Bé Tư Duy</b><button class="nhe" data-v="ba-me">Ba mẹ</button></header>
     <div class="chao"><img src="hinh/dom.webp" alt="Đóm" class="bay"><div class="bong"><h1>${S.ten ? `Chào ${esc(S.ten)}!` : "Chào con!"}</h1><p>Mình là Đóm. Hôm nay Đóm kể con nghe chuyện đi học nhé!</p></div></div>
+    ${hanhTrinh(xongChang(lam))}
     <button class="the-de" data-v="vao"><img src="hinh/${de.tranh}" alt=""><span><small>Đề ${de.so}</small><b>${de.ten}</b><em>${de.tenVi}</em><u>${dang ? `Làm tiếp câu ${lam + 1}` : b.xong ? "Làm lại" : "Bắt đầu"} ${BT.tiep}</u></span></button>
     ${S.ten ? "" : `<form class="ten"><label for="ten">Tên của bé</label><input id="ten" maxlength="20" autocomplete="off"><button>Lưu</button><small>Chỉ lưu trên máy này.</small></form>`}
     ${luuDuoc ? "" : `<p role="alert">Trình duyệt không cho lưu. Kết quả sẽ mất khi đóng trang; ba mẹ hãy tắt chế độ ẩn danh.</p>`}
   </section>`, "dem");
-  $("[data-v=vao]").onclick = () => { if (b.xong) { S.bai[de.ma] = { tl: [], xong: null }; luu(); } const n = bai().tl.length; n && !changCua(n).dau ? cauHoi(n) : vaoChang(n); };
+  $$("[data-v=vao]").forEach((e) => (e.onclick = () => { if (b.xong) { S.bai[de.ma] = { tl: [], xong: null }; luu(); } const n = bai().tl.length; n && !changCua(n).dau ? cauHoi(n) : vaoChang(n); }));
   $("[data-v=ba-me]").onclick = cong;
   const f = $(".ten"); if (f) f.onsubmit = (e) => { e.preventDefault(); const t = $("#ten").value.trim(); if (t) { S.ten = t; luu(); trangChu(); } };
 }
@@ -77,7 +87,7 @@ function trangChu() {
 // ---- màn chuyển chặng
 function vaoChang(i) {
   const { c } = changCua(i), ch = de.chang[c];
-  ve(`${domDom()}<section class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang">Chặng ${c + 1}: ${ch.ten}</p><h1 lang="en">${ch.ke}</h1><p>${ch.keVi}</p></div></div>
+  ve(`${domDom()}<section class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang c${c}">${HINH_CHANG[c]} Chặng ${c + 1}: ${ch.ten}</p><h1 lang="en">${ch.ke}</h1><p>${ch.keVi}</p></div></div>
     <div class="hang"><button class="nhe" data-v="nghi">${c ? "Nghỉ một chút" : "Trang chủ"}</button><button class="di" data-v="di" aria-label="Đi tiếp">${BT.tiep}</button></div></section>`, "dem");
   noi(ch.ke); $("[data-v=di]").onclick = () => cauHoi(i); $("[data-v=nghi]").onclick = trangChu;
 }
@@ -85,7 +95,7 @@ function vaoChang(i) {
 // ---- câu hỏi: chỉ được chọn MỘT lần
 function cauHoi(i) {
   const c = de.cau[i], { c: k } = changCua(i); let khoa = false, giup = false;
-  let n = 0; const tien = de.chang.map((h) => `<span>${Array.from({ length: h.so }, () => { const j = n++; return `<i class="${j < i ? "qua" : j === i ? "nay" : ""}"></i>`; }).join("")}</span>`).join("");
+  let n = 0; const tien = de.chang.map((h, j) => `<span class="c${j} ${j === k ? "day" : ""}">${HINH_CHANG[j]}${Array.from({ length: h.so }, () => { const j = n++; return `<i class="${j < i ? "qua" : j === i ? "nay" : ""}"></i>`; }).join("")}</span>`).join("");
   const o = (x, j) => `<div class="o"><button class="chon" data-j="${j}" aria-label="${"ABCD"[j]}${x.en ? ": " + esc(x.en) : x.so !== undefined ? ": " + x.so : ""}">${x.duong === undefined ? `<b class="chu-cai">${"ABCD"[j]}</b>` : ""}<span class="noi-dung">${x.ve ? vat(...x.ve) : x.duong !== undefined ? vat("duong", x.duong) : x.anh ? `<img src="hinh/${x.anh}" alt="">` : `<strong>${x.so}</strong>`}</span>${c.docChon ? `<span class="loi-chon" lang="en">${esc(x.en)}</span>` : ""}</button>${c.docChon ? `<button class="nghe-chon" data-n="${j}" aria-label="Nghe đáp án ${"ABCD"[j]}">${BT.loa}</button>` : ""}</div>`;
   ve(`<section class="cau ${c.hinh ? "co-hinh" : "khong-hinh"}">
     <header><button class="tron" data-v="nha" aria-label="Trang chủ">${BT.nha}</button><div class="tien" role="img" aria-label="Câu ${i + 1} trên ${de.cau.length}, chặng ${de.chang[k].ten}">${tien}</div></header>
