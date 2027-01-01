@@ -3,7 +3,7 @@
 // dung: vị trí đáp án đúng (0 = A, 1 = B, 2 = C)
 // {bạn}: tên bé nếu máy đã lưu, chưa lưu thì là "bạn". Chỉ hiện chữ, giọng đọc không đọc tên.
 export default {
-  ma: "de-01", so: "01", ten: "A Walk to School", tenVi: "Đường đến trường", muc: "co-ban", cap: 1, ban: 2, truyen: "di-hoc",
+  ma: "de-01", so: "01", ten: "A Walk to School", tenVi: "Đường đến trường", muc: "co-ban", cap: 1, ban: 3, truyen: "di-hoc",
   tranh: "canh-di-hoc.webp",
   nhiemVu: { en: "Find three red things!", vi: "Tìm 3 đồ vật màu đỏ trong nhà và chỉ cho ba mẹ xem." },
   chaoVi: "Hôm nay chúng mình cùng đi học nhé!",
@@ -58,13 +58,13 @@ export default {
       kyNang: "So sánh (chỉ số 43)", neuSai: "Nếu con đếm đúng cả ba hộp, có thể con chưa hiểu từ most.",
     },
     {
-      dang: "chuan-bi",
-      en: "Oh no, it is raining! What does Rabbit need?", vi: "Ôi, trời mưa rồi! Thỏ cần cái gì?",
+      dang: "dung-khac",
+      en: "It is raining! What keeps Rabbit dry?", vi: "Không có ô rồi! Thứ nào che mưa được cho Thỏ?",
       hinh: ["troi-mua"],
-      chon: [{ anh: "kho/kite.webp", en: "kite" }, { anh: "kho/ball-red.webp", en: "ball" }, { anh: "kho/umbrella.webp", en: "umbrella" }], dung: 2,
-      goiY: "Rabbit does not want to get wet.", goiYVi: "Thỏ không muốn bị ướt đâu.",
-      giai: "An umbrella! Now Rabbit is dry.", giaiVi: "Cái ô che mưa cho Thỏ khỏi ướt. Diều và bóng không che được mưa.",
-      kyNang: "Chọn đồ hợp thời tiết", neuSai: "Sáng mai, cùng con nhìn ra cửa sổ rồi hỏi: trời thế này con cần mang gì?",
+      chon: [{ anh: "kho/hole-basket.webp", en: "basket with holes" }, { anh: "kho/racket.webp", en: "racket" }, { anh: "kho/lotus-leaf.webp", en: "big leaf" }], dung: 2,
+      goiY: "Look for holes. Rain goes in!", goiYVi: "Bạn tìm xem thứ nào có lỗ nhé. Có lỗ là mưa lọt qua đấy.",
+      giai: "A big leaf! No holes, no rain.", giaiVi: "Lá sen to và kín nên che được mưa. Rổ và vợt đều có lỗ, nước lọt qua.",
+      kyNang: "Dùng đồ vật theo cách khác", neuSai: "Cho con thử dội nước qua cái rổ và qua cái đĩa. Rồi hỏi: nhà mình còn gì che mưa được nữa?",
     },
     {
       dang: "chuc-nang",
@@ -76,12 +76,12 @@ export default {
       kyNang: "Bộ phận cơ thể và giác quan", neuSai: "Cùng con nhắm mắt 10 giây rồi kể những tiếng vừa nghe được.",
     },
     {
-      dang: "dem",
-      en: "Which tree has five birds?", vi: "Cây nào có năm con chim?",
-      chon: [{ ve: ["caychim", 3], gt: 3 }, { ve: ["caychim", 4], gt: 4 }, { ve: ["caychim", 5], gt: 5 }], dung: 2, loai: "du-so", can: 5,
-      goiY: "Count the birds in each tree.", goiYVi: "Bạn đếm chim trên từng cây nhé.",
-      giai: "One, two, three, four, five birds!", giaiVi: "Cây C có 5 con chim. Cây A có 3 con, cây B có 4 con.",
-      kyNang: "Đếm và so với số cho trước", neuSai: "Chọn cây 4 con thường là đếm lặp một con. Cho con chỉ từng con chim rồi mới đếm.",
+      dang: "dem", lamThay: true,
+      en: "Firefly counted the birds. Which number is wrong?", vi: "Đóm đếm chim rồi ghi số dưới cây. Cây nào Đóm ghi sai nhỉ?",
+      chon: [{ ve: ["caybien", 3, 3] }, { ve: ["caybien", 4, 4] }, { ve: ["caybien", 5, 4] }], dung: 2,
+      goiY: "Count the birds. Look at the number.", goiYVi: "Bạn đếm chim trên từng cây, rồi nhìn số ở dưới xem có khớp không.",
+      giai: "Five birds, not four! Thank you!", giaiVi: "Cây C có 5 con chim mà Đóm ghi số 4. Hai cây kia Đóm ghi đúng.",
+      kyNang: "Đếm lại để kiểm tra, tìm chỗ sai", neuSai: "Ba mẹ cố tình đếm thiếu một cái thìa, nhờ con kiểm tra lại giúp. Con rất thích bắt lỗi của người lớn.",
     },
     {
       dang: "noi-quy-luat",
