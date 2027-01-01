@@ -1,6 +1,6 @@
 import { DANH_MUC, changCau, diemCau, diemChang, diemDe } from "./danh-muc.js";
 import { vat, canh, datCap, lamNoi, RONG } from "./ve.js";
-import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, LOI_BAT, LOI_TIEP, LOI_VE, LOI_Y, docDap } from "./am-thanh.js";
+import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, LOI_NHO, LOI_BAT, LOI_TIEP, LOI_VE, LOI_Y, docDap } from "./am-thanh.js";
 import { loiGioiThieu, gioiThieu, timHieu, chanTrang, bangDiem, TEN_CHANG, LEVEL } from "./gioi-thieu.js";
 
 const KHOA = "betuduy:v1", app = document.getElementById("app");
@@ -71,9 +71,9 @@ const xongDe = (ma) => !!S.bai[ma]?.xong || cacLan(S.bai[ma]?.lan, soCau(ma)).le
 const DAU_CO = `<svg class="dau-co" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const diemTl = (cap, tl) => tl.reduce((a, t, i) => a + (t?.dung ? diemCau(cap, i) : 0), 0);
 const diemLan = (d, l) => (l.kq.length === d.soCau ? [...l.kq].reduce((a, k, i) => a + (k === "0" ? 0 : diemCau(d.cap, i)), 0) : Math.min(diemDe(d.cap), l.diem ?? Math.round(((l.dung + l.giup) / d.soCau) * diemDe(d.cap)))); // lần làm từ trước khi có sao: tính theo tỉ lệ câu đúng
+const daDung = (so, lan, tl = []) => { const ro = lan.filter((l) => l.kq.length === so), het = lan.some((l) => l.kq.length !== so && l.dung + l.giup === so); return Array.from({ length: so }, (_, i) => het || !!tl[i]?.dung || ro.some((l) => l.kq[i] !== "0")); }; // câu nào bé đã từng làm đúng, gộp mọi lần
 const diemGom = (d, lan, tl = []) => { // gộp theo từng câu qua mọi lần; lần cũ không còn ghi từng câu thì lấy số sao của lần đó
-  const ro = lan.filter((l) => l.kq.length === d.soCau); let s = 0;
-  for (let i = 0; i < d.soCau; i++) if (tl[i]?.dung || ro.some((l) => l.kq[i] !== "0")) s += diemCau(d.cap, i);
+  const s = daDung(d.soCau, lan, tl).reduce((a, x, i) => a + (x ? diemCau(d.cap, i) : 0), 0);
   return Math.max(s, ...lan.filter((l) => l.kq.length !== d.soCau).map((l) => diemLan(d, l)));
 };
 const diemBai = (d) => diemGom(d, cacLan(S.bai[d.ma]?.lan, d.soCau), S.bai[d.ma]?.tl ?? []);
@@ -195,7 +195,10 @@ const hinhSan = new Map(), sanHinh = (ds) => (window.requestIdleCallback ?? ((f)
 
 const changCua = (i) => { let n = 0; for (let c = 0; c < de.chang.length; c++) { if (i < n + de.chang[c].so) return { c, dau: i === n, trong: i - n }; n += de.chang[c].so; } };
 // mảnh chưa mở vẫn thấy tranh mờ và biểu tượng chặng, để không giống bị thiếu hình
-const manhTranh = (mo) => `<div class="tranh" role="img" aria-label="Tranh đã mở ${mo} trên 4 mảnh">${[0, 1, 2, 3].map((i) => `<span class="manh c${i} ${i < mo ? "mo" : ""} ${i === mo - 1 ? "moi" : ""}" style="--bx:${(i % 2) * 100}%;--by:${Math.floor(i / 2) * 100}%"><img src="hinh/${de.tranh}" alt="">${i < mo ? "" : HINH_CHANG[i]}</span>`).join("")}${mo === 4 ? `<img class="ca-tranh" src="hinh/${de.tranh}" alt="">` : ""}</div>`;
+// một góc tranh chỉ mở khi mọi câu của chặng đó đều đúng; còn câu sai hay câu để sau thì vẫn che, làm lại đúng thì mở, đã mở thì giữ (người dùng chốt 01/01/2027)
+const manhMo = (so, lan, tl) => { const dd = daDung(so, lan, tl); return [0, 1, 2, 3].map((c) => dd.every((x, i) => changCau(i) !== c || x)); };
+const manhBai = (d) => manhMo(d.soCau, cacLan(S.bai[d.ma]?.lan, d.soCau), S.bai[d.ma]?.tl ?? []);
+const manhTranh = (moi, mo = manhMo(de.cau.length, cacLan(bai().lan), bai().tl)) => `<div class="tranh" role="img" aria-label="Tranh đã mở ${mo.filter(Boolean).length} trên 4 mảnh">${[0, 1, 2, 3].map((i) => `<span class="manh c${i} ${mo[i] ? "mo" : ""} ${mo[i] && i === moi - 1 ? "moi" : ""}" style="--bx:${(i % 2) * 100}%;--by:${Math.floor(i / 2) * 100}%"><img src="hinh/${de.tranh}" alt="">${mo[i] ? "" : HINH_CHANG[i]}</span>`).join("")}${mo.every(Boolean) ? `<img class="ca-tranh" src="hinh/${de.tranh}" alt="">` : ""}</div>`;
 const taiTruoc = (i) => { const c = de.cau[i]; if (c) for (const f of ((c.hinh ? canh(...c.hinh) : "") + c.chon.map((x) => (x.ve ? vat(...x.ve) : x.anh ? `"hinh/${x.anh}"` : "")).join("")).match(/hinh\/[\w/-]+\.webp/g) ?? []) new Image().src = f; }; // mạng chậm vẫn có hình ngay
 
 // ---- khung chung của trang chủ, Chọn cấp độ và Góc ba mẹ: menu, nội dung, chân trang. Lúc bé làm đề thì không có khung để bé khỏi chạm nhầm
@@ -214,19 +217,20 @@ function khung(muc, html) {
   const nn = $(".nut-nhac"); if (nn) nn.onclick = (e) => { if (!S.nhac || chay) S.nhac = !S.nhac; luu(); e.currentTarget.setAttribute("aria-pressed", S.nhac); };
   $$("[data-di]").forEach((e) => (e.onclick = () => DI[e.dataset.di](e)));
 }
-function vaoDe() { thu = null; if (bai().xong) lamMoi(); nhay = null; const n = bai().tl.length, het = n === de.cau.length; if (n && !het && !changCua(n).dau) return vaoChang(n, true); const ds = het ? deSau(bai().tl) : n ? cungChang(n - 1) : []; ds.length ? quayLai(ds) : vaoChang(n, n > 0); }
+function vaoDe() { thu = null; if (bai().xong) lamMoi(); nhay = null; const n = bai().tl.length, het = n === de.cau.length; if (n && !het && !changCua(n).dau) return vaoChang(n, true); het ? quayLai(deSau(bai().tl)) : vaoChang(n, n > 0); }
 const choiDe = (ma) => moDe(ma).then(() => { luu(); vaoDe(); }, () => { const n = $(".loi-tai"); if (!n) return alert("Chưa tải được đề này. Ba mẹ kiểm tra mạng rồi thử lại nhé."); n.textContent = "Chưa tải được đề này. Ba mẹ kiểm tra mạng rồi thử lại nhé."; n.scrollIntoView({ block: "center" }); });
-// Poster đề chưa xong thì che mờ, xong chặng nào rõ mảnh đó, xong cả đề mới rõ hết: để bé còn cái mà mở
-const poster = (d) => { const t = S.bai[d.ma]?.tl ?? [], k = xongDe(d.ma) ? 4 : changCau(toiCau(t, d.soCau)); return `<img src="hinh/${d.tranh}" alt="" loading="lazy">${k < 4 ? `<s class="che k${k}" aria-hidden="true"><img src="hinh/${d.tranh}" alt="" loading="lazy"></s>` : ""}`; };
+// Poster che mờ, chặng nào đúng hết thì rõ góc đó, đúng cả đề mới rõ hết: để bé còn cái mà mở
+const O_MANH = ["50% 50%,0 50%,0 0,50% 0", "50% 50%,50% 0,100% 0,100% 50%", "50% 50%,50% 100%,0 100%,0 50%", "50% 50%,100% 50%,100% 100%,50% 100%"]; // bốn góc tranh, góc nào cũng đi từ tâm nên nối chung được
+const poster = (d) => { const k = manhBai(d).flatMap((m, i) => (m ? [] : [O_MANH[i]])); return `<img src="hinh/${d.tranh}" alt="" loading="lazy">${k.length ? `<s class="che" style="clip-path:polygon(${k})" aria-hidden="true"><img src="hinh/${d.tranh}" alt="" loading="lazy"></s>` : ""}`; };
 function theChuyen(d) {
   const diem = diemBai(d), tl = S.bai[d.ma]?.tl ?? [], lam = daLam(tl), xong = xongDe(d.ma), dang = tl.length > 0 && !S.bai[d.ma].xong;
-  return `<button class="the-chuyen" data-ma="${d.ma}"><span class="anh">${poster(d)}${!xong && changCau(toiCau(tl, d.soCau)) < 3 ? `<q class="to-mo ${tl.length ? "da-mo" : ""}">${d.toMo}</q>` : ""}<em>Level ${d.cap}</em><i aria-label="${diem ? `Được ${diem} trên ${diemDe(d.cap)} ngôi sao` : `Nhiều nhất ${diemDe(d.cap)} ngôi sao`}">${BT.sao}${diem ? `${diem}/` : ""}${diemDe(d.cap)}</i></span><small>Đề ${d.so}</small><b lang="en">${d.ten}</b><span>${d.tenVi}</span>${dang ? `<progress max="${d.soCau}" value="${lam}" aria-label="Đã làm ${lam} trên ${d.soCau} câu"></progress>` : `<progress class="an" max="1" value="0" aria-hidden="true"></progress>`}<u>${dang ? `Tiếp câu ${toiCau(tl, d.soCau) + 1}` : xong ? "Chơi lại" : "Bắt đầu"}${BT.tiep}</u></button>`;
+  return `<button class="the-chuyen" data-ma="${d.ma}"><span class="anh">${poster(d)}${manhBai(d).filter(Boolean).length < 3 ? `<q class="to-mo ${tl.length ? "da-mo" : ""}">${d.toMo}</q>` : ""}<em>Level ${d.cap}</em><i aria-label="${diem ? `Được ${diem} trên ${diemDe(d.cap)} ngôi sao` : `Nhiều nhất ${diemDe(d.cap)} ngôi sao`}">${BT.sao}${diem ? `${diem}/` : ""}${diemDe(d.cap)}</i></span><small>Đề ${d.so}</small><b lang="en">${d.ten}</b><span>${d.tenVi}</span>${dang ? `<progress max="${d.soCau}" value="${lam}" aria-label="Đã làm ${lam} trên ${d.soCau} câu"></progress>` : `<progress class="an" max="1" value="0" aria-hidden="true"></progress>`}<u>${dang ? `Tiếp câu ${toiCau(tl, d.soCau) + 1}` : xong ? "Chơi lại" : "Bắt đầu"}${BT.tiep}</u></button>`;
 }
 // Nhắc bé đề đang làm dở: tới câu nào, còn mấy câu, kèm một lời động viên
 function dangDo() {
   const ds = DANH_MUC.map((d) => ({ ...d, tl: S.bai[d.ma]?.xong ? [] : S.bai[d.ma]?.tl ?? [] })).filter((d) => d.tl.length).map((d) => ({ ...d, lam: daLam(d.tl), toi: toiCau(d.tl, d.soCau), sau: deSau(d.tl).length })).filter((d) => d.toi < d.soCau).sort((a, b) => (b.ma === de.ma) - (a.ma === de.ma));
   const loi = (n, con) => (con <= 2 ? `Chỉ còn ${con} câu nữa là tới đích. Hãy kiên trì đến cùng nhé!` : !n ? "Câu nào khó thì mình cùng nghĩ lại nhé!" : `Bạn đã làm được ${n} câu, hãy kiên trì thêm để hoàn thành nhé! Còn nhiều điều hấp dẫn đang chờ bạn khám phá.`);
-  return ds.length ? `<section class="rong dang-do"><header><img src="hinh/dom-vui.webp" alt=""><div><h2>Bài này đang chờ bạn hoàn thành</h2><p>Làm nốt để mở hết bức tranh nhé!</p></div></header>${ds.slice(0, 3).map((d) => `<button data-ma="${d.ma}"><span class="anh">${poster(d)}</span><span><b lang="en">${d.ten}</b><small>${d.tenVi}${/[?!]$/.test(d.tenVi) ? "" : "."} Chặng ${TEN_CHANG[changCau(d.toi)]}, tới câu ${d.toi + 1} trên ${d.soCau}${d.sau ? `, ${d.sau} câu để sau` : ""}</small><span class="vach" aria-hidden="true">${Array.from({ length: d.soCau }, (_, i) => `<i class="c${changCau(i)} ${d.tl[i] === null ? "de-danh" : i < d.tl.length ? "qua" : i === d.toi ? "nay" : ""}"></i>`).join("")}</span><em>${loi(d.lam, d.soCau - d.lam)}</em></span><u>Làm tiếp${BT.tiep}</u></button>`).join("")}</section>` : "";
+  return ds.length ? `<section class="rong dang-do"><header><img src="hinh/dom-vui.webp" alt=""><div><h2>Bài này đang chờ bạn hoàn thành</h2><p>${ds[0].sau === ds[0].soCau ? "Không sao đâu! Bạn rủ ba mẹ cùng làm với mình nhé!" : "Làm nốt để mở hết bức tranh nhé!"}</p></div></header>${ds.slice(0, 3).map((d) => `<button data-ma="${d.ma}"><span class="anh">${poster(d)}</span><span><b lang="en">${d.ten}</b><small>${d.tenVi}${/[?!]$/.test(d.tenVi) ? "" : "."} Chặng ${TEN_CHANG[changCau(d.toi)]}, tới câu ${d.toi + 1} trên ${d.soCau}${d.sau ? `, ${d.sau} câu để sau` : ""}</small><span class="vach" aria-hidden="true">${Array.from({ length: d.soCau }, (_, i) => `<i class="c${changCau(i)} ${d.tl[i] === null ? "de-danh" : i < d.tl.length ? "qua" : i === d.toi ? "nay" : ""}"></i>`).join("")}</span><em>${loi(d.lam, d.soCau - d.lam)}</em></span><u>Làm tiếp${BT.tiep}</u></button>`).join("")}</section>` : "";
 }
 // Dải phần thưởng của bé: bao nhiêu sao rồi, còn mấy sao nữa. Ba mẹ đặt món trong Góc ba mẹ
 function daiQua() {
@@ -331,25 +335,20 @@ function vaoChang(i, tiep = false) { // tiep: bé vào lại đề đang làm d�
   keChuyen(); $("[data-v=di]").onclick = () => cauHoi(i); ganVe();
 }
 
-// ---- câu để sau: cuối mỗi chặng Đóm rủ làm nốt câu của chặng đó, câu nào vẫn khó thì để tới cuối đề. Làm đúng vẫn đủ sao
-const cungChang = (i) => deSau(bai().tl).filter((j) => changCua(j).c === changCua(i).c);
+// ---- câu để sau: bé làm hết câu 12 rồi Đóm mới rủ làm các câu đã để dành. Lúc đó vẫn được để sau nhiều lần, chỉ câu cuối cùng còn lại là phải chọn. Làm đúng vẫn đủ sao
 let nhay = null; // bé bấm nút số để quay lại một câu: nhớ câu đang làm, xong thì về đúng chỗ đó
 function quayLai(ds) {
-  moc("choi", { ma: de.ma, thu: !!thu }); nhay = null; const n = bai().tl.length, het = n === de.cau.length;
-  ve(manLam(`<div class="chuyen">${manhTranh(changCua(n - 1).c)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_NOT}</h1><p>${goi(`${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu${het ? "" : " ở chặng này"}. Mình cùng nghĩ lại nhé!`)}</p>${chiNut(true)}<p class="bao-sao" lang="en">${BT.sao} You still get the Stars!</p></div></div></div>`, nutVang(true)), "dem");
-  taiTruoc(ds[0]); const ke = () => noi([LOI_NOT, LOI_TIEP]); ke(); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); ke(); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
+  moc("choi", { ma: de.ma, thu: !!thu }); nhay = null; const het = ds.length === de.cau.length, loi = het ? LOI_NHO : LOI_NOT; // het: chưa làm câu nào, thì nhắc nhẹ nhờ ba mẹ giúp
+  ve(manLam(`<div class="chuyen">${manhTranh(4)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${loi}</h1><p>${goi(het ? `Không sao đâu${S.ten ? " {bạn}" : ""}! Câu nào khó thì rủ ba mẹ cùng nghĩ với mình nhé. Mình tin bạn làm được!` : `${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu. Mình cùng nghĩ lại nhé!`)}</p>${chiNut(true)}<p class="bao-sao" lang="en">${BT.sao} You still get the Stars!</p></div></div></div>`, nutVang(true)), "dem");
+  taiTruoc(ds[0]); const ke = () => noi([loi, LOI_TIEP]); ke(); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); ke(); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
 }
 // Câu tiếp theo sau câu i. luotDau: câu i vừa gặp lần đầu
 function sangCau(i, luotDau) {
   if (nhay !== null) { const ve = nhay; nhay = null; return cauHoi(ve); }
-  const tl = bai().tl, n = tl.length, het = n === de.cau.length, ds = het ? deSau(tl) : cungChang(i);
-  if (luotDau) {
-    if (!het && !changCua(n).dau) return cauHoi(n);
-    if (ds.length && (het || ds.some((j) => j !== i))) return quayLai(ds); // chỉ có đúng câu vừa bỏ thì chưa hỏi lại ngay, để tới cuối đề
-    return het ? ketThuc() : vaoChang(n);
-  }
-  if (!het) { const k = ds.find((j) => j > i); return k === undefined ? vaoChang(n) : cauHoi(k); }
-  ds.length ? cauHoi(ds.find((j) => j > i) ?? ds[0]) : ketThuc();
+  const tl = bai().tl, n = tl.length, het = n === de.cau.length, ds = deSau(tl);
+  if (!het) return changCua(n).dau ? vaoChang(n) : cauHoi(n);
+  if (!ds.length) return ketThuc();
+  luotDau || (ds.length === n && i === n - 1) ? quayLai(ds) : cauHoi(ds.find((j) => j > i) ?? ds[0]);
 }
 
 // ---- pháo hoa giấy nho nhỏ bắn lên từ ô bé vừa chọn đúng: gần một giây là hết, không có tiếng để không lấn lời khen của cô, không chặn ngón tay, không làm chậm việc sang câu
@@ -373,7 +372,7 @@ function cauHoi(i) {
     <div class="de"><div class="loi-dom"><img src="hinh/dom.webp" alt="Đóm hỏi"><div class="chu-hoi"><h1 lang="en">${esc(c.en)}</h1><button class="nut-dich" data-v="dich" aria-expanded="false">Dịch</button>${c.tuDo ? `<b class="nhan-y">${BT.sao}Ý của bạn</b>` : ""}</div></div></div>
     ${c.hinh ? `<div class="hinh">${lamNoi(canh(...c.hinh), c.noi)}</div>` : ""}
     <div class="dap-an so-${c.chon.length} ${c.docChon ? "kieu-doc" : c.chon[0].so !== undefined ? "kieu-so" : c.oTo ? "kieu-tranh o-to" : "kieu-tranh"}">${c.chon.map(o).join("")}</div>
-    <div class="nhan-hang"><p class="loi-nhan" aria-live="polite"></p>${sau.length ? `<div class="nut-so" role="group" aria-label="Câu để sau"><span>Câu để sau</span>${sau.map((j) => `<button data-cau="${j}" aria-label="Quay lại câu ${j + 1}">${j + 1}</button>`).join("")}</div>` : ""}</div>
+    <div class="nhan-hang"><p class="loi-nhan" aria-live="polite"></p>${sau.length && !luotDau ? `<div class="nut-so" role="group" aria-label="Câu để sau"><span>Câu để sau</span>${sau.map((j) => `<button data-cau="${j}" aria-label="Quay lại câu ${j + 1}">${j + 1}</button>`).join("")}</div>` : ""}</div>
     ${thanh(`<button class="tron cham" data-v="cham" aria-label="Nghe chậm">${BT.rua}</button>${NUT_LOA}<button class="tron" data-v="giup" aria-label="Gợi ý">${BT.den}</button>`, duocSau ? `<button class="de-sau" data-v="sau" aria-label="Để sau">${BT.sau}<span>Để sau</span></button>` : "")}
   </section>`, "ngay");
   const nhan = $(".loi-nhan");
@@ -391,7 +390,7 @@ function cauHoi(i) {
   $$("[data-cau]").forEach((b) => (b.onclick = () => { if (khoa) return; khoa = true; const j = +b.dataset.cau; nhay ??= i; if (nhay === j) nhay = null; cauHoi(j); }));
   if (duocSau) $("[data-v=sau]").onclick = async (e) => {
     if (khoa) return; khoa = true; const nut = e.currentTarget; nut.disabled = true;
-    bai().tl[i] = null; bai().luc = new Date().toISOString(); luu(); nhan.textContent = luotDau && k < 3 && (!changCua(i + 1).dau || sau.some((j) => changCua(j).c === k)) ? "Không sao! Xong chặng này mình quay lại nhé." : bai().tl.length < de.cau.length ? "Không sao! Cuối đề mình quay lại nhé." : "Không sao! Lát nữa mình quay lại nhé.";
+    bai().tl[i] = null; bai().luc = new Date().toISOString(); luu(); nhan.textContent = bai().tl.length < de.cau.length ? `Không sao! Xong câu ${de.cau.length} mình quay lại nhé.` : "Không sao! Lát nữa mình quay lại nhé.";
     await Promise.race([Promise.all([noi(LOI_SAU), cho(1200)]), cho(4000)]); if (nut.isConnected) sangCau(i, luotDau);
   };
   $$(".chon").forEach((b) => (b.onclick = async () => {
@@ -428,7 +427,8 @@ const baoDiem = () => { // sao vừa gom thêm nhờ các câu mới làm đúng
 function ketThuc() {
   const [truoc, nay] = (bai().lan ?? []).slice(-2), dung = bai().tl.filter((t) => t.dung).length, so = de.cau.length;
   const k = thu ? "khen" : dung === so ? "tron" : nay && nay.dung > truoc.dung ? "hon" : dung >= so * .75 ? "khen" : "dongVien"; // dưới 9/12 thì động viên
-  ve(manLam(`<div class="chuyen xong">${manhTranh(4)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_KET[k]}</h1><p>${S.ten ? esc(S.ten) : "Bạn"} ${KET[k][0]} ${KET[k][1]}</p>${thu ? "" : `<p class="bao-sao" lang="en">${BT.sao} ${baoDiem()}</p>`}<p class="viec" lang="en"><b>Today:</b> ${de.nhiemVu.en}</p><p>${de.nhiemVu.vi}</p></div></div>
+  const che = manhMo(so, cacLan(bai().lan), bai().tl).filter((x) => !x).length;
+  ve(manLam(`<div class="chuyen xong">${manhTranh(4)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_KET[k]}</h1><p>${S.ten ? esc(S.ten) : "Bạn"} ${KET[k][0]} ${che && !thu ? `Tranh còn ${che} góc đang che, làm lại cho đúng để mở nhé!` : KET[k][1]}</p>${thu ? "" : `<p class="bao-sao" lang="en">${BT.sao} ${baoDiem()}</p>`}<p class="viec" lang="en"><b>Today:</b> ${de.nhiemVu.en}</p><p>${de.nhiemVu.vi}</p></div></div>
     <div class="hang"><button class="nhe" data-v="lai" lang="en">Play again</button><button class="nhe" data-v="ba-me">Ba mẹ xem kết quả</button></div></div>`, `<button class="di start" data-v="khac" lang="en">NEXT</button>`), "dem");
   const loiKet = () => noi([LOI_KET[k], de.ket.en, de.nhiemVu.en, LOI_MOI]); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); loiKet(); };
   // NEXT: đề kế chưa làm của Level này, hết thì mở lưới đề
