@@ -1,0 +1,91 @@
+// Mỗi vật là một ảnh riêng do Codex vẽ; số lượng và vị trí do mã xếp theo dữ liệu nên đếm luôn đúng.
+export const MAU = { do: "#e5484d", xanh: "#2f7fe0", vang: "#f7c325", la: "#3aa657", trang: "#ffffff" };
+export const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
+const svg = (vb, t, cls = "") => `<svg class="${cls}" viewBox="0 0 ${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${t}</svg>`;
+
+const ANH_VAT = ["tay", "but", "sach", "cap-do", "cap-xanh", "cap-vang", "tao", "hoa", "chim", "chim-bay", "nha", "ho", "cay", "cong-truong"];
+export const anhVat = ANH_VAT.map((t) => t + ".webp");
+const mot = (t, x = 0, y = 0, w = 100, h = 100) => `<image href="hinh/${t}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+// Mặt cười cho hình phẳng: hình vẫn vẽ bằng mã để đúng chuẩn hình học
+const mat = (y) => `<g fill="#1f2a55"><circle cx="39" cy="${y}" r="5"/><circle cx="61" cy="${y}" r="5"/></g><g fill="#fff"><circle cx="40.500" cy="${y - 2}" r="1.700"/><circle cx="62.500" cy="${y - 2}" r="1.700"/></g><g fill="#f58ca5" opacity=".75"><circle cx="31" cy="${y + 9}" r="4.500"/><circle cx="69" cy="${y + 9}" r="4.500"/></g><path d="M44 ${y + 7}q6 7 12 0" stroke="#1f2a55" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+// Mỗi vật nằm trong ô 100 x 100
+const VAT = {
+  tay: () => mot("tay"),
+  but: () => `<g transform="rotate(38 50 50)">${mot("but", -6, -6, 112, 112)}</g>`,
+  sach: () => mot("sach"),
+  cap: (m) => mot("cap-" + m),
+  tao: () => mot("tao"),
+  hoa: () => mot("hoa"),
+  chim: () => mot("chim"),
+  chimbay: () => mot("chim-bay"),
+  nha: () => mot("nha"),
+  ho: () => mot("ho"),
+  cay: () => mot("cay"),
+  truong: () => mot("cong-truong"),
+  co: (m) => {
+    // Màu kèm hoa văn để bé khó phân biệt màu vẫn nhận ra
+    const van = { do: "", xanh: `<g stroke="#fff" stroke-width="5" opacity=".85"><path d="M30 24h48M30 38h48M30 52h48"/></g>`, la: `<g fill="#fff" opacity=".9"><circle cx="40" cy="26" r="5"/><circle cx="58" cy="26" r="5"/><circle cx="49" cy="40" r="5"/><circle cx="67" cy="40" r="5"/><circle cx="40" cy="53" r="5"/><circle cx="58" cy="53" r="5"/></g>` }[m];
+    return `<rect x="20" y="8" width="7" height="88" rx="3" fill="#8a5a3b"/><rect x="27" y="14" width="56" height="48" rx="4" fill="${MAU[m]}"/>${van}`;
+  },
+  duong: (i) => `<path d="M6 50h88" stroke="${DUONG[i]}" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="50" r="31" fill="${DUONG[i]}" stroke="#fff" stroke-width="5"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">${"ABC"[i]}</text>`,
+  hinh: (k) => ({ tron: `<circle cx="50" cy="50" r="40" fill="#8e6ad8"/>${mat(46)}`, vuong: `<rect x="14" y="14" width="72" height="72" rx="3" fill="#8e6ad8"/>${mat(46)}`, tamgiac: `<path d="M50 8L95 88H5z" fill="#8e6ad8"/>${mat(58)}` })[k],
+  hop: (n) => {
+    const cot = n > 4 ? 3 : n, hang = Math.ceil(n / cot);
+    let t = `<rect x="4" y="10" width="92" height="80" rx="9" fill="#ffe9c7" stroke="#d9a35c" stroke-width="4"/>`;
+    for (let i = 0; i < n; i++) {
+      const x = 50 + ((i % cot) - (cot - 1) / 2) * 21, y = 50 + (Math.floor(i / cot) - (hang - 1) / 2) * 36;
+      t += `<g class="vat">${mot("but", x - 18, y - 18, 36, 36)}</g>`;
+    }
+    return t;
+  },
+};
+export const vat = (ten, ...a) => svg("100 100", VAT[ten](...a), "vat-don");
+const dat = (ten, x, y, c, a = [], so = "") =>
+  `<g class="vat" transform="translate(${x} ${y}) scale(${c / 100})">${VAT[ten](...a)}${so === "" ? "" : `<g class="so-dem"><circle cx="50" cy="-16" r="19" fill="#1f2a55"/><text x="50" y="-7" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">${so}</text></g>`}</g>`;
+const muiTen = (x1, y1, x2, y2, mau = "#1f2a55", w = 7) => {
+  const g = Math.atan2(y2 - y1, x2 - x1), d = w * 2.6, p = (r) => `${x2 - d * Math.cos(g + r)} ${y2 - d * Math.sin(g + r)}`;
+  return `<path d="M${x1} ${y1}L${x2 - d * .6 * Math.cos(g)} ${y2 - d * .6 * Math.sin(g)}" stroke="${mau}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${p(.55)}L${p(-.55)}z" fill="${mau}"/>`;
+};
+const anh = (f, x, y, w, h) => `<image href="hinh/${f}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
+
+const CANH = {
+  dem: (ten, n) => svg(`${n * 104 + 8} 150`, Array.from({ length: n }, (_, i) => dat(ten, 6 + i * 104, 42, 100, [], i + 1)).join("")),
+  day: (...m) => svg(`${m.length * 70 + 104} 116`, m.map((c, i) => dat("co", i * 70 - 14, 8, 100, [c])).join("") + `<rect x="${m.length * 70 + 10}" y="14" width="86" height="86" rx="14" fill="#fff" stroke="#1f2a55" stroke-width="4" stroke-dasharray="9 7"/><text x="${m.length * 70 + 53}" y="77" text-anchor="middle" font-size="56" font-weight="800" fill="#1f2a55">?</text>`),
+  them: (a, b) => {
+    let t = anh("na.webp", 0, 0, 120, 160) + anh("nam.webp", 0, 176, 120, 160);
+    for (let i = 0; i < a; i++) t += dat("hoa", 126 + i * 97, 34, 100, [], i + 1);
+    for (let i = 0; i < b; i++) t += dat("hoa", 126 + i * 97, 226, 100, [], a + i + 1);
+    return svg("424 340", t + muiTen(368, 300, 368, 180));
+  },
+  bot: (tong, di) => {
+    const con = tong - di; let t = `<path d="M0 282C120 272 260 290 420 278" stroke="#8a5a3b" stroke-width="16" fill="none" stroke-linecap="round"/><g fill="#3aa657"><ellipse cx="30" cy="297" rx="20" ry="9" transform="rotate(25 30 297)"/><ellipse cx="215" cy="301" rx="20" ry="9" transform="rotate(-20 215 301)"/><ellipse cx="395" cy="294" rx="20" ry="9" transform="rotate(20 395 294)"/></g>`;
+    for (let i = 0; i < con; i++) t += dat("chim", 8 + i * 102, 186, 96, [], i + 1);
+    for (let i = 0; i < di; i++) t += dat("chimbay", 170 + i * 118, 56 - i * 44, 96);
+    return svg("420 312", t + muiTen(40, 128, 140, 80));
+  },
+  luoi: (lenh, dich) => {
+    const o = 100, x0 = 10, y0 = 70; let t = "";
+    lenh.forEach((l, i) => { const x = 62 + i * 70; t += `<g class="the" data-i="${i}"><rect x="${x}" y="4" width="56" height="52" rx="10" fill="#1f2a55"/>${l === "phai" ? muiTen(x + 12, 30, x + 45, 30, "#fff", 6) : l === "xuong" ? muiTen(x + 28, 14, x + 28, 48, "#fff", 6) : muiTen(x + 44, 30, x + 11, 30, "#fff", 6)}</g>`; });
+    for (let h = 0; h < 2; h++) for (let c = 0; c < 3; c++) t += `<rect x="${x0 + c * o}" y="${y0 + h * o}" width="${o}" height="${o}" fill="${(h + c) % 2 ? "#eef6e4" : "#fff"}" stroke="#9fb0c4" stroke-width="3"/>`;
+    t += anh("na.webp", x0 + 12, y0 + 6, 76, 90);
+    dich.forEach((d, c) => (t += dat(d, x0 + c * o + 12, y0 + o + 12, 76)));
+    let x = x0 + 62, y = y0 + 50, p = `M${x} ${y}`;
+    lenh.forEach((l) => { if (l === "phai") x = (Math.floor((x - x0) / o) + 1) * o + x0 + 50; if (l === "trai") x -= o; if (l === "xuong") y += o - 30; p += `L${x} ${y}`; });
+    return svg("320 280", t + `<path class="duong-di" d="${p}" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>`);
+  },
+  // dich: các đích từ trên xuống; noi[i]: đường i dẫn tới đích thứ mấy
+  duong: (dich, noi) => {
+    const y = (i) => 52 + i * 112; let nen = "", tren = "";
+    noi.forEach((d, i) => {
+      const p = `M128 ${y(i)}C190 ${y(i) - 70} 200 ${y(i) + 60} 235 ${(y(i) + y(d)) / 2}S300 ${y(d) + (d ? -46 : 56)} 372 ${y(d)}`;
+      nen += `<g class="duong" data-i="${i}"><path d="${p}" stroke="#fff" stroke-width="28" fill="none"/><path class="long" d="${p}" stroke="${DUONG[i]}" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
+      tren += `<circle cx="122" cy="${y(i)}" r="27" fill="${DUONG[i]}" stroke="#fff" stroke-width="4"/><text x="122" y="${y(i) + 12}" text-anchor="middle" font-size="33" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
+    });
+    dich.forEach((d, i) => (tren += dat(d, 374, y(i) - 48, 96)));
+    return svg("474 334", nen + tren + anh("na.webp", 0, 80, 96, 170));
+  },
+  den: () => svg("220 240", `<rect x="100" y="170" width="20" height="70" fill="#59637a"/><rect x="55" y="6" width="110" height="176" rx="20" fill="#2b3246"/><circle cx="110" cy="54" r="38" fill="#e5484d"/><circle cx="110" cy="136" r="38" fill="#3e485f"/><g fill="#fff"><circle cx="110" cy="31" r="7"/><rect x="101" y="40" width="18" height="24" rx="6"/><rect x="102" y="60" width="7" height="22" rx="3"/><rect x="111" y="60" width="7" height="22" rx="3"/></g><g fill="#59637a"><circle cx="112" cy="114" r="7"/><path d="M104 123h15l3 18-7 2 8 20-8 3-9-20-9 19-7-3 10-24z"/></g>`),
+"co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
+};
+export const canh = (ten, ...a) => CANH[ten](...a);
