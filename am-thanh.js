@@ -1,10 +1,11 @@
 // Tên file âm thanh suy ra từ câu chữ, dùng chung cho web và script tạo giọng.
 export const tenFile = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".mp3";
 export const LOI_KET = { tron: "Amazing! You are a star!", hon: "You are getting better and better!", khen: "You are a great thinker!", dongVien: "You kept trying. I am proud of you!" };
+export const LOI_SAU = "No problem! We can try it later.", LOI_NOT = "Now let's try the ones you saved!"; // bấm Để sau, và lúc quay lại làm nốt
 export const LOI_MOI = "Play again, or pick a new story!";
 // Đáp án có chữ hoặc số thì cô đọc lần lượt A, B, C. Đáp án chỉ có hình thì không đọc, vì đọc tên là lộ đáp án
 const SO_CHU = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split(" ");
 export const docDap = (c, x) => (c.docChon ? x.en : x.so !== undefined ? SO_CHU[x.so] + "." : "");
-export const CAU_CHUNG = [...Object.values(LOI_KET), "Very good!", "You did it!", "Well done!", "Nice thinking!", "Good try! Keep going!", LOI_MOI];
+export const CAU_CHUNG = [...Object.values(LOI_KET), "Very good!", "You did it!", "Well done!", "Nice thinking!", "Good try! Keep going!", LOI_MOI, LOI_SAU, LOI_NOT];
 // giai, giaiVi không đọc cho bé nghe, chỉ hiện trong Góc ba mẹ
 export const tatCa = (de) => [...new Set([...CAU_CHUNG, de.nhiemVu.en, de.ket.en, ...de.chang.map((c) => c.ke), ...de.cau.flatMap((c) => [c.en, c.goiY, ...c.chon.map((o) => docDap(c, o)).filter(Boolean)])])];

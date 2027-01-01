@@ -87,8 +87,8 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .kieu-so{--cao:clamp(84px,14vh,130px)}.kieu-doc,.o-to{--cao:clamp(150px,27vh,270px)}
 .khong-hinh .dap-an{--cao:min(31vw,44vh,290px);width:min(100%,920px)}
 .dap-an.so-2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,520px)}.dap-an.so-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.o{position:relative;min-height:0;display:grid}
-.chon{min-height:0;position:relative;background:#fff;border:5px solid var(--vien);border-radius:var(--r);padding:8px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
+.o{position:relative;min-height:0;min-width:0;display:grid}
+.chon{min-height:0;min-width:0;position:relative;background:#fff;border:5px solid var(--vien);border-radius:var(--r);padding:8px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
 .noi-dung{min-height:0;height:100%;width:100%;display:grid;place-items:center}
 .noi-dung svg,.noi-dung img{width:100%;height:100%;min-height:0;object-fit:contain;position:static}
 .noi-dung strong{font-size:clamp(2.4rem,min(13vw,8.5vh),4.6rem);line-height:1}
@@ -102,6 +102,8 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .cau footer{grid-area:cuoi;display:flex;align-items:center;gap:12px;justify-content:space-between}
 .loi-nhan{font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:600;line-height:1.25}
 .cau footer .di{min-width:104px;margin-left:auto}
+.de-sau{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;margin-left:auto;flex:none;border:2px solid var(--vien);border-radius:99px;background:#fff;color:var(--muc);font-weight:700;white-space:nowrap}.de-sau .bt{width:22px;height:22px}.de-sau:disabled{opacity:.55}
+.tien .de-danh{background:#fff;box-shadow:inset 0 0 0 3px #f2ae1c}
 
 /* chọn một lần: đúng nháy xanh, sai nháy vàng */
 .da-chon .chon{cursor:default}
@@ -123,11 +125,12 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 @media (max-width:520px){.chu-cai{width:25px;height:25px;left:-9px;top:-9px;font-size:.85rem}.de{flex-direction:column;gap:6px;text-align:left}.diem-cau{padding:3px 7px 3px 5px;font-size:.95rem}.diem-cau .bt{width:16px;height:16px}.tien{gap:7px}.tien span{gap:2px}.tien .bt{width:15px;height:15px}.tien .day .bt{width:24px;height:24px;padding:4px}}
 /* điện thoại dọc: câu chọn tranh xếp 3 hàng ngang để hình to */
 @media (max-width:520px) and (orientation:portrait){.khong-hinh .dap-an{--cao:min(18vh - 14px,150px);width:min(100%,330px);grid-template-columns:minmax(0,1fr)}.khong-hinh .chon{padding:4px}
+  .khong-hinh .kieu-doc .o{grid-template:minmax(0,1fr)/minmax(0,1fr) 56px;gap:8px}.khong-hinh .kieu-doc .chon{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr)}.co-hinh .kieu-doc .loi-chon{font-size:min(3.050vw,.95rem)}
 }
 
 /* màn kết có nhiều chữ hơn: tranh nhỏ lại để vừa một màn hình */
 .xong .tranh{width:min(100%,calc(34dvh*4/3));gap:0;border-radius:14px;overflow:hidden}.xong .manh{border-radius:0}.xong .bong{font-size:clamp(.88rem,2.1vh,1rem)}.xong .bong h1{font-size:clamp(1.1rem,3.4vh,1.8rem)}
-@media (max-width:520px){.xong .loi{gap:12px}.xong .loi img{width:68px}.xong .bong{padding:12px 14px}.xong .bong p{line-height:1.35}.xong{gap:12px}.xong .tranh{width:min(100%,calc(28dvh*4/3))}}
+@media (max-width:520px){.xong .loi{gap:12px}.xong .loi img{width:68px}.xong .bong{padding:12px 14px}.xong .bong p{line-height:1.35}.xong{gap:10px}.xong .tranh{width:min(100%,calc(22dvh*4/3))}.xong .nut.lon{min-height:52px;padding:8px 22px;font-size:1.1rem}}
 @media (max-height:700px){.xong{gap:10px}.xong .di{min-height:54px}}
 @media (orientation:landscape) and (max-height:560px){.xong .tranh{width:min(100%,calc(62dvh*4/3))}.xong .bong{font-size:.82rem;padding:10px 14px}.xong .loi img{width:64px}.xong .hang{gap:8px}.xong .nhe{padding:8px 12px;min-height:44px}}
 @media (max-width:520px){.trong{margin-left:8px;padding-left:20px}.cay>.nhanh>.trong{margin-left:27px;padding-left:22px}.trong>.nhanh::before{left:-20px;width:20px}.trong>.nhanh::after{left:-20px}.cay>.nhanh>.trong>.nhanh::before{left:-22px;width:22px}.cay>.nhanh>.trong>.nhanh::after{left:-22px}.cay>.nhanh:not(:last-child)>.trong>.nhanh::before{left:-24px;width:25px}.nhanh .nhanh .nhanh::before{width:22px}.nhanh>summary{gap:8px;padding-right:4px}.hn{width:28px;height:28px}.cay>.nhanh>summary>em{font-weight:400;font-size:.82rem;max-width:84px}}
