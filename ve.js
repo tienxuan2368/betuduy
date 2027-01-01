@@ -1,3 +1,4 @@
+import ve2 from "./ve2.js";
 // Mỗi vật là một ảnh riêng do Codex vẽ; số lượng và vị trí do mã xếp theo dữ liệu nên đếm luôn đúng.
 const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
 // Câu tìm đường: Level 1 mỗi đường một màu; từ Level 2 mọi đường cùng màu, có viền đậm và khoảng hở trắng để thấy đường nào đi trên
@@ -406,6 +407,7 @@ const CANH = {
 "via-he": () => svg("420 310", `<rect width="420" height="310" rx="16" fill="#dff1ff"/><rect y="78" width="420" height="34" fill="#a9d98a"/><rect y="108" width="420" height="10" fill="#e9dcc3"/><rect y="118" width="420" height="72" fill="#6f7a8d"/><g fill="#fff">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="172" y="${120.5 + i * 11.8}" width="124" height="6.800"/>`).join("")}</g><rect y="190" width="420" height="120" rx="12" fill="#f1e4cb"/><path d="M0 190H420" stroke="#d3c19b" stroke-width="5"/>` + mot("kho/school", 176, 2, 116, 112) + anh("na.webp", 66, 198, 110, 108)),
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
+{ const m = ve2({ mot, dat, dat2, svg, hoaDao, muiTenCong, oHoi, MAU, VAT, NEN, doiMau, mat }); Object.assign(VAT, m.VAT); Object.assign(CANH, m.CANH); m.RONG.forEach((x) => RONG.add(x)); } // Đề 11 tới 16
 export const canh = (ten, ...a) => CANH[ten](...a);
 // Làm nổi vật mà câu hỏi nói tới: một quầng sáng vàng dịu phía sau. Chỉ dùng cho vật câu hỏi gọi tên, không bao giờ cho đáp án (KHUNG mục 0c5)
 let soNoi = 0;

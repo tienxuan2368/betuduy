@@ -10,10 +10,16 @@ export const DANH_MUC = [
   { ma: "de-08", ten: "Stars for Dinner", tenVi: "Bữa tối có những ngôi sao", tranh: "canh-canh-sao.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-09", ten: "Who Plays the Drum?", tenVi: "Ai đánh trống thế?", tranh: "canh-ai-trong.webp", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-10", ten: "Meet Me at Midnight", tenVi: "Hẹn nhau lúc giao thừa", tranh: "canh-nua-dem.webp", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-11", ten: "The Giant Box", tenVi: "Chiếc hộp khổng lồ", tranh: "canh-hop-to.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-12", ten: "The Magic Envelope", tenVi: "Bao lì xì kỳ diệu", tranh: "canh-bao-do.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-13", ten: "The Flying Slippers", tenVi: "Đôi dép biết bay", tranh: "canh-dep-bay.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-14", ten: "The Smiling Cloud", tenVi: "Đám mây biết cười", tranh: "canh-may-cuoi.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-15", ten: "Turtle Takes a Walk", tenVi: "Rùa đi dạo", tranh: "canh-rua-di-dao.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-16", ten: "Who Drank the Milk?", tenVi: "Ai uống hết sữa?", tranh: "canh-ai-uong-sua.webp", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
-// Điểm của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ điểm: Level 1 là 24, Level 5 là 120. Muốn nhiều điểm thì phải làm được cái khó
+// Số sao của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ sao: Level 1 là 24, Level 5 là 120. Muốn nhiều sao thì phải làm được cái khó
 const KHO = [1, 2, 3, 2], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
 export const diemChang = (cap, c) => cap * KHO[c];
 export const changCau = (i) => CHANG[i];
