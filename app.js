@@ -191,7 +191,7 @@ const choiDe = (ma) => moDe(ma).then(() => { luu(); vaoDe(); }, () => { const n 
 const poster = (d) => { const t = S.bai[d.ma]?.tl ?? [], k = xongDe(d.ma) ? 4 : changCau(toiCau(t, d.soCau)); return `<img src="hinh/${d.tranh}" alt="" loading="lazy">${k < 4 ? `<s class="che k${k}" aria-hidden="true"><img src="hinh/${d.tranh}" alt="" loading="lazy"></s>` : ""}`; };
 function theChuyen(d) {
   const diem = diemBai(d), tl = S.bai[d.ma]?.tl ?? [], lam = daLam(tl), xong = xongDe(d.ma), dang = tl.length > 0 && !S.bai[d.ma].xong;
-  return `<button class="the-chuyen" data-ma="${d.ma}"><span class="anh">${poster(d)}<em>Level ${d.cap}</em><i aria-label="${diem ? `Được ${diem} trên ${diemDe(d.cap)} ngôi sao` : `Nhiều nhất ${diemDe(d.cap)} ngôi sao`}">${BT.sao}${diem ? `${diem}/` : ""}${diemDe(d.cap)}</i></span><small>Đề ${d.so}</small><b lang="en">${d.ten}</b><span>${d.tenVi}</span>${dang ? `<progress max="${d.soCau}" value="${lam}" aria-label="Đã làm ${lam} trên ${d.soCau} câu"></progress>` : `<progress class="an" max="1" value="0" aria-hidden="true"></progress>`}<u>${dang ? `Làm tiếp câu ${toiCau(tl, d.soCau) + 1}` : xong ? "Chơi lại" : "Bắt đầu"}${BT.tiep}</u></button>`;
+  return `<button class="the-chuyen" data-ma="${d.ma}"><span class="anh">${poster(d)}${!xong && changCau(toiCau(tl, d.soCau)) < 3 ? `<q class="to-mo ${tl.length ? "da-mo" : ""}">${d.toMo}</q>` : ""}<em>Level ${d.cap}</em><i aria-label="${diem ? `Được ${diem} trên ${diemDe(d.cap)} ngôi sao` : `Nhiều nhất ${diemDe(d.cap)} ngôi sao`}">${BT.sao}${diem ? `${diem}/` : ""}${diemDe(d.cap)}</i></span><small>Đề ${d.so}</small><b lang="en">${d.ten}</b><span>${d.tenVi}</span>${dang ? `<progress max="${d.soCau}" value="${lam}" aria-label="Đã làm ${lam} trên ${d.soCau} câu"></progress>` : `<progress class="an" max="1" value="0" aria-hidden="true"></progress>`}<u>${dang ? `Tiếp câu ${toiCau(tl, d.soCau) + 1}` : xong ? "Chơi lại" : "Bắt đầu"}${BT.tiep}</u></button>`;
 }
 // Nhắc bé đề đang làm dở: tới câu nào, còn mấy câu, kèm một lời động viên
 function dangDo() {
@@ -274,7 +274,7 @@ function chonDe(cap = de.cap, mo = false) {
   const mot = (c) => {
     if (!history.state?.cs) history.replaceState({ m: "kho", cap: c }, "");
     const ds = DANH_MUC.filter((d) => d.cap === c), [, so, tap] = LEVEL[c - 1];
-    cuaSo(`Level ${c}`, `<p class="mo-ta">${tap}. Đếm và tính ${so[0].toLowerCase() + so.slice(1)}.</p><p class="loi-tai" aria-live="polite"></p>${ds.length ? `<div class="loc" role="group" aria-label="Lọc đề">${LOC.map(([k, chu, f]) => `<button data-loc="${k}">${chu}<i>${ds.filter(f).length}</i></button>`).join("")}</div><div class="luoi-chuyen"></div>` : sapCo(c)}`, `l${c}`); if (ds.length) luoiLoc(ds);
+    cuaSo(`Level ${c}`, `<p class="mo-ta">${ds.length ? "<b>Tranh nào cũng giấu một điều thú vị. Làm đề để mở tranh nhé!</b> " : ""}${tap}. Đếm và tính ${so[0].toLowerCase() + so.slice(1)}.</p><p class="loi-tai" aria-live="polite"></p>${ds.length ? `<div class="loc" role="group" aria-label="Lọc đề">${LOC.map(([k, chu, f]) => `<button data-loc="${k}">${chu}<i>${ds.filter(f).length}</i></button>`).join("")}</div><div class="luoi-chuyen"></div>` : sapCo(c)}`, `l${c}`); if (ds.length) luoiLoc(ds);
   };
   $$("[data-cap]").forEach((b) => (b.onclick = () => mot(+b.dataset.cap)));
   ganChuyen(); if (mo) mot(cap);
