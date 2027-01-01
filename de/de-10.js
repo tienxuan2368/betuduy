@@ -1,6 +1,6 @@
 // ĐỀ 10. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-10", ten: "Frogs, Puppets and Midnight Lights", tenVi: "Ếch con, rối nước và đêm giao thừa", muc: "co-ban", cap: 3, ban: 1, truyen: "phao-hoa",
+  ma: "de-10", ten: "Meet Me at Midnight", tenVi: "Hẹn nhau lúc giao thừa", muc: "co-ban", cap: 3, ban: 1, truyen: "phao-hoa",
   tranh: "canh-phao-hoa.webp",
   nhiemVu: { en: "Tell your family one wish for the new year!", vi: "Nói với cả nhà một điều bạn mong trong năm mới." },
   chaoVi: "Đêm nay là giao thừa! Mình có hẹn với ai đó lúc nửa đêm. Đi cùng mình nhé!",

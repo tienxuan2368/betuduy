@@ -1,6 +1,6 @@
 // ĐỀ 07. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-07", ten: "Rockets, Shadows and Snowy Salt", tenVi: "Tàu vũ trụ, bóng nắng và muối trắng như tuyết", muc: "co-ban", cap: 3, ban: 1, truyen: "tau-bong-muoi",
+  ma: "de-07", ten: "The Mystery Letter", tenVi: "Lá thư bí ẩn", muc: "co-ban", cap: 3, ban: 1, truyen: "tau-bong-muoi",
   tranh: "canh-tau-muoi.webp",
   nhiemVu: { en: "Find your shadow in the sun!", vi: "Ra nắng tìm bóng của mình, thử làm bóng to lên rồi nhỏ lại." },
   chaoVi: "Có một lá thư chưa ghi tên người nhận! Mình đi tìm xem thư gửi cho ai nhé!",

@@ -1,6 +1,6 @@
 // ĐỀ 09. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-09", ten: "Penguins, Spiders and a Dancing Lion", tenVi: "Chim cánh cụt, nhện con và chú lân nhảy múa", muc: "co-ban", cap: 2, ban: 1, truyen: "lan-tuyet",
+  ma: "de-09", ten: "Who Plays the Drum?", tenVi: "Ai đánh trống thế?", muc: "co-ban", cap: 2, ban: 1, truyen: "lan-tuyet",
   tranh: "canh-lan-tuyet.webp",
   nhiemVu: { en: "Do a lion dance with your family!", vi: "Trùm chiếc khăn lên đầu, cả nhà cùng múa lân nhé." },
   chaoVi: "Ở đâu có tiếng tùng tùng tùng thế nhỉ? Mình cùng đi theo tiếng trống nhé!",

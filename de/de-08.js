@@ -1,6 +1,6 @@
 // ĐỀ 08. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-08", ten: "Ice Cream, Ants and a Star for Dinner", tenVi: "Kem mát, kiến nhỏ và ngôi sao trong bữa tối", muc: "co-ban", cap: 1, ban: 1, truyen: "kem-kien-sao",
+  ma: "de-08", ten: "Stars for Dinner", tenVi: "Bữa tối có những ngôi sao", muc: "co-ban", cap: 1, ban: 1, truyen: "kem-kien-sao",
   tranh: "canh-kem-sao.webp",
   nhiemVu: { en: "Help set the table for dinner!", vi: "Giúp ba mẹ dọn bàn ăn: mỗi người một cái bát, một đôi đũa." },
   chaoVi: "Mẹ mình bảo bữa tối nay có những ngôi sao! Sao ở đâu nhỉ? Đi tìm cùng mình nhé!",

@@ -1,6 +1,6 @@
 // ĐỀ 05. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-05", ten: "Bees, Crabs and a Cookie Moon", tenVi: "Ong, cua và vầng trăng bánh quy", muc: "co-ban", cap: 1, ban: 1, truyen: "ong-cua-trang",
+  ma: "de-05", ten: "The Cookie Moon", tenVi: "Vầng trăng bánh quy", muc: "co-ban", cap: 1, ban: 1, truyen: "ong-cua-trang",
   tranh: "canh-ong-cua.webp",
   nhiemVu: { en: "Find three round things at home!", vi: "Tìm 3 đồ vật hình tròn trong nhà và chỉ cho ba mẹ xem." },
   chaoVi: "Hôm nay mình bay đi khắp nơi, từ vườn hoa ra tận bãi biển. Bạn đi cùng nhé!",

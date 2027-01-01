@@ -1,6 +1,6 @@
 // ĐỀ 06. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-06", ten: "Ants, Fire Trucks and a Singing Leaf", tenVi: "Kiến, xe cứu hoả và chiếc lá biết hát", muc: "co-ban", cap: 2, ban: 1, truyen: "kien-xe-la",
+  ma: "de-06", ten: "Who Is Singing?", tenVi: "Ai đang hát thế?", muc: "co-ban", cap: 2, ban: 1, truyen: "kien-xe-la",
   tranh: "canh-kien-ech.webp",
   nhiemVu: { en: "Put your shoes in a neat line!", vi: "Xếp giày dép của cả nhà thành một hàng ngay ngắn, đếm xem có mấy đôi." },
   chaoVi: "Nghe kìa, có tiếng hát vang từ đâu đó! Mình vừa bay vừa tìm nhé!",
