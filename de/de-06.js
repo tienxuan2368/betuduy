@@ -108,7 +108,7 @@ export default {
       dang: "bien-bao", chuDe: "phân loại rác",
       en: "The can is empty. Which bin is for it?", vi: "Uống hết nước rồi, còn lon rỗng. Bỏ lon vào thùng nào?",
       hinh: ["mot", "kho/soda-can"],
-      chon: [{ ve: ["thung", "newspaper"], en: "paper bin" }, { ve: ["thung", "plastic-bottle"], en: "plastic bin" }, { ve: ["thung", "lon-xanh"], en: "can bin" }], dung: 2,
+      chon: [{ ve: ["thung", "newspaper"], en: "paper bin" }, { ve: ["thung", "plastic-bottle"], en: "plastic bin" }, { ve: ["thung", "lon-tim"], en: "can bin" }], dung: 2,
       goiY: "Look at the picture on each bin.", goiYVi: "Bạn xem hình dán trên từng thùng nhé.",
       giai: "Cans go here. They can become new things!", giaiVi: "Lon bỏ vào thùng có hình lon. Phân loại đúng thì lon được làm thành đồ mới.",
       kyNang: "Đọc hình trên biển, giữ sạch trường lớp", neuSai: "Cùng con dán hình giấy, chai, lon lên ba cái hộp ở nhà.",

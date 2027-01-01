@@ -60,8 +60,8 @@ export default {
     {
       dang: "lan-duong", chuDe: "máng trượt",
       en: "The ball rolls down! Who gets it?", vi: "Quả bóng lăn xuống máng! Ai nhận được bóng?",
-      hinh: ["ba-day","mang",["ball-red","ball-red","ball-red"],[1,2,0],["kho/cat","kho/dog","kho/rabbit"],0],
-      chon: [{ anh: "kho/dog.webp", en: "dog" },{ anh: "kho/cat.webp", en: "cat" },{ anh: "kho/rabbit.webp", en: "rabbit" }], dung: 0,
+      hinh: ["ba-day","mang",["ball-red","ball-red","ball-red"],[1,2,0],["kho/frog","kho/dog","kho/rabbit"],0],
+      chon: [{ anh: "kho/dog.webp", en: "dog" },{ anh: "kho/frog.webp", en: "frog" },{ anh: "kho/rabbit.webp", en: "rabbit" }], dung: 0,
       goiY: "Follow the slide with your finger.", goiYVi: "Bạn đặt ngón tay vào bóng rồi trượt theo máng nhé.",
       giai: "Dog gets the ball!", giaiVi: "Bóng đi theo máng tím, lăn tới chỗ Chó con.",
       kyNang: "Lần theo một đường giữa ba đường bắt chéo", neuSai: "Đặt ba sợi dây bắt chéo nhau trên sàn, cho con lần theo một sợi.",
