@@ -86,7 +86,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .dap-an{--cao:clamp(104px,19vh,190px);grid-area:dap;place-self:center;width:min(100%,760px);min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--cao);gap:clamp(8px,1.6vw,20px)}
 .kieu-so{--cao:clamp(84px,14vh,130px)}.kieu-doc,.o-to{--cao:clamp(150px,27vh,270px)}
 .khong-hinh .dap-an{--cao:min(31vw,44vh,290px);width:min(100%,920px)}
-.dap-an.so-2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,520px)}.dap-an.so-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dap-an.so-2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,520px)}.dap-an.so-4{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,960px)}.khong-hinh .dap-an.so-4{--cao:min(24vw,42vh,260px);width:min(100%,1100px)}
 .o{position:relative;min-height:0;min-width:0;display:grid}
 .chon{min-height:0;min-width:0;position:relative;background:#fff;border:5px solid var(--vien);border-radius:var(--r);padding:8px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
 .noi-dung{min-height:0;height:100%;width:100%;display:grid;place-items:center}

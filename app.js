@@ -20,7 +20,9 @@ const coDe = (ma) => DANH_MUC.some((d) => d.ma === ma);
 // Phần thưởng do ba mẹ đặt: ds là các mục tiêu đang chờ (tối đa 6, ít ngôi sao đứng trước), da là những món đã tặng. Bản cũ chỉ có một mục tiêu, tên là dang
 const mon = (q) => (typeof q?.ten === "string" && q.ten.trim() && Number.isInteger(q.can) && q.can > 0 && q.can <= 2000 ? { ten: q.ten.trim().slice(0, 40), can: q.can, luc: String(q.luc ?? "").slice(0, 24) } : null);
 const TOI_DA_QUA = 6, xepQua = (ds) => ds.sort((a, b) => a.can - b.can);
-const soatQua = (q) => ({ ds: xepQua([...(Array.isArray(q?.ds) ? q.ds : []), q?.dang].map(mon).filter(Boolean)).slice(0, TOI_DA_QUA), da: (Array.isArray(q?.da) ? q.da : []).map(mon).filter(Boolean) });
+// gợi ý mục tiêu cho ba mẹ chọn nhanh; sửa hay xoá thì bản của nhà mình lưu ở qua.goi, chưa đụng tới thì dùng danh sách này
+const QUA = [["Đọc thêm một truyện", 40], ["Chọn món bữa tối", 80], ["Cùng ba mẹ làm bánh", 150], ["Đi công viên", 300], ["Món quà con mơ ước", 800]].map(([ten, can]) => ({ ten, can }));
+const soatQua = (q) => ({ ...(Array.isArray(q?.goi) ? { goi: q.goi.map(mon).filter(Boolean).map(({ ten, can }) => ({ ten, can })).slice(0, QUA.length) } : {}), ds: xepQua([...(Array.isArray(q?.ds) ? q.ds : []), q?.dang].map(mon).filter(Boolean)).slice(0, TOI_DA_QUA), da: (Array.isArray(q?.da) ? q.da : []).map(mon).filter(Boolean) });
 // Nhà có nhiều bé: S là bé đang chơi, S.khac là các bé còn lại, tất cả nằm chung một chỗ lưu nên đổi bé không bao giờ mất bài. stt là số chỗ, quyết định hình đại diện để bé chưa biết chữ cũng nhận ra mình
 const TOI_DA_BE = 4, HINH_BE = ["rabbit", "panda", "cat", "duck"]; // hình sẵn cho bé chưa tự chọn
 // Con vật bé chọn làm biểu tượng của mình, mỗi con chỉ một bé trong nhà dùng
@@ -129,6 +131,7 @@ const BT = {
   tiep: I('<path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
   lui: I('<path d="M20 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>'),
   sau: I('<path d="M4 14a7.500 7.500 0 0 1 14-2.500M19 5.500v6.500h-6.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="18.500" r="2" fill="currentColor"/>'),
+  but: I('<path d="M4 20l1.200-4.600L16 4.600a2 2 0 0 1 2.800 0l.6.6a2 2 0 0 1 0 2.800L8.600 18.800zM14 6.600l3.400 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>'),
   chon: I('<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>'),
   tranh: I('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/>'),
   hoi: I('<path d="M8 8.500a4 4 0 1 1 5.500 3.700c-1 .5-1.500 1.100-1.500 2.300" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="19" r="1.900" fill="currentColor"/>'),
@@ -240,8 +243,8 @@ function dangDo() {
 // Dải phần thưởng của bé: bao nhiêu sao rồi, còn mấy sao nữa. Ba mẹ đặt món trong Góc ba mẹ
 function daiQua() {
   const q = quaGan(), s = soDiem(), du = q && s >= q.can, khac = S.qua.ds.filter((x) => x !== q);
-  return `<section class="rong dai-qua ${du ? "du" : ""}"><span class="hop">${BT.qua}</span><div><h2>${q ? esc(q.ten) : "Phần thưởng của bạn"}</h2><p>${!q ? `Bạn có ${saoSo(s)}. Nhờ ba mẹ chọn một phần thưởng nhé!` : du ? "Đủ ngôi sao rồi! Nhờ ba mẹ mở quà nhé." : `Còn ${saoSo(q.can - s)} nữa. Ôm ba mẹ một cái lấy sức rồi mình cố gắng tiếp nhé!`}</p>${khac.length ? `<p class="qua-khac">Còn nữa: ${khac.map((x) => `<span>${esc(x.ten)} ${saoSo(x.can)}</span>`).join("")}</p>` : ""}</div>
-    ${q ? `<div class="sao-hang" role="img" aria-label="${Math.min(s, q.can)} trên ${q.can} ngôi sao"><b>${BT.sao} ${Math.min(s, q.can)}/${q.can}</b></div>` : ""}<button class="nut vien" data-di="qua">${!q ? "Ba mẹ chọn quà" : du ? "Ba mẹ mở quà" : "Ba mẹ xem"}</button></section>`;
+  return `<section class="rong dai-qua ${du ? "du" : ""}"><span class="hop">${BT.qua}</span><div><h2>${q ? `Ba mẹ hẹn: ${esc(q.ten)}` : "Gom ngôi sao, ba mẹ tặng quà"}</h2><p>${!q ? `Bạn có ${saoSo(s)}. Rủ ba mẹ hẹn trước một món quà nhé!` : du ? "Đủ ngôi sao rồi! Bạn khoe ba mẹ để nhận quà nhé." : `Còn ${saoSo(q.can - s)} nữa. Ôm ba mẹ một cái lấy sức rồi mình cố gắng tiếp nhé!`}</p>${khac.length ? `<p class="qua-khac">Còn nữa: ${khac.map((x) => `<span>${esc(x.ten)} ${saoSo(x.can)}</span>`).join("")}</p>` : ""}</div>
+    ${q ? `<div class="sao-hang" role="img" aria-label="${Math.min(s, q.can)} trên ${q.can} ngôi sao"><b>${BT.sao} ${Math.min(s, q.can)}/${q.can}</b></div>` : ""}<button class="nut vien" data-di="qua">${!q ? "Ba mẹ hẹn quà" : du ? "Ba mẹ tặng quà" : "Ba mẹ xem"}</button></section>`;
 }
 const ganChuyen = () => $$("[data-ma]").forEach((b) => (b.onclick = () => choiDe(b.dataset.ma)));
 
@@ -257,7 +260,6 @@ let vuaLuu = false;
 const choTrong = () => HINH_BE.findIndex((_, i) => !cacBe().some((b) => b.stt === i)); // chỗ còn trống cho bé mới
 function luuTen(t) { S.ten = t.trim().slice(0, 20); luu(); vuaLuu = !!S.ten; }
 // Gợi ý phần thưởng cho ba mẹ, từ nhỏ tới to
-const QUA = [["Đọc thêm một truyện", 40], ["Chọn món bữa tối", 80], ["Cùng ba mẹ làm bánh", 150], ["Đi công viên", 300], ["Món quà con mơ ước", 800]];
 function trangChu() {
   thu = null; moc("nha"); const moi = vuaLuu; vuaLuu = false; const lam = toiCau(bai().tl, de.cau.length), d = DANH_MUC.find((x) => !xongDe(x.ma)) ?? DANH_MUC.at(-1);
   khung("nha", `<section class="mo-dau">${domDom()}<div class="rong">
@@ -439,7 +441,7 @@ const baoDiem = () => { // sao vừa gom thêm nhờ các câu mới làm đúng
 };
 function ketThuc() {
   const [truoc, nay] = (bai().lan ?? []).slice(-2), dung = bai().tl.filter((t) => t.dung).length, so = de.cau.length;
-  const k = thu ? "khen" : dung === so ? "tron" : nay && nay.dung > truoc.dung ? "hon" : dung >= so * .75 ? "khen" : "dongVien"; // dưới 9/12 thì động viên
+  const k = thu ? "khen" : dung === so ? "tron" : nay && nay.dung > truoc.dung ? "hon" : dung >= so * .75 ? "khen" : "dongVien"; // dưới ba phần tư số câu thì động viên
   const che = manhMo(so, cacLan(bai().lan), bai().tl).filter((x) => !x).length;
   ve(manLam(`<div class="chuyen xong">${manhTranh(4)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${LOI_KET[k]}</h1><p>${S.ten ? esc(S.ten) : "Bạn"} ${KET[k][0]} ${che && !thu ? `Tranh còn ${che} góc đang che, làm lại cho đúng để mở nhé!` : KET[k][1]}</p>${thu ? "" : `<p class="bao-sao" lang="en">${BT.sao} ${baoDiem()}</p>`}<p class="viec" lang="en"><b>Today:</b> ${de.nhiemVu.en}</p><p>${de.nhiemVu.vi}</p></div></div>
     <div class="hang"><button class="nhe" data-v="lai" lang="en">Play again</button><button class="nhe" data-v="ba-me">Ba mẹ xem kết quả</button></div></div>`, `<button class="di start" data-v="khac" lang="en">NEXT</button>`), "dem");
@@ -499,15 +501,15 @@ function baMe(mo) {
   const homNay = cacNgay[0] && tenNgay(cacNgay[0][0].t) === "Hôm nay" ? deNgay(cacNgay[0]).length : 0;
   const l1 = lam.filter((d) => d.lan.length), tong = l1.reduce((a, d) => a + d.lan[0].dung, 0), het = l1.reduce((a, d) => a + d.soCau, 0);
   const can = l1.reduce((a, d) => a + d.soCau - d.lan.at(-1).dung - d.lan.at(-1).giup, 0);
-  const TAB = { kq: ["Kết quả của bé", homNay ? `Hôm nay làm ${homNay} đề` : lam.length ? `${lam.length} đề đã mở` : "Chưa có kết quả", "mam"], qua: ["Phần thưởng", S.qua.ds.length ? `${S.qua.ds.length} mục tiêu đang chờ` : "Ba mẹ chọn quà cho bé", "qua"], da: ["Đáp án và mẹo ôn", `${ds.length} đề, từng câu một`, "sach"], cd: ["Cài đặt", "Đổi tên, thêm bé, xoá bé", "rang"], vt: ["Về trang này", "Lộ trình, nguồn, cách tặng ngôi sao", "dom"] };
+  const TAB = { kq: ["Kết quả của bé", homNay ? `Hôm nay làm ${homNay} đề` : lam.length ? `${lam.length} đề đã mở` : "Chưa có kết quả", "mam"], qua: ["Phần thưởng", S.qua.ds.length ? `${S.qua.ds.length} mục tiêu đang chờ` : "Ba mẹ tự đặt, tự tặng bé", "qua"], da: ["Đáp án và mẹo ôn", `${ds.length} đề, từng câu một`, "sach"], cd: ["Cài đặt", "Đổi tên, thêm bé, xoá bé", "rang"], vt: ["Về trang này", "Lộ trình, nguồn, cách tặng ngôi sao", "dom"] };
   const trong = {
     kq: () => (cacNgay.length ? `<div class="tam nhat-ky"><h3>Nhật ký học</h3><p class="dich">${be()} tự chơi lúc ba mẹ bận cũng được. Tối về, ba mẹ xem ở đây rồi chỉ lại câu còn sai.</p>${cacNgay.map((n, i) => nhanh(tenNgay(n[0].t), `${deNgay(n).length} đề`, "<p>Đang mở...</p>", `data-ngay="${i}"`)).join("")}</div>` : "") + (lam.length ? `<div class="tam"><h3>Kết quả từng đề</h3><p class="dich">Bấm vào một cấp độ để xem mọi đề của cấp độ đó.</p>${oLevel()}</div>` : `<div class="sap-co"><img src="hinh/dom-vui.webp" alt=""><b>Chưa có kết quả</b><p>Khi ${beGiua()} làm xong một đề, kết quả sẽ hiện ở đây.</p><button class="nut" data-di="kho">Chọn đề cho bé</button></div>`) + (l1.length ? `<p class="dich">Lần 1 cho thấy bé tự làm được tới đâu, các lần sau cho thấy bé tiến bộ. Mỗi câu chỉ được tặng ngôi sao một lần: làm lại mà đúng câu từng sai thì có thêm ngôi sao cho câu đó.${chua ? ` Còn ${chua} đề chưa làm.` : ""}</p>` : ""),
     da: () => `<div class="tam"><h3>Đáp án và mẹo ôn</h3><p class="dich">Bấm vào một cấp độ, rồi chọn đề. Mỗi câu có đáp án và cách chỉ con, in ra giấy được.</p>${oLevel()}</div>`,
     qua: () => {
       const s = soDiem(), ds = S.qua.ds, sua = ds[mo?.sua] ? mo.sua : -1, them = sua < 0 && (!ds.length || mo?.them) && ds.length < TOI_DA_QUA;
-      const don = (q) => `<form class="dat-qua"><h4>${q ? "Sửa mục tiêu" : "Mục tiêu mới"}</h4><label for="mon">Phần thưởng</label><input id="mon" maxlength="40" autocomplete="off" required placeholder="Ví dụ: Cùng ba mẹ làm bánh" value="${q ? esc(q.ten) : ""}"><div class="goi-y">${QUA.map(([ten, n]) => `<button type="button" data-goi="${n}">${ten}<small>${saoSo(n)}</small></button>`).join("")}</div><label for="can">Bao nhiêu ngôi sao thì được quà?</label><input id="can" type="number" inputmode="numeric" min="1" max="2000" step="1" required placeholder="Ba mẹ tự đặt, ví dụ 60" value="${q?.can ?? ""}"><p class="uoc">Làm đúng hết một đề cấp độ 1 được ${saoSo(diemDe(1))}, cấp độ 3 được ${saoSo(diemDe(3))}, cấp độ 5 được ${saoSo(diemDe(5))}.</p><div class="hang-nut"><button class="nut">${q ? "Lưu" : "Đặt mục tiêu"}</button>${ds.length ? `<button type="button" class="nut vien" data-v="thoi">Thôi</button>` : ""}</div></form>`;
+      const don = (q) => `<form class="dat-qua"><h4>${q ? "Sửa mục tiêu" : "Mục tiêu mới"}</h4><label for="mon">Phần thưởng</label><input id="mon" maxlength="40" autocomplete="off" required placeholder="Ví dụ: Cùng ba mẹ làm bánh" value="${q ? esc(q.ten) : ""}"><div class="goi-y" role="group" aria-label="Gợi ý phần thưởng"></div><label for="can">Bao nhiêu ngôi sao thì được quà?</label><input id="can" type="number" inputmode="numeric" min="1" max="2000" step="1" required placeholder="Ba mẹ tự đặt, ví dụ 60" value="${q?.can ?? ""}"><p class="uoc">Làm đúng hết một đề cấp độ 1 được ${saoSo(diemDe(1))}, cấp độ 3 được ${saoSo(diemDe(3))}, cấp độ 5 được ${saoSo(diemDe(5))}.</p><div class="hang-nut"><button class="nut">${q ? "Lưu" : "Đặt mục tiêu"}</button>${ds.length ? `<button type="button" class="nut vien" data-v="thoi">Thôi</button>` : ""}</div></form>`;
       const the = (q, i) => { const du = s >= q.can; return `<li class="${du ? "du" : ""}"><p>${BT.qua}<span><b>${esc(q.ten)}</b><small>${du ? "Đủ ngôi sao rồi, ba mẹ tặng bé nhé!" : `Cần ${saoSo(q.can)}, còn ${saoSo(q.can - s)}`}</small></span></p><progress max="${q.can}" value="${Math.min(s, q.can)}" aria-label="${Math.min(s, q.can)} trên ${q.can} ngôi sao"></progress><div class="hang-nut"><button class="nut" data-tang="${i}" ${du ? "" : "disabled"}>Đã tặng bé</button><button class="nut vien" data-sua="${i}" aria-label="Sửa mục tiêu ${esc(q.ten)}">Sửa</button><button class="nut vien" data-bo="${i}" aria-label="Bỏ mục tiêu ${esc(q.ten)}">Bỏ</button></div></li>`; };
-      return `<div class="tam"><h3>Mục tiêu của ${beGiua()}</h3><p>${be()} đang có <b>${saoSo(s)}</b>. ${ds.length ? `Các mục tiêu dùng chung số ngôi sao này, tặng món nào thì trừ ngôi sao của món đó.` : `Ba mẹ đặt được tới ${TOI_DA_QUA} mục tiêu, từ món nhỏ tới món lớn.`}</p>
+      return `<div class="tam"><h3>Mục tiêu của ${beGiua()}</h3><p>${be()} đang có <b>${saoSo(s)}</b>. ${ds.length ? `Các mục tiêu dùng chung số ngôi sao này, tặng món nào thì trừ ngôi sao của món đó.` : `Ba mẹ đặt được tới ${TOI_DA_QUA} mục tiêu, từ món nhỏ tới món lớn.`} Quà do ba mẹ tự chuẩn bị và tặng bé, trang chỉ đếm ngôi sao giúp.</p>
         ${ds.length ? `<ul class="muc-tieu">${ds.map((q, i) => (i === sua ? `<li class="dang-sua">${don(q)}</li>` : the(q, i))).join("")}</ul>` : ""}${them ? don() : sua >= 0 ? "" : ds.length < TOI_DA_QUA ? `<button class="nut" data-v="them">Thêm mục tiêu</button>` : `<p class="uoc">Đã đủ ${TOI_DA_QUA} mục tiêu. Tặng hoặc bỏ bớt một món thì đặt thêm được.</p>`}
         ${ds.length && ds[0].can > s ? `<p class="om">${BT.tim}<span><b>Con chưa tới đích, ba mẹ ôm con một cái nhé!</b><small>Khen con đã cố gắng, rồi cùng con làm tiếp.</small></span></p>` : ""}</div>
       <div class="tam"><h3>Mỗi câu được mấy ngôi sao?</h3><p>Câu càng khó, cấp độ càng cao thì càng nhiều ngôi sao. Bé làm lại đề, sửa đúng câu nào từng sai thì có thêm ngôi sao cho câu đó, câu đã có ngôi sao thì không cộng lại.</p>${bangDiem()}</div>
@@ -526,7 +528,23 @@ function baMe(mo) {
   ganBe(() => { const y = scrollY; baMe({ n: muc }); scrollTo(0, y); $(`[data-be="${S.stt}"]`)?.focus({ preventScroll: true }); });
   const veQua = (them = {}) => { luu(); const y = scrollY; baMe({ n: "qua", ...them }); scrollTo(0, y); }, moDon = (them) => { veQua(them); $("#mon").focus({ preventScroll: true }); $(".dat-qua").scrollIntoView({ block: "nearest" }); };
   if ($(".dat-qua")) {
-    $$("[data-goi]").forEach((g) => (g.onclick = () => { $("#mon").value = g.firstChild.textContent; $("#can").value = g.dataset.goi; }));
+    // gợi ý: chạm vào ô thì điền vào đơn, chạm bút thì sửa hoặc xoá ngay tại ô. Chỉ vẽ lại phần gợi ý nên chữ ba mẹ đang gõ trong đơn vẫn còn
+    const veGoi = (dang = -1, ve) => {
+      const g = S.qua.goi ?? QUA, doi = (ds) => { S.qua.goi = xepQua(ds); luu(); };
+      $(".goi-y").innerHTML = g.map((q, i) => i === dang
+        ? `<div class="o-goi sua"><label>Phần thưởng<input data-g="ten" maxlength="40" autocomplete="off" value="${esc(q.ten)}"></label><label>Số ngôi sao<input data-g="can" type="number" inputmode="numeric" min="1" max="2000" step="1" value="${q.can}"></label><div class="hang-nut"><button type="button" class="nut" data-g="luu">Lưu</button><button type="button" class="nut vien" data-g="xoa">Xoá</button><button type="button" class="nut vien" data-g="thoi">Thôi</button></div></div>`
+        : `<div class="o-goi"><button type="button" data-goi="${i}">${esc(q.ten)}<small>${saoSo(q.can)}</small></button><button type="button" class="but-goi" data-but="${i}" aria-label="Sửa hoặc xoá gợi ý ${esc(q.ten)}">${BT.but}</button></div>`).join("") + (S.qua.goi ? `<button type="button" class="lay-lai">Lấy lại gợi ý ban đầu</button>` : "");
+      $$("[data-goi]").forEach((b) => (b.onclick = () => { const q = g[b.dataset.goi]; $("#mon").value = q.ten; $("#can").value = q.can; }));
+      $$("[data-but]").forEach((b) => (b.onclick = () => { veGoi(+b.dataset.but); $("[data-g=ten]").focus({ preventScroll: true }); $(".o-goi.sua").scrollIntoView({ block: "nearest" }); }));
+      if ($(".lay-lai")) $(".lay-lai").onclick = () => { if (!confirm("Lấy lại các gợi ý ban đầu? Những gợi ý ba mẹ đã sửa sẽ mất.")) return; delete S.qua.goi; luu(); veGoi(); };
+      if (dang >= 0) {
+        const o = (k) => $(`[data-g=${k}]`), luuGoi = () => { const q = mon({ ten: o("ten").value, can: +o("can").value }); if (!q) return (o("ten").value.trim() ? o("can") : o("ten")).focus(); doi(g.map((x, i) => (i === dang ? { ten: q.ten, can: q.can } : { ...x }))); veGoi(-1, q.ten); };
+        o("luu").onclick = luuGoi; o("thoi").onclick = () => veGoi(-1, g[dang].ten);
+        o("xoa").onclick = () => { if (confirm(`Xoá gợi ý “${g[dang].ten}”?`)) { doi(g.filter((_, i) => i !== dang).map((x) => ({ ...x }))); veGoi(-1, ""); } };
+        for (const k of ["ten", "can"]) o(k).onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); luuGoi(); } if (e.key === "Escape") { e.stopPropagation(); veGoi(-1, g[dang].ten); } };
+      } else if (ve !== undefined) ($$("[data-but]").find((b) => g[b.dataset.but].ten === ve) ?? $("[data-but]") ?? $(".lay-lai"))?.focus({ preventScroll: true });
+    };
+    veGoi();
     $(".dat-qua").onsubmit = (e) => { e.preventDefault(); const q = mon({ ten: $("#mon").value, can: +$("#can").value }); if (!q) return; S.qua.ds.splice(mo?.sua ?? S.qua.ds.length, mo?.sua === undefined ? 0 : 1, q); xepQua(S.qua.ds); veQua(); };
   }
   const nutQua = { them: () => moDon({ them: true }), thoi: () => veQua() };
