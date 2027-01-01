@@ -1,6 +1,6 @@
 // ĐỀ 04. Chỉ sửa nội dung ở đây; sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-04", so: "04", ten: "The Lost Lantern", tenVi: "Đèn lồng đi lạc", muc: "co-ban", cap: 2, ban: 1, truyen: "den-long",
+  ma: "de-04", so: "04", ten: "The Lost Lantern", tenVi: "Đèn lồng đi lạc", muc: "co-ban", cap: 3, ban: 1, truyen: "den-long",
   tranh: "canh-den-long.webp",
   nhiemVu: { en: "Point to your family photo. Say each name!", vi: "Chỉ vào ảnh gia đình và nói tên từng người bằng tiếng Anh." },
   chaoVi: "Vèo! Gió cuốn mất đèn cá chép của bạn Sóc rồi. Chúng mình đi tìm nhé!",

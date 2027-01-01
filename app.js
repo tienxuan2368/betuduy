@@ -76,6 +76,8 @@ function phat(file, cham, ma) {
     loa.play().catch((e) => { if (roi) return; if (e.name === "NotAllowedError") { const n = $(".cau .loi-nhan"); if (n && !n.textContent) n.textContent = "Chạm vào loa để nghe."; $("[data-v=nghe]")?.classList.add("goi"); het(false); } else het(true); });
   });
 }
+// Chờ tới khi loa im hẳn 0,8 giây (bé bấm nghe lại thì chờ tiếp), nhiều nhất 20 giây
+const loaNghi = async () => { for (let k = 0, lang = 0; k < 100 && lang < 4; k++) { await cho(200); lang = loa.paused || loa.ended ? lang + 1 : 0; } };
 async function noi(ds, cham = false) {
   im(); const ma = luot; ds = [].concat(ds);
   sap.src = "am-thanh/" + tenFile(ds[0]); // tải sẵn câu đọc trong lúc phát đoạn đệm
@@ -292,7 +294,7 @@ function cauHoi(i) {
     <div class="de"><div class="loi-dom"><img src="hinh/dom.webp" alt="Đóm hỏi"><div class="chu-hoi"><h1 lang="en">${esc(c.en)}</h1><button class="nut-dich" data-v="dich" aria-expanded="false">Dịch</button></div></div><div class="nut-nghe"><button class="tron dam" data-v="nghe" aria-label="Nghe lại">${BT.loa}</button><button class="tron" data-v="cham" aria-label="Nghe chậm">${BT.rua}</button><button class="tron" data-v="giup" aria-label="Gợi ý">${BT.den}</button></div></div>
     ${c.hinh ? `<div class="hinh">${canh(...c.hinh)}</div>` : ""}
     <div class="dap-an so-${c.chon.length} ${c.docChon ? "kieu-doc" : c.chon[0].so !== undefined ? "kieu-so" : c.oTo ? "kieu-tranh o-to" : "kieu-tranh"}">${c.chon.map(o).join("")}</div>
-    <footer><p class="loi-nhan" aria-live="polite"></p>${sau.length ? `<div class="nut-so" role="group" aria-label="Câu để sau"><span>Câu để sau</span>${sau.map((j) => `<button data-cau="${j}" aria-label="Quay lại câu ${j + 1}">${j + 1}</button>`).join("")}</div>` : ""}${duocSau ? `<button class="de-sau" data-v="sau">${BT.sau}Để sau</button>` : ""}<button class="di" data-v="tiep" hidden aria-label="Câu tiếp theo">${BT.tiep}</button></footer>
+    <footer><p class="loi-nhan" aria-live="polite"></p>${sau.length ? `<div class="nut-so" role="group" aria-label="Câu để sau"><span>Câu để sau</span>${sau.map((j) => `<button data-cau="${j}" aria-label="Quay lại câu ${j + 1}">${j + 1}</button>`).join("")}</div>` : ""}${duocSau ? `<button class="de-sau" data-v="sau">${BT.sau}Để sau</button>` : ""}</footer>
   </section>`, "ngay");
   const nhan = $(".loi-nhan");
   const docDe = async (cham) => {
@@ -322,7 +324,8 @@ function cauHoi(i) {
     if (!b.isConnected) return;
     if (!dung) $(`.chon[data-j="${c.dung}"]`).classList.add("la-day");
     $(".cau").classList.add("giai"); nhan.textContent = dung ? `Giỏi quá! Câu này được ${diemCau(de.cap, i)} điểm.` : "Chưa đúng cũng không sao! Xong đề bạn được làm lại mà.";
-    const t = $("[data-v=tiep]"); t.hidden = false; t.onclick = () => sangCau(i, luotDau);
+    // chọn đúng hay sai đều tự sang câu sau khi cô nói xong (người dùng chốt 01/01/2027); chọn sai thì dừng thêm cho bé kịp nhìn đáp án đúng
+    await cho(dung ? 0 : 1500); await loaNghi(); if (b.isConnected) sangCau(i, luotDau);
   }));
   docDe(false); taiTruoc(luotDau ? i + 1 : sau.find((j) => j > i) ?? sau[0] ?? i);
 }

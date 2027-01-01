@@ -3,7 +3,7 @@ export const DANH_MUC = [
   { ma: "de-01", so: "01", ten: "A Walk to School", tenVi: "Đường đến trường", tranh: "canh-di-hoc.webp", cap: 1, ban: 2, nhom: "Trường học", soCau: 12 },
   { ma: "de-02", so: "02", ten: "Rabbit's Birthday", tenVi: "Sinh nhật Thỏ", tranh: "canh-sinh-nhat.webp", cap: 2, ban: 2, nhom: "Ngày vui", soCau: 12 },
   { ma: "de-03", so: "03", ten: "The Running Basket", tenVi: "Chiếc giỏ biết chạy", tranh: "canh-vuon-ba.webp", cap: 1, ban: 1, nhom: "Nhà bà", soCau: 12 },
-  { ma: "de-04", so: "04", ten: "The Lost Lantern", tenVi: "Đèn lồng đi lạc", tranh: "canh-den-long.webp", cap: 2, ban: 1, nhom: "Phố đèn lồng", soCau: 12 },
+  { ma: "de-04", so: "04", ten: "The Lost Lantern", tenVi: "Đèn lồng đi lạc", tranh: "canh-den-long.webp", cap: 3, ban: 1, nhom: "Phố đèn lồng", soCau: 12 },
 ];
 // Điểm của một câu = số Level x độ khó của chặng: Khởi động 1, Khám phá 2, Toả sáng 3, Kết thúc 2. Một đề đủ điểm: Level 1 là 24, Level 5 là 120. Muốn nhiều điểm thì phải làm được cái khó
 const KHO = [1, 2, 3, 2], CHANG = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3];
