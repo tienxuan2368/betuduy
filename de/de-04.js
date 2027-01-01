@@ -114,7 +114,7 @@ export default {
       chon: [{ anh: "goi-me.webp", en: "Right here." }, { anh: "cong-truong.webp", en: "At the school gate." }, { anh: "nha.webp", en: "At home." }], dung: 0, docChon: true,
       goiY: "Your mother is looking for you, too.", goiYVi: "Mẹ cũng đang quay lại tìm bạn đấy. Bạn đứng ở đâu thì mẹ dễ thấy nhất?",
       giai: "Stay right here and call your mother!", giaiVi: "Đứng yên ngay tại chỗ và gọi to thì mẹ dễ tìm thấy nhất. Đi sang chỗ khác, dù là chỗ quen, mẹ sẽ khó tìm hơn.",
-      kyNang: "An toàn khi lạc ba mẹ", neuSai: "Trung tâm Bảo vệ Trẻ em Canada khuyên dạy trẻ đứng yên tại chỗ, gọi to ba mẹ và không đi theo ai khỏi chỗ đó. Tập thử ở chợ hoặc siêu thị: con dừng lại, gọi tên ba mẹ.",
+      kyNang: "An toàn khi lạc ba mẹ", neuSai: "Dạy con khi bị lạc thì đứng yên tại chỗ, gọi to ba mẹ và không đi theo ai khỏi chỗ đó. Tập thử ở chợ hoặc siêu thị: con dừng lại, gọi tên ba mẹ.",
     },
   ],
 };
