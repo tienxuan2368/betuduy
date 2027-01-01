@@ -26,7 +26,7 @@ export default {
       hinh: ["hai-vong"],
       chon: [{ anh: "kho/airplane-wheels.webp", en: "airplane" }, { anh: "kho/bicycle.webp", en: "bicycle" }, { anh: "kho/butterfly.webp", en: "butterfly" }, { anh: "kho/boat.webp", en: "boat" }], dung: 0,
       goiY: "The middle needs both: wings and wheels!", goiYVi: "Phần giữa thuộc cả hai vòng, nên phải đúng cả hai điều.",
-      giai: "An airplane flies and rolls on wheels!", giaiVi: "Máy bay bay được và có bánh xe để chạy trên đường băng. Xe đạp chỉ có bánh, bướm chỉ biết bay, thuyền thì không có điều nào.",
+      giai: "An airplane flies and rolls on wheels!", giaiVi: "Máy bay bay được và có bánh xe để chạy trên đường băng. Xe đạp chỉ có bánh, bướm chỉ biết bay, thuyền thì không bay được, cũng không có bánh xe.",
       kyNang: "Xếp vật thoả cả hai điều kiện", neuSai: "Đặt hai vòng dây lên sàn, một vòng “màu đỏ”, một vòng “ăn được”, hỏi món gì nằm ở giữa.",
     },
     {
@@ -98,7 +98,7 @@ export default {
       chon: [{ so: 7 }, { so: 12 }, { so: 10 }, { so: 8 }], dung: 3,
       goiY: "Your rule must work for both machines!", goiYVi: "Luật bạn tìm ra phải đúng với cả hai lần chạy máy.",
       giai: "The machine adds two. Six becomes eight!", giaiVi: "Máy luôn thêm 2: 2 thành 4, 5 thành 7, 6 thành 8. Chọn 12 là nghĩ máy nhân đôi, nhưng 5 nhân đôi là 10, không phải 7.",
-      kyNang: "Tìm luật rồi thử lại với mọi ví dụ", neuSai: "Chơi “máy bí ẩn”: con nói một số, ba mẹ luôn trả lời số lớn hơn ba, để con đoán luật.",
+      kyNang: "Tìm luật rồi thử lại với mọi ví dụ", neuSai: "Chơi “máy bí ẩn”: con nói một số, ba mẹ luôn cộng thêm 3 vào số đó rồi trả lời, để con đoán luật.",
     },
     {
       dang: "xoay-hinh", chuDe: "lá cờ xoay nửa vòng",

@@ -40,7 +40,7 @@ export default {
     },
     {
       dang: "chia-deu", chuDe: "cắm hoa sen",
-      en: "Nine flowers, three vases. Every vase gets the same! Which picture?", vi: "Chín bông sen, ba chiếc bình. Bình nào cũng bằng nhau! Tranh nào đúng?",
+      en: "Nine flowers, three vases. Every vase gets the same! Which picture?", vi: "Chín bông sen, ba chiếc bình. Bình nào cũng có số hoa bằng nhau! Tranh nào đúng?",
       oTo: true,
       hinh: ["hoa-binh"],
       chon: [{ ve: ["babinh", 4, 3, 2], en: "four, three, two" }, { ve: ["babinh", 3, 3, 3], en: "three, three, three" }, { ve: ["babinh", 2, 2, 2], en: "two, two, two" }], dung: 1,

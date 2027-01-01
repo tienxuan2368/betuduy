@@ -75,7 +75,7 @@ export default {
     },
     {
       dang: "so-luong", chuDe: "vườn bách thú", loai: "du-so", can: 4,
-      en: "Count the giraffes. Which box has the same number?", vi: "Bạn đếm hươu cao cổ nhé. Ô nào có số con vật bằng như thế?",
+      en: "Count the giraffes. Which box has the same number?", vi: "Bạn đếm hươu cao cổ nhé. Ô nào có số con vật bằng số hươu?",
       hinh: ["xep", 620, 210, "co", ["giraffe", 20, 14, 180], ["giraffe", 160, 14, 180], ["giraffe", 300, 14, 180], ["giraffe", 440, 14, 180]],
       chon: [{ ve: ["onhom", "penguin", 5], gt: 5, en: "five penguins" }, { ve: ["onhom", "elephant", 4], gt: 4, en: "four elephants" }, { ve: ["onhom", "tiger", 3], gt: 3, en: "three tigers" }], dung: 1,
       goiY: "Count the giraffes first.", goiYVi: "Bạn đếm hươu trước, rồi đếm từng ô.",

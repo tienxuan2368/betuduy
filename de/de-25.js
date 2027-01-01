@@ -52,7 +52,7 @@ export default {
       chon: [{ so: 7 }, { so: 4 }, { so: 6 }], dung: 2,
       goiY: "Two groups fly away. Take away both!", goiYVi: "Có hai lượt bay ra, bạn nhớ bớt cả hai lượt nhé.",
       giai: "Ten, then seven, then six!", giaiVi: "10 bớt 3 còn 7, bớt tiếp 1 còn 6. Chọn 7 là quên lượt bay thứ hai, chọn 4 là đếm số bạn đã bay ra.",
-      kyNang: "Bớt hai lần liên tiếp", neuSai: "Xòe mười ngón tay, gập ba ngón rồi gập tiếp hai ngón, hỏi con còn mấy.",
+      kyNang: "Bớt hai lần liên tiếp", neuSai: "Xòe mười ngón tay, gập ba ngón rồi gập thêm một ngón. Hỏi con còn mấy ngón đang xoè.",
     },
     {
       dang: "chuyen-quy-luat", chuDe: "nhịp trống và phách",
