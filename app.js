@@ -1,5 +1,5 @@
 import { DANH_MUC, HINH_NHOM } from "./danh-muc.js";
-import { vat, canh } from "./ve.js";
+import { vat, canh, datCap } from "./ve.js";
 import { tenFile, LOI_KET, LOI_MOI, docDap } from "./am-thanh.js";
 import { gioiThieu, timHieu, chanTrang, LEVEL } from "./gioi-thieu.js";
 
@@ -29,7 +29,7 @@ function doc() { // phần nào hỏng thì bỏ riêng phần đó
 let S = doc();
 const soatTl = (m, tl) => { const ok = []; for (const [i, t] of (tl ?? []).slice(0, m.cau.length).entries()) { if (!m.cau[i].chon[t?.chon]) break; ok.push({ chon: t.chon, dung: t.chon === m.cau[i].dung, giup: !!t.giup }); } return ok; };
 async function moDe(ma) { thu = null; // tải đề rồi soát lại kết quả đã lưu theo đúng đề đó
-  de = (await import(`./de/${ma}.js`)).default; S.de = ma;
+  de = (await import(`./de/${ma}.js`)).default; S.de = ma; datCap(de.cap);
   const b = S.bai[ma], ok = soatTl(de, b?.tl);
   if (b) S.bai[ma] = { tl: ok, xong: ok.length === de.cau.length ? b.xong || true : null, lan: cacLan(b.lan) };
   if (S.bai[ma]?.xong && !S.bai[ma].lan.length) ghiLan();

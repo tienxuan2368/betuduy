@@ -1,5 +1,9 @@
 // Mỗi vật là một ảnh riêng do Codex vẽ; số lượng và vị trí do mã xếp theo dữ liệu nên đếm luôn đúng.
-export const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
+const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
+// Câu tìm đường: Level 1 mỗi đường một màu; từ Level 2 mọi đường cùng màu, có viền đậm và khoảng hở trắng để thấy đường nào đi trên
+let capVe = 1;
+export const datCap = (c) => { capVe = c; };
+const mauDuong = (i) => (capVe > 1 ? "#c99257" : DUONG[i]), mauNut = (i) => (capVe > 1 ? "#1e2a55" : DUONG[i]);
 const svg = (vb, t, cls = "") => `<svg class="${cls}" viewBox="0 0 ${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${t}</svg>`;
 
 const ANH_VAT = ["tay", "but", "sach", "cap-do", "cap-xanh", "cap-vang", "tao", "hoa", "chim", "chim-bay", "nha", "ho", "cay", "cong-truong", "kho/school"];
@@ -23,7 +27,7 @@ const VAT = {
   cay: () => mot("cay"),
   truong: () => mot("kho/school"),
 
-  duong: (i) => `<path d="M6 50h88" stroke="${DUONG[i]}" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="50" r="31" fill="${DUONG[i]}" stroke="#fff" stroke-width="5"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">${"ABC"[i]}</text>`,
+  duong: (i) => `<path d="M6 50h88" stroke="${mauDuong(i)}" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="50" r="31" fill="${mauNut(i)}" stroke="#fff" stroke-width="5"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">${"ABC"[i]}</text>`,
   kho: (t) => mot("kho/" + t),
   // Cờ đỏ sao vàng: tỉ lệ 2:3, tâm sao ở giữa cờ, đầu cánh sao cách tâm 1/5 chiều dài
   covn: () => { const d = [...Array(10)].map((_, k) => { const r = k % 2 ? 16.8 * .382 : 16.8, g = ((k * 36 - 90) * Math.PI) / 180; return `${55 + r * Math.cos(g)},${37 + r * Math.sin(g)}`; }).join(" "); return `<rect x="6" y="5" width="7" height="92" rx="3" fill="#8a5a3b"/><circle cx="9.500" cy="5" r="5" fill="#f2c230"/><rect x="13" y="9" width="84" height="56" fill="#da251d"/><polygon points="${d}" fill="#ffff00"/>`; },
@@ -150,8 +154,8 @@ const CANH = {
     const y = (i) => 52 + i * 112; let nen = "", tren = "";
     noi.forEach((d, i) => {
       const p = d === i ? `M128 ${y(i)}C168 ${y(i) - 62} 196 ${y(i) - 30} 222 ${y(i) + 4}S286 ${y(i) + 62} 318 ${y(i) + 8}S350 ${y(i) - 6} 372 ${y(i)}` : `M128 ${y(i)}C190 ${y(i) - 70} 200 ${y(i) + 60} 235 ${(y(i) + y(d)) / 2}S300 ${y(d) + (d ? -46 : 56)} 372 ${y(d)}`;
-      nen += `<g class="duong" data-i="${i}"><path d="${p}" stroke="#fff" stroke-width="24" fill="none"/><path class="long" d="${p}" stroke="${DUONG[i]}" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
-      tren += `<circle cx="122" cy="${y(i)}" r="27" fill="${DUONG[i]}" stroke="#fff" stroke-width="4"/><text x="122" y="${y(i) + 12}" text-anchor="middle" font-size="33" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
+      nen += `<g class="duong" data-i="${i}"><path d="${p}" stroke="#fff" stroke-width="${capVe > 1 ? 34 : 24}" fill="none"/>${capVe > 1 ? `<path d="${p}" stroke="#8a5a2e" stroke-width="22" fill="none" stroke-linecap="round"/>` : ""}<path class="long" d="${p}" stroke="${mauDuong(i)}" stroke-width="${capVe > 1 ? 15 : 18}" fill="none" stroke-linecap="round"/></g>`;
+      tren += `<circle cx="122" cy="${y(i)}" r="27" fill="${mauNut(i)}" stroke="#fff" stroke-width="4"/><text x="122" y="${y(i) + 12}" text-anchor="middle" font-size="33" font-weight="800" fill="#fff">${"ABC"[i]}</text>`;
     });
     dich.forEach((d, i) => (tren += dat(d, 374, y(i) - 48, 96)));
     return svg("474 334", nen + tren + anh("tho.webp", -16, 90, 124, 150));
