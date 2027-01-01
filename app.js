@@ -52,7 +52,7 @@ const motBe = () => (!S.khac.length && S.ten ? `<div class="day-be"><button type
 const ganBe = (xong) => $$("[data-be]").forEach((b) => (b.onclick = async () => { if (+b.dataset.be !== S.stt) await doiBe(+b.dataset.be); xong(); }));
 // Bé bấm Để sau thì câu đó lưu là null, hết lượt đầu mới quay lại làm nốt
 const daLam = (tl) => (tl ?? []).filter(Boolean).length, deSau = (tl) => (tl ?? []).flatMap((t, i) => (t === null ? [i] : [])), toiCau = (tl, so) => ((tl ?? []).length < so ? (tl ?? []).length : deSau(tl)[0] ?? so);
-const soatTl = (m, tl) => { const ok = []; for (const [i, t] of (tl ?? []).slice(0, m.cau.length).entries()) { if (t === null) { ok.push(null); continue; } if (!m.cau[i].chon[t?.chon]) break; ok.push({ chon: t.chon, dung: t.chon === m.cau[i].dung, giup: !!t.giup }); } return ok; };
+const soatTl = (m, tl) => { const ok = []; for (const [i, t] of (tl ?? []).slice(0, m.cau.length).entries()) { if (t === null) { ok.push(null); continue; } if (!m.cau[i].chon[t?.chon]) break; ok.push({ chon: t.chon, dung: t.chon === m.cau[i].dung, giup: !!t.giup, ...(t.voi === true ? { voi: true } : {}) }); } return ok; };
 async function moDe(ma) { thu = null; // tải đề rồi soát lại kết quả đã lưu theo đúng đề đó
   de = (await import(`./de/${ma}.js`)).default; S.de = ma; datCap(de.cap);
   const b = S.bai[ma], ok = soatTl(de, b?.tl);
@@ -61,7 +61,9 @@ async function moDe(ma) { thu = null; // tải đề rồi soát lại kết qu�
 }
 // Mỗi lần làm xong một đề ghi một dòng. Lần 1 cho ba mẹ biết bé tự làm được tới đâu, các lần sau để thấy bé tiến bộ và gom thêm sao
 const SO_LAN_GIU = 30;
-const cacLan = (ds, so = de.cau.length) => (Array.isArray(ds) ? ds : []).filter((d) => [d?.n, d?.dung, d?.giup].every((x) => Number.isInteger(x) && x >= 0) && d.dung + d.giup <= so).map((d) => ({ n: d.n, dung: d.dung, giup: d.giup, luc: String(d.luc ?? "").slice(0, 24), kq: /^[01g]{1,40}$/.test(d.kq) ? d.kq : "", chon: /^[0-3]{1,40}$/.test(d.chon) ? d.chon : "", ...(Number.isInteger(d.diem) && d.diem >= 0 ? { diem: d.diem } : {}) }));
+// Chọn vội: chọn sai mà cô chưa đọc xong câu hỏi lần đầu. Chọn đúng nhanh thì không tính, vì có thể bé biết rồi. Chỉ ba mẹ thấy, trong Nhật ký học
+const soVoi = (tl) => (tl ?? []).filter((t) => t?.voi && !t.dung).length, VOI_NHAC = 3;
+const cacLan = (ds, so = de.cau.length) => (Array.isArray(ds) ? ds : []).filter((d) => [d?.n, d?.dung, d?.giup].every((x) => Number.isInteger(x) && x >= 0) && d.dung + d.giup <= so).map((d) => ({ n: d.n, dung: d.dung, giup: d.giup, luc: String(d.luc ?? "").slice(0, 24), kq: /^[01g]{1,40}$/.test(d.kq) ? d.kq : "", chon: /^[0-3]{1,40}$/.test(d.chon) ? d.chon : "", voi: Number.isInteger(d.voi) && d.voi > 0 && d.voi <= so ? d.voi : 0, ...(Number.isInteger(d.diem) && d.diem >= 0 ? { diem: d.diem } : {}) }));
 function ghiLan() {
   if (thu) return;
   const b = bai(); b.lan ??= [];
@@ -69,7 +71,7 @@ function ghiLan() {
     const d = DANH_MUC.find((x) => x.ma === de.ma), co = diemGom(d, b.lan), k = b.lan.findIndex((_, i) => i > 0 && diemGom(d, b.lan.filter((_, j) => j !== i)) === co);
     b.lan.splice(k > 0 ? k : 1, 1);
   }
-  b.lan.push({ n: (b.lan.at(-1)?.n ?? 0) + 1, dung: b.tl.filter((t) => t.dung && !t.giup).length, giup: b.tl.filter((t) => t.dung && t.giup).length, luc: typeof b.xong === "string" ? b.xong : "", kq: b.tl.map((t) => (!t.dung ? "0" : t.giup ? "g" : "1")).join(""), chon: b.tl.map((t) => t.chon).join(""), diem: diemTl(de.cap, b.tl) });
+  b.lan.push({ n: (b.lan.at(-1)?.n ?? 0) + 1, dung: b.tl.filter((t) => t.dung && !t.giup).length, giup: b.tl.filter((t) => t.dung && t.giup).length, luc: typeof b.xong === "string" ? b.xong : "", kq: b.tl.map((t) => (!t.dung ? "0" : t.giup ? "g" : "1")).join(""), chon: b.tl.map((t) => t.chon).join(""), diem: diemTl(de.cap, b.tl), ...(soVoi(b.tl) ? { voi: soVoi(b.tl) } : {}) });
 }
 const ngay = (luc) => { const d = new Date(luc); return luc && !isNaN(d) ? d.toLocaleDateString("vi-VN") : ""; };
 const soCau = (ma) => DANH_MUC.find((d) => d.ma === ma).soCau;
@@ -393,8 +395,11 @@ function cauHoi(i) {
     ${thanh(`<button class="tron cham" data-v="cham" aria-label="Nghe chậm">${BT.rua}</button>${NUT_LOA}<button class="tron" data-v="giup" aria-label="Gợi ý">${BT.den}</button>`, duocSau ? `<button class="de-sau" data-v="sau" aria-label="Để sau">${BT.sau}<span>Để sau</span></button>` : "")}
   </section>`, "ngay");
   const nhan = $(".loi-nhan");
+  let dangDoc = false, daNghe = false; // dangDoc: cô đang đọc câu hỏi lần đầu, chưa xong
   const docDe = async (cham) => {
-    if (!(await noi(c.en, cham))) return;
+    if (!daNghe) dangDoc = true; const doc = noi(c.en, cham), ma0 = luot, xong = await doc;
+    if (xong) { daNghe = true; dangDoc = false; } else if (ma0 === luot) dangDoc = false; // máy không cho phát tiếng thì không tính là vội
+    if (!xong) return;
     const ma = luot;
     if (c.tuDo) { await cho(250); if (ma !== luot || !(await doc1(LOI_Y, cham, ma))) return; }
     if (!docDap(c, c.chon[0])) return;
@@ -414,7 +419,7 @@ function cauHoi(i) {
     if (khoa) return; khoa = true;
     const j = +b.dataset.j, dung = c.tuDo || j === c.dung, loi = c.chon[j].ket; // câu mở: chọn gì cũng được, mỗi lựa chọn một cái kết riêng
     const d = DANH_MUC.find((x) => x.ma === de.ma), truoc = thu ? 0 : diemBai(d);
-    bai().tl[i] = { chon: j, dung, giup }; bai().luc = new Date().toISOString(); if (bai().tl.length === de.cau.length && !deSau(bai().tl).length) { bai().xong = new Date().toISOString(); ghiLan(); } luu();
+    bai().tl[i] = { chon: j, dung, giup, ...(!dung && dangDoc && !giup && !loa.paused ? { voi: true } : {}) }; bai().luc = new Date().toISOString(); if (bai().tl.length === de.cau.length && !deSau(bai().tl).length) { bai().xong = new Date().toISOString(); ghiLan(); } luu();
     const them = thu ? diemCau(de.cap, i) : diemBai(d) - truoc;
     im(); $("[data-v=sau]")?.remove(); $(".nut-so")?.remove(); $(".cau").classList.add("da-chon"); $("[data-v=giup]").disabled = true; $("[data-v=nghe]").classList.remove("goi"); nhan.textContent = "";
     b.style.setProperty("--nhay", SO_LAN_NHAY); b.style.setProperty("--mot", MOT_NHAY + "ms");
@@ -493,7 +498,7 @@ function baMe(mo) {
   const cayDe = (m, tl) => { let n = 0; return m.chang.map((h, j) => { const dau = n, cau = m.cau.slice(n, n += h.so); return `<h4 class="chang-bm c${j}">${HINH_CHANG[j]} Chặng ${j + 1}: ${h.ten}</h4><div class="luoi-bm">${cau.map((c, k) => cauCay(m, c, dau + k, tl[dau + k])).join("")}</div>`; }).join("") + `<p class="meo"><b>Việc nhỏ hôm nay:</b> ${esc(m.nhiemVu.vi)}</p><button class="nhe toi" data-in="${m.ma}">In đáp án đề này</button>`; };
   // Nhật ký học: con tự chơi lúc ba mẹ đi làm, tối về ba mẹ mở ra là thấy từng ngày con làm gì và câu nào cần chỉ lại
   const nhatKy = new Map(), them = (d, l) => { const t = new Date(l.luc); if (!l.luc || isNaN(t)) return; const k = t.toDateString(); if (!nhatKy.has(k)) nhatKy.set(k, []); nhatKy.get(k).push({ ...l, d, t }); };
-  for (const d of ds) { d.lan.forEach((l) => them(d, l)); const b = S.bai[d.ma]; if (b?.tl.length && !b.xong) them(d, { luc: b.luc, dang: true, kq: b.tl.map((t) => (!t ? "-" : !t.dung ? "0" : t.giup ? "g" : "1")).join(""), chon: b.tl.map((t) => t?.chon ?? "-").join("") }); }
+  for (const d of ds) { d.lan.forEach((l) => them(d, l)); const b = S.bai[d.ma]; if (b?.tl.length && !b.xong) them(d, { luc: b.luc, dang: true, kq: b.tl.map((t) => (!t ? "-" : !t.dung ? "0" : t.giup ? "g" : "1")).join(""), chon: b.tl.map((t) => t?.chon ?? "-").join(""), voi: soVoi(b.tl) }); }
   const cacNgay = [...nhatKy.values()].map((n) => n.sort((a, b) => a.t - b.t)).sort((a, b) => b[0].t - a[0].t).slice(0, 7);
   const tenNgay = (t) => { const k = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return k === 0 ? "Hôm nay" : k === 1 ? "Hôm qua" : `Ngày ${ngay(t)}`; };
   const deNgay = (n) => [...new Set(n.map((x) => x.d.ma))].map((ma) => n.filter((x) => x.d.ma === ma));
@@ -501,7 +506,7 @@ function baMe(mo) {
   const moNgay = async (n) => (await Promise.all(deNgay(n).map(async (x) => {
     const m = (await import(`./de/${x[0].d.ma}.js`)).default, d = x[0].d, cuoi = x.at(-1), sai = [...cuoi.kq].map((k, i) => (k === "0" ? i : -1)).filter((i) => i >= 0), sua = m.cau.map((_, i) => i).filter((i) => cuoi.kq[i] > "0" && x.some((l) => l.kq[i] === "0"));
     return `<div class="ngay-de"><h4>Level ${d.cap}, Đề ${d.so}. <span lang="en">${d.ten}</span></h4><ul class="gio">${x.map((l) => `<li><b>${gio(l.t)}</b> ${l.dang ? `chưa hoàn thành, mới xong ${l.kq.replaceAll("-", "").length}/${d.soCau} câu${l.kq.includes("-") ? `, để sau câu ${[...l.kq].flatMap((k, i) => (k === "-" ? [i + 1] : [])).join(", ")}` : ""}` : `lần ${l.n}: tự làm đúng ${l.dung}/${d.soCau}${l.giup ? `, thêm ${l.giup} câu nhờ gợi ý` : ""}`}</li>`).join("")}</ul>
-      ${sua.length ? `<p class="tot">Khi làm lại đã đúng thêm câu ${sua.map((i) => i + 1).join(", ")}. Ba mẹ khen ${beGiua()} nhé!</p>` : ""}${sai.length ? `<p><b>Ba mẹ cùng ${beGiua()} xem lại ${sai.length} câu:</b></p><div class="luoi-bm">${sai.map((i) => cauCay(m, m.cau[i], i, { dung: false, chon: cuoi.chon ? +cuoi.chon[i] : -1 })).join("")}</div>` : /[1g]/.test(cuoi.kq) ? `<p class="tot">${cuoi.dang ? "Các câu đã làm đều đúng." : "Không còn câu nào sai."} Ba mẹ ôm ${beGiua()} một cái nhé!</p>` : ""}</div>`;
+      ${cuoi.voi >= VOI_NHAC ? `<p class="voi"><b>Có ${cuoi.voi} câu con chọn sai khi cô chưa đọc xong câu hỏi.</b> Có thể con đang vội hoặc đã mệt. Lần sau ba mẹ ngồi cạnh con một chặng, hoặc cho con nghỉ rồi làm tiếp nhé.</p>` : ""}${sua.length ? `<p class="tot">Khi làm lại đã đúng thêm câu ${sua.map((i) => i + 1).join(", ")}. Ba mẹ khen ${beGiua()} nhé!</p>` : ""}${sai.length ? `<p><b>Ba mẹ cùng ${beGiua()} xem lại ${sai.length} câu:</b></p><div class="luoi-bm">${sai.map((i) => cauCay(m, m.cau[i], i, { dung: false, chon: cuoi.chon ? +cuoi.chon[i] : -1 })).join("")}</div>` : /[1g]/.test(cuoi.kq) ? `<p class="tot">${cuoi.dang ? "Các câu đã làm đều đúng." : "Không còn câu nào sai."} Ba mẹ ôm ${beGiua()} một cái nhé!</p>` : ""}</div>`;
   }))).join("");
   const homNay = cacNgay[0] && tenNgay(cacNgay[0][0].t) === "Hôm nay" ? deNgay(cacNgay[0]).length : 0;
   const l1 = lam.filter((d) => d.lan.length), tong = l1.reduce((a, d) => a + d.lan[0].dung, 0), het = l1.reduce((a, d) => a + d.soCau, 0);
