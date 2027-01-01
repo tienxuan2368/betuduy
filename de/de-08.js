@@ -102,13 +102,13 @@ export default {
       kyNang: "Nhìn dấu vết để đoán", neuSai: "Sau cơn mưa, cùng con ra vườn tìm vệt ốc sên trên lá, trên tường.",
     },
     {
-      dang: "nghe-nghiep", chuDe: "bác sĩ răng", docChon: true,
+      dang: "nghe-nghiep", chuDe: "nha sĩ", docChon: true,
       en: "Oh no! Your tooth hurts. Who checks your teeth?", vi: "Ái! Bạn bị đau răng. Ai khám răng cho bạn?",
       hinh: ["mot", "kho/toothache"],
       chon: [{ anh: "kho/bus-driver.webp", en: "A bus driver." }, { anh: "kho/farmer.webp", en: "A farmer." }, { anh: "kho/dentist.webp", en: "A dentist." }], dung: 2,
       goiY: "Who looks inside your mouth?", goiYVi: "Ai là người khám trong miệng của bạn?",
-      giai: "A dentist takes care of your teeth!", giaiVi: "“Dentist” là bác sĩ răng. Đau răng thì nói với ba mẹ để đi khám nhé.",
-      kyNang: "Biết ai giúp mình khi đau răng", neuSai: "Chơi trò bác sĩ răng: con khám răng cho gấu bông.",
+      giai: "A dentist takes care of your teeth!", giaiVi: "“Dentist” là nha sĩ. Đau răng thì nói với ba mẹ để đi khám nhé.",
+      kyNang: "Biết ai giúp mình khi đau răng", neuSai: "Chơi trò nha sĩ: con khám răng cho gấu bông.",
     },
     {
       dang: "y-cua-ban", chuDe: "trang trí cây đào", tuDo: true,
