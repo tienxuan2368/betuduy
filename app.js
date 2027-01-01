@@ -80,6 +80,7 @@ const diemBai = (d) => diemGom(d, cacLan(S.bai[d.ma]?.lan, d.soCau), S.bai[d.ma]
 const soDiem = () => Math.max(0, DANH_MUC.reduce((a, d) => a + diemBai(d), 0) - S.qua.da.reduce((a, q) => a + q.can, 0));
 const quaGan = () => S.qua.ds.filter((q) => q.can <= soDiem()).at(-1) ?? S.qua.ds[0]; // mục tiêu cho bé thấy: món lớn nhất đã đủ ngôi sao, chưa đủ món nào thì món gần nhất
 let thu = null; // xem trước một chặng: câu trả lời chỉ giữ tạm, không tính vào kết quả của bé
+const daHoc = () => Object.values(S.bai).some((b) => daLam(b.tl) || b.lan?.length); // bé đang chơi đã từng trả lời câu nào chưa
 const bai = () => thu ?? (S.bai[de.ma] ??= { tl: [], xong: null });
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify({ ...S, ban: BAN })); luuDuoc = true; } catch { luuDuoc = false; } };
 addEventListener("storage", (e) => { if (e.key === KHOA || e.key === null) { S = doc(); moDe(S.de).then(trangChu, () => {}); } }); // mở hai tab: theo tab vừa làm
@@ -240,7 +241,7 @@ const QUA = [["Đọc thêm một truyện", 40], ["Chọn món bữa tối", 80
 function trangChu() {
   thu = null; moc("nha"); const moi = vuaLuu; vuaLuu = false; const lam = toiCau(bai().tl, de.cau.length), d = DANH_MUC.find((x) => !xongDe(x.ma)) ?? DANH_MUC.at(-1);
   khung("nha", `<section class="mo-dau">${domDom()}<div class="rong">
-      <div class="chao"><div class="dong-chao"><div class="dom-chao" role="img" aria-label="Đóm vẫy tay chào"><img src="hinh/dom-than.webp" alt=""><img class="tay" src="hinh/dom-tay.webp" alt=""></div><div><p class="nhan-nho">Câu đố tư duy tiếng Anh cho bé <span class="lien">4-6 tuổi</span></p><h1>${goi("Chào {bạn}!")}</h1><p class="nho-ten">${moi ? "Tên hay quá! Mình là Đóm, bạn mới của bạn nè." : "Mình là Đóm. Nhiều câu đố bí mật đang chờ bạn đấy!"}</p><p class="nho-ten moi-di">Mình cùng đi khám phá nhé!</p></div></div>
+      <div class="chao"><div class="dong-chao"><div class="dom-chao" role="img" aria-label="Đóm vẫy tay chào"><img src="hinh/dom-than.webp" alt=""><img class="tay" src="hinh/dom-tay.webp" alt=""></div><div><p class="nhan-nho">Câu đố tư duy tiếng Anh cho bé <span class="lien">4-6 tuổi</span></p><h1>${goi("Chào {bạn}!")}</h1>${!moi && daHoc() ? `<p class="nho-ten">Chào mừng bạn quay trở lại,</p><p class="nho-ten moi-di">chúng ta cùng khám phá tiếp nào!</p>` : `<p class="nho-ten">${moi ? "Tên hay quá! " : ""}Mình là Đom Đóm, ở đây có rất nhiều câu đố thú vị chờ bạn.</p><p class="nho-ten moi-di"><span>Mình cùng nhau khám phá nhé.</span> <span>Hãy bắt đầu ngay nào!</span></p>`}</div></div>
         ${dayBe("Ai chơi đây?")}<form class="vao-choi">${S.ten || S.khac.length ? "" : `<input id="biet-danh" maxlength="20" autocomplete="off" enterkeyhint="go" placeholder="Nhập tên con ở đây" aria-label="Tên con">`}<button class="nut lon">Vào chơi${BT.tiep}</button>${S.ten || S.khac.length ? `<button type="button" class="doi-ten" data-di="cd">Ba mẹ đổi tên, thêm bé</button>` : ""}</form></div>
       <button class="bi-mat" data-di="kho" aria-label="Chọn cấp độ"><span class="tranh">${[0, 1, 2, 3].map((i) => `<span class="manh c${i} mo" style="--bx:${(i % 2) * 100}%;--by:${Math.floor(i / 2) * 100}%;--i:${i}"><img src="hinh/${d.tranh}" alt=""><b>?</b></span>`).join("")}</span><em>Trong tranh có gì nhỉ?</em></button>
       ${hanhTrinh(xongChang(lam))}</div></section>
