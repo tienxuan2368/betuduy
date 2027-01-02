@@ -71,6 +71,11 @@ export const DANH_MUC = [
   { ma: "de-68", ten: "The Whale's Long Song", tenVi: "Bài hát dài của cá voi", tranh: "canh-ca-voi-hat.webp", toMo: "Cá voi đang hát cho ai nghe?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
   { ma: "de-69", ten: "Breakfast in Space", tenVi: "Bữa sáng ngoài vũ trụ", tranh: "canh-an-sang-vu-tru.webp", toMo: "Bữa sáng bay lơ lửng, ăn sao nhỉ?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
   { ma: "de-70", ten: "The Bridge of Roots", tenVi: "Cây cầu bằng rễ cây", tranh: "canh-cau-re-cay.webp", toMo: "Cây cầu này mọc lên từ đâu?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-71", ten: "The Butterfly on My Nose", tenVi: "Bướm đậu trên mũi", tranh: "canh-buom-dau-mui.webp", toMo: "Ai vừa đậu lên mũi bạn thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-72", ten: "Ducks in the Bathtub", tenVi: "Đàn vịt trong bồn tắm", tranh: "canh-vit-bon-tam.webp", toMo: "Ai chiếm mất bồn tắm rồi?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-73", ten: "The Leaf Boat", tenVi: "Chiếc thuyền lá", tranh: "canh-thuyen-la.webp", toMo: "Thuyền của Kiến làm bằng gì?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-74", ten: "The Sleepy Train", tenVi: "Đoàn tàu ngái ngủ", tranh: "canh-tau-ngai-ngu.webp", toMo: "Sao đoàn tàu lại đội mũ ngủ?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-75", ten: "The Cat in the Flowerpot", tenVi: "Mèo ngủ trong chậu hoa", tranh: "canh-meo-chau-hoa.webp", toMo: "Cái gì mọc lên trong chậu hoa?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
