@@ -320,7 +320,7 @@ const CANH = {
   // trống trường kêu: trống ở giữa, sóng âm hai bên
   "trong-truong": () => svg("480 250", dat2("school-drum", 130, 14, 220) + `<g fill="none" stroke="#f2a24a" stroke-width="9" stroke-linecap="round"><path d="M104 74q-26 44 0 88M70 52q-42 66 0 132M376 74q26 44 0 88M410 52q42 66 0 132"/></g>`),
   // Thỏ mời bé bánh kem: bánh ở giữa, mũi tên từ Thỏ sang bé
-  "moi-banh": () => svg("520 250", `<ellipse cx="95" cy="238" rx="74" ry="9" fill="#eef2f7"/><ellipse cx="428" cy="238" rx="66" ry="9" fill="#eef2f7"/>` + anh("tho.webp", -10, 12, 210, 230) + `<rect x="196" y="206" width="130" height="14" rx="7" fill="#8fb6dd"/>` + dat2("cake", 202, 98, 118) + muiTenCong(186, 62, 346, 62, -34, 11) + anh("na.webp", 330, 26, 200, 214)),
+  "moi-banh": () => svg("520 330", `<ellipse cx="172" cy="314" rx="62" ry="9" fill="#eef2f7"/><ellipse cx="345" cy="314" rx="58" ry="9" fill="#eef2f7"/>` + dat2("give-cake", 96, 0, 328)),
   "sinh-nhat": () => svg("480 250", dat2("star-lantern", 4, 4, 112) + dat2("round-lantern", 366, 4, 112) + anh("tho.webp", 120, 2, 240, 244) + dat2("box-closed", 24, 138, 108) + dat2("cake", 348, 130, 116)),
   // gộp, level thấp: bên cho đứng trái, bên nhận đứng phải, mũi tên cong từ trái sang phải
   them: (a, b) => {

@@ -103,7 +103,7 @@ export default {
     {
       dang: "chao-hoi", chuDe: "nhận quà của bà", docChon: true,
       en: "Grandmother gives you a Tet gift! How do you take it?", vi: "Bà tặng bạn quà Tết! Bạn nhận quà thế nào?",
-      hinh: ["tranh",430,250,"#fff0d2",["san",430,250,222,"#e5c796"],["grandmother",20,10,218],["box-closed",88,92,82],["sister",226,46,182]],
+      hinh: ["tranh",430,250,"#fff0d2",["san",430,250,222,"#e5c796"],["give-gift",96,4,238]],
       chon: [{"ve":["mini",["box-closed",2,26,48],["box-closed",50,26,48]],"en":"Ask for one more."}, {"ve":["mini",["hand",0,38,48],["nhom","translate(100 0) scale(-1 1)",[["hand",0,38,48]]],["box-closed",27,2,46]],"en":"Use both hands. Say thank you."}, {"ve":["mini",["box-open",8,6,84]],"en":"Open it and run away."}], dung: 1,
       goiY: "Show Grandmother you are happy and polite.", goiYVi: "Bạn cho bà thấy mình vui và lễ phép nhé.",
       giai: "Two hands and a big thank you!", giaiVi: "Nhận quà của người lớn bằng hai tay, rồi nói cảm ơn. Đó là nếp lễ phép của nhà mình.",

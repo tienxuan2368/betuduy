@@ -103,7 +103,7 @@ export default {
     {
       dang: "dong-cam", chuDe: "món quà nhỏ của bạn", docChon: true,
       en: "Your friend gives you her favorite stone! What do you say?", vi: "Có người bạn tặng mình viên sỏi quý nhất! Mình nói gì nhỉ?",
-      hinh: ["tranh",480,300,"#dff1ff",["san",480,300,274,"#8fcf74"],["sister",6,8,278],["noi",240,50,200,150],["tron",336,124,45.8,"#4da3f0"],["d","M313.1 111.5q10.4 -16.6 27 -16.6","none","#ffffff",4],["heart",376,60,54]],
+      hinh: ["tranh",480,300,"#dff1ff",["san",480,300,274,"#8fcf74"],["give-stone",96,4,288]],
       chon: [{"anh":"kho/heart.webp","en":"Thank you! I will keep it safe."},{"anh":"kho/rock.webp","en":"It's only a stone."},{"anh":"kho/candy.webp","en":"Give me candy instead."}], dung: 0,
       goiY: "She picked her favorite one for you.", goiYVi: "Bạn ấy chọn viên mình thích nhất để tặng đấy.",
       giai: "Thank you! I will keep it safe!", giaiVi: "Món quà nhỏ nhưng bạn rất quý nó. Cảm ơn và giữ cẩn thận là bạn vui lắm.",
