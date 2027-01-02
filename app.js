@@ -246,6 +246,10 @@ const hinhCau = new Map(), tiengCau = (c) => [c.en, ...c.chon.map((x) => docDap(
 const taiTruoc = (i) => { const c = de.cau[i]; if (!c) return; sanTieng(tiengCau(c));
   for (const f of ((c.hinh ? canh(...c.hinh) : "") + c.chon.map((x) => (x.ve ? vat(...x.ve) : x.anh ? `"hinh/${x.anh}"` : "")).join("")).match(/hinh\/[\w/-]+\.webp/g) ?? []) if (!hinhCau.has(f)) { const h = new Image(); h.src = f; hinhCau.set(f, h); h.decode().catch(() => hinhCau.delete(f)); }
   for (const f of hinhCau.keys()) { if (hinhCau.size <= 60) break; hinhCau.delete(f); } };
+const taiCauDau = () => setTimeout(() => { if (!de || !$("[data-v=vao]")) return; const tl = S.bai[de.ma]?.tl ?? []; taiTruoc(tl.length < de.cau.length ? tl.length : deSau(tl)[0] ?? 0); }, 300);
+// Máy chủ thỉnh thoảng đứng vài giây: hình của câu đang hiện mà 2,5 giây chưa về thì xin thêm một lượt, lượt nào về trước thì dùng lượt đó
+const doiHinh = () => { const g = $(".cau"); setTimeout(() => { if (!g?.isConnected) return; const ds = [...g.querySelectorAll("svg image")];
+  for (const f of new Set(ds.map((v) => v.getAttribute("href")))) { if (!hinhCau.has(f) || hinhCau.get(f).complete) continue; const h = new Image(), l = f + "?lai=cham"; h.onload = () => { if (!hinhCau.get(f)?.complete) for (const v of ds) if (v.isConnected && v.getAttribute("href") === f) v.setAttribute("href", l); }; h.src = l; } }, 2500); };
 // Vào thẳng câu chưa đúng đầu tiên của chặng. Không có màn chào, không phải bấm START nữa
 function suaChang(c) { thu = null; const ds = cauSai(c); if (!ds.length) return; nhay = null; sua = { c, ds, so: 0, kq: {}, chon: {}, ghi: false }; sanTieng(LOI_KHEN); ds.slice(0, 2).forEach(taiTruoc); cauHoi(ds[0]); }
 const ganSua = () => $$("[data-sua]").forEach((e) => (e.onclick = () => suaChang(+e.dataset.sua)));
@@ -335,6 +339,7 @@ function trangChu() {
   $(".vao-choi").onsubmit = (e) => { e.preventDefault(); giu(); S.ten && !S.con ? hoiCon(chonDe) : chonDe(); };
   if ($("[data-v=doi-con]")) $("[data-v=doi-con]").onclick = () => hoiCon(() => { const y = scrollY; trangChu(); scrollTo(0, y); });
   $$("[data-v=vao]").forEach((e) => (e.onclick = () => { giu(); vaoDe(); }));
+  taiCauDau(); // hình và tiếng của câu sắp làm về sẵn từ lúc bé còn ở bìa
   $$("[data-sua]").forEach((e) => (e.onclick = () => { giu(); suaChang(+e.dataset.sua); }));
   $$("[data-chang]").forEach((e) => (e.onclick = () => { giu(); let n = 0; for (let j = 0; j < +e.dataset.chang; j++) n += de.chang[j].so; thu = { tl: [], xong: null, lan: [] }; cauHoi(n); }));
   ganChuyen();
@@ -498,7 +503,7 @@ function cauHoi(i) {
     // chọn đúng hay sai đều tự sang câu sau khi cô nói xong (người dùng chốt 01/01/2027); chọn sai thì dừng thêm cho bé kịp nhìn đáp án đúng
     await cho(dung ? 0 : 1500); await loaNghi(); if (b.isConnected) sangCau(i, luotDau);
   }));
-  docDe(false); sanTieng(LOI_KHEN); if (luotDau) { taiTruoc(i + 1); taiTruoc(i + 2); } else taiTruoc(sau.find((j) => j > i) ?? sau[0] ?? i); sanTieng([c.goiY]);
+  doiHinh(); docDe(false); sanTieng(LOI_KHEN); if (luotDau) { taiTruoc(i + 1); taiTruoc(i + 2); } else taiTruoc(sau.find((j) => j > i) ?? sau[0] ?? i); sanTieng([c.goiY]);
 }
 
 // ---- kết thúc: khen hoặc động viên trước, rồi mới mời làm lại hay sang đề khác. Không đếm lỗi trước mặt bé

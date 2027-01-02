@@ -139,10 +139,10 @@ export default {
     },
     {
       dang: "doi-cach", chuDe: "sáu chiếc cốc",
-      en: "Full, empty, full, empty! Pick up only one glass. Which move?", vi: "Xếp thành đầy, cạn, đầy, cạn! Chỉ được cầm một cốc. Làm thế nào?",
+      en: "Pour only one glass! Make full, empty, full, empty. Which pour?", vi: "Xếp thành đầy, cạn, đầy, cạn! Chỉ được rót một cốc. Rót thế nào?",
       hinh: ["tranh",720,190,"#fff0d2",["san",720,190,152,"#d9a06a"],[["nhom","translate(18 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],["d","M21 20L28 92H72L79 20z","#7cc8ee","#232a54",0],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",74,166,1,18]],[["nhom","translate(136 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],["d","M21 20L28 92H72L79 20z","#7cc8ee","#232a54",0],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",192,166,2,18]],[["nhom","translate(254 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],["d","M21 20L28 92H72L79 20z","#7cc8ee","#232a54",0],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",310,166,3,18]],[["nhom","translate(372 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],[],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",428,166,4,18]],[["nhom","translate(490 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],[],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",546,166,5,18]],[["nhom","translate(608 22) scale(1.12)",[["d","M20 8L28 94H72L80 8z","#fff","#232a54",3],[],["d","M20 8L28 94H72L80 8z","none","#232a54",3]]],["so",664,166,6,18]]],
       chon: [{"ve":["minidai",["so",46,50,3,20],["mtt",76,50,114,50,"#f2902a",9],["so",144,50,4,20]],"en":"pour three into four"}, {"ve":["minidai",["so",46,50,1,20],["mtt",76,50,114,50,"#f2902a",9],["so",144,50,6,20]],"en":"pour one into six"}, {"ve":["minidai",["so",46,50,2,20],["mtt",76,50,114,50,"#f2902a",9],["so",144,50,4,20]],"en":"pour two into four"}, {"ve":["minidai",["so",46,50,2,20],["mtt",76,50,114,50,"#f2902a",9],["so",144,50,5,20]],"en":"pour two into five"}], dung: 3,
-      goiY: "You can pour the water out of a glass!", goiYVi: "Cầm cốc lên rồi rót nước sang cốc khác cũng được mà!",
+      goiY: "Look for two full glasses side by side.", goiYVi: "Tìm xem chỗ nào có các cốc đầy đứng cạnh nhau.",
       giai: "Pour glass two into glass five!", giaiVi: "Rót cốc 2 sang cốc 5: cốc 2 thành cạn, cốc 5 thành đầy. Thế là đầy, cạn, đầy, cạn, đầy, cạn.",
       kyNang: "Nghĩ khác đi khi bị giới hạn", neuSai: "Bày ba cốc đầy, ba cốc không, để con tự tìm cách chỉ động vào một cốc.",
     },
@@ -176,7 +176,7 @@ export default {
     {
       dang: "dong-cam", chuDe: "bạn sợ tiếng ồn", docChon: true,
       en: "Hedgehog loves music, but loud sounds hurt! Which welcome is best?", vi: "Nhím thích nhạc nhưng sợ tiếng to! Cách chào đón nào hợp nhất?",
-      hinh: ["tranh",520,250,"#eaf5dc",["san",520,250,218,"#8fcf74"],["hedgehog",30,50,180],["nghi",236,24,250,116],["d","M292 108V62L330 54V98","none","#232a54",7],["tron",284,108,11,"#232a54"],["tron",322,98,11,"#232a54"],["d","M392 66V102H410L436 122V46L410 66z","#8c98b0","#232a54",3],["d","M384 128L470 42","none","#e5484d",9]],
+      hinh: ["tranh",520,250,"#eaf5dc",["san",520,250,218,"#8fcf74"],["hedgehog",30,50,180],["nghi",236,24,250,116],["d","M292 108V62L330 54V98","none","#232a54",7],["tron",284,108,11,"#232a54"],["tron",322,98,11,"#232a54"],["d","M376 66V102H392L414 120V48L392 66z","#8c98b0","#232a54",3],["d","M424 68Q434 84 424 100M436 56Q454 84 436 112M448 44Q474 84 448 124","none","#f2902a",6],["d","M372 128L466 40","none","#e5484d",9]],
       chon: [{"anh":"kho/small-bell.webp","en":"Ring one tiny bell softly."}, {"anh":"kho/school-drum.webp","en":"Bang a big drum."}, {"anh":"kho/trumpet.webp","en":"Blow a loud trumpet."}, {"anh":"kho/hand.webp","en":"Wave without a sound."}], dung: 0,
       goiY: "Hedgehog wants two things. Check both.", goiYVi: "Nhím muốn hai điều. Kiểm đủ cả hai nhé.",
       giai: "One tiny bell, soft and sweet!", giaiVi: "Một tiếng chuông nhỏ vừa có nhạc, vừa không làm Nhím giật mình. Vẫy tay thì êm nhưng không có nhạc.",

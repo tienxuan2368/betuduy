@@ -78,7 +78,7 @@ export default {
     {
       dang: "sua-dem", chuDe: "mỗi vỏ sò là hai bài hát", lamThay: true,
       en: "Each shell means two songs! How many more on day two?", vi: "Mỗi vỏ sò là hai bài hát! Ngày thứ hai hơn ngày thứ nhất mấy bài? Đóm bảo hai, bạn sửa giúp nhé!",
-      hinh: ["tranh",700,250,"#fff6e2",[["so",56,68,1,30],["o",112,18,440,100,"#fff",12],["seashell",124,28,78],["seashell",208,28,78],["seashell",292,28,78]],[["so",56,182,2,30],["o",112,132,440,100,"#fff",12],["seashell",124,142,78],["seashell",208,142,78],["seashell",292,142,78],["seashell",376,142,78],["seashell",460,142,78]],["seashell",574,10,62],["chu",666,62,"= 2",30],["o",572,142,116,84,"#fff",16],["chu",630,198,"+ 2?",38]],
+      hinh: ["tranh",700,250,"#fff6e2",[["so",56,68,1,30],["o",112,18,440,100,"#fff",12],["seashell",124,28,78],["seashell",208,28,78],["seashell",292,28,78]],[["so",56,182,2,30],["o",112,132,440,100,"#fff",12],["seashell",124,142,78],["seashell",208,142,78],["seashell",292,142,78],["seashell",376,142,78],["seashell",460,142,78]],["seashell",574,10,62],["chu",666,62,"= 2",30],["o",590,84,80,58,"#fff",16],["chu",630,126,2,42],["dom",582,148,98]],
       chon: [{"so":2}, {"so":10}, {"so":6}, {"so":4}], dung: 3,
       goiY: "Match the shells. What does each extra shell mean?", goiYVi: "Ghép từng đôi vỏ sò. Mỗi vỏ dư là mấy bài nhỉ?",
       giai: "Two shells mean four songs!", giaiVi: "Ngày thứ hai hơn 2 vỏ sò. Mỗi vỏ là 2 bài nên hơn 4 bài. Đóm đếm vỏ mà quên đổi ra bài hát.",

@@ -27,6 +27,7 @@ export default (k) => {
       case "trang": return trang(x, y, c);
       case "noi": return noi(x, y, c, a[3], "");
       case "nghi": return nghi(x, y, c, a[3], "");
+      case "dom": return `<image href="hinh/dom.webp" x="${x}" y="${y}" width="${c}" height="${c}"/>`;
       case "san": return san(x, y, c, a[3]);
       case "nhom": return `<g transform="${x}">${y.map(ve1).join("")}</g>`;
     }

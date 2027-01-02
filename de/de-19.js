@@ -33,7 +33,7 @@ export default {
     {
       dang: "nghe-nghiep", chuDe: "biển đảo",
       en: "Waves all around! Who keeps our island safe?", vi: "Bốn bề sóng biển! Ai giữ đảo bình yên?",
-      hinh: ["anh-co","lighthouse-island",231,92,112],
+      hinh: ["anh-co","lighthouse-island",232,92,0],
       chon: [{ anh: "kho/chef.webp", en: "chef" },{ anh: "kho/soldier.webp", en: "soldier" },{ anh: "kho/mail-carrier.webp", en: "mail carrier" }], dung: 1,
       goiY: "Who guards our island?", goiYVi: "Ai làm nhiệm vụ canh gác trên đảo nhỉ?",
       giai: "The soldier keeps the island safe!", giaiVi: "Chú bộ đội canh gác ngày đêm trên đảo. Đầu bếp nấu ăn, chú đưa thư mang thư tới nhà.",

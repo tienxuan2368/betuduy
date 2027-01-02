@@ -76,7 +76,7 @@ export default {
     },
     {
       dang: "bo-bot", chuDe: "sân khấu bằng khối gỗ",
-      en: "Both ends of the board need a block! Which block can go?", vi: "Hai đầu tấm ván đều cần khối đỡ! Rút được khối nào?",
+      en: "Both ends of the board need a block! Which can we remove?", vi: "Hai đầu tấm ván đều cần khối đỡ! Rút được khối nào?",
       hinh: ["tranh",560,320,"#dff1ff",["san",560,320,286,"#d9a06a"],[["o",90,176,70,110,"#e5484d",5],["chu",125,245,1,40,"#fff"]],[["o",245,176,70,110,"#4db85f",5],["chu",280,245,2,40,"#fff"]],[["o",70,128,420,48,"#f2902a",5],["chu",280,166,3,40,"#fff"]],[["o",400,176,70,110,"#2f7fe0",5],["chu",435,245,4,40,"#fff"]],["drum",76,28,102],["drum",384,28,102]],
       chon: [{"so":1}, {"so":3}, {"so":2}], dung: 2,
       goiY: "Look under each end of the board.", goiYVi: "Nhìn xuống dưới từng đầu tấm ván nhé.",

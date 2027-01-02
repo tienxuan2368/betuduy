@@ -24,7 +24,7 @@ export default {
     {
       dang: "khac-nhom", chuDe: "vật tự phát sáng",
       en: "Which one does not make its own light?", vi: "Vật nào không tự phát ra ánh sáng?",
-      chon: [{"anh":"kho/sun.webp","en":"sun"}, {"anh":"kho/flashlight.webp","en":"flashlight"}, {"anh":"kho/moon.webp","en":"moon"}], dung: 2,
+      chon: [{"anh":"kho/sun.webp","en":"sun"}, {"ve":["mini",["d","M58 36L98 14V78L58 58z","#ffe694","#232a54",0],["flashlight",0,14,64]],"en":"flashlight"}, {"anh":"kho/moon.webp","en":"moon"}], dung: 2,
       goiY: "It borrows light from the Sun.", goiYVi: "Nó mượn ánh sáng của Mặt Trời đấy.",
       giai: "The Moon borrows light from the Sun!", giaiVi: "Mặt Trời và đèn pin tự sáng. Mặt Trăng sáng nhờ ánh nắng Mặt Trời chiếu vào.",
       kyNang: "Phân nhóm theo điều không nhìn thấy ngay", neuSai: "Trong phòng tối, rọi đèn pin vào quả bóng cho con thấy mặt trăng sáng thế nào.",
