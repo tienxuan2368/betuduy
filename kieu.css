@@ -89,6 +89,7 @@ h1{font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .dap-an.so-2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,520px)}.dap-an.so-4{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,960px)}.khong-hinh .dap-an.so-4{--cao:min(24vw,42vh,260px);width:min(100%,1100px)}
 /* hình nằm ngang (dãy mũi tên, hàng đèn): ô rộng hơn; bốn đáp án thì xếp hai hàng hai cột */
 .dap-rong.co-hinh .dap-an{width:min(100%,960px)}.dap-rong .dap-an.so-4{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,760px)}.dap-rong.co-hinh .dap-an.so-4{--cao:clamp(56px,10vh,96px);gap:10px 20px}
+@media (min-width:521px) and (min-height:561px){.dap-rong.khong-hinh .dap-an.so-4{--cao:min(24vw,25vh,260px)}} /* hai hàng đáp án rộng: chừa chỗ cho nút Dịch đang mở */
 .o{position:relative;min-height:0;min-width:0;display:grid}
 .chon{min-height:0;min-width:0;position:relative;background:#fff;border:5px solid var(--vien);border-radius:var(--r);padding:8px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
 .noi-dung{min-height:0;height:100%;width:100%;display:grid;place-items:center}

@@ -56,6 +56,16 @@ export const DANH_MUC = [
   { ma: "de-53", ten: "Noodles for a Dragon", tenVi: "Bát phở cho Rồng", tranh: "canh-rong-an-pho.webp", toMo: "Ai ăn bát phở khổng lồ thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-54", ten: "The Spider's Swing", tenVi: "Xích đu của Nhện", tranh: "canh-xich-du-nhen.webp", toMo: "Xích đu này treo bằng gì thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-55", ten: "The Missing Sock", tenVi: "Chiếc tất thất lạc", tranh: "canh-chiec-tat.webp", toMo: "Chiếc tất biến thành cái gì thế?", cap: 2, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-56", ten: "The Snail's Castle", tenVi: "Lâu đài của Ốc Sên", tranh: "canh-oc-lau-dai.webp", toMo: "Ốc Sên cõng gì trên lưng thế?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-57", ten: "The Moon in the Well", tenVi: "Mặt trăng dưới giếng", tranh: "canh-gieng-trang.webp", toMo: "Dưới giếng có gì sáng thế?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-58", ten: "The Octopus Band", tenVi: "Ban nhạc Bạch Tuộc", tranh: "canh-bach-tuoc-nhac.webp", toMo: "Ai chơi được ba nhạc cụ một lúc?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-59", ten: "The Hidden Chameleon", tenVi: "Tắc Kè trốn đâu rồi?", tranh: "canh-tac-ke.webp", toMo: "Ai đang trốn giữa đám lá xanh?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-60", ten: "A Cake as Tall as a Tree", tenVi: "Chiếc bánh cao bằng cái cây", tranh: "canh-banh-cao.webp", toMo: "Ai đang trèo thang lên đỉnh bánh?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-61", ten: "Why Are Flamingos Pink?", tenVi: "Vì sao hồng hạc màu hồng?", tranh: "canh-hong-hac.webp", toMo: "Hồng hạc đang tìm gì dưới nước?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-62", ten: "The Ice Hotel", tenVi: "Khách sạn bằng băng", tranh: "canh-khach-san-bang.webp", toMo: "Cái giường này làm bằng gì thế?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-63", ten: "Dinosaur in the Sand", tenVi: "Khủng long dưới lớp cát", tranh: "canh-khung-long-cat.webp", toMo: "Ai đang ngủ dưới lớp cát này?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-64", ten: "The Bird Who Sews", tenVi: "Chú chim biết may", tranh: "canh-chim-may-to.webp", toMo: "Chú chim khâu lá để làm gì?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-65", ten: "The Basket in the Sky", tenVi: "Chiếc giỏ bay trên trời", tranh: "canh-khinh-khi-cau.webp", toMo: "Sao chiếc giỏ này lại biết bay?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }

@@ -10,6 +10,7 @@ export default (k) => {
   }); k.CAO_CO.hung = 48;
   const VAT = {}, CANH = {}, RONG = [];
   const ve1 = ([t, ...a]) => {
+    if (t === undefined) return "";
     if (Array.isArray(t)) return [t, ...a].map(ve1).join("");
     const [x, y, c, g] = a;
     switch (t) {
