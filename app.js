@@ -226,6 +226,12 @@ const ve = (html, lop) => {
   setTimeout(hien, 250); // mạng chậm, hình chưa về thì cũng không để bé chờ
   requestAnimationFrame(() => requestAnimationFrame(() => Promise.allSettled($$("#app img").filter((h) => { const r = h.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0; }).map((h) => h.decode())).then(hien)));
 };
+// Mạng chập chờn làm hụt một hình thì tự tải lại, tối đa 3 lượt, để bé không gặp câu trống tranh
+addEventListener("error", (e) => {
+  const h = e.target, vien = h instanceof SVGImageElement, ten = vien ? "href" : "src"; if (!vien && !(h instanceof HTMLImageElement)) return;
+  const f = (h.getAttribute(ten) ?? "").split("?")[0], n = +(h.dataset.lai ?? 0); if (!f.startsWith("hinh/") || n >= 3) return;
+  h.dataset.lai = n + 1; setTimeout(() => { if (h.isConnected) h.setAttribute(ten, `${f}?lai=${n + 1}`); }, 300 * 3 ** n);
+}, true);
 // Lúc máy rảnh thì tải sẵn hình của trang Chọn cấp độ và tranh bìa các đề của Level bé đang học, bấm vào là có ngay
 const hinhSan = new Map(), sanHinh = (ds) => (window.requestIdleCallback ?? ((f) => setTimeout(f, 800)))(() => { for (const f of ds) if (!hinhSan.has(f)) { const h = new Image(); h.src = f; hinhSan.set(f, h); h.onerror = () => hinhSan.delete(f); } });
 
