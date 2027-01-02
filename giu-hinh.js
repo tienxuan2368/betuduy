@@ -14,7 +14,13 @@ addEventListener("install", (e) => e.waitUntil((async () => {
   const kho = await caches.open(KHUNG), cat = async (f) => kho.put(f, await dungBan(f));
   await Promise.all(TEN.slice(0, SO_CHINH).map(cat)); await Promise.allSettled(TEN.slice(SO_CHINH).map(cat)); await skipWaiting();
 })()));
-addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== HINH && x !== KHUNG).map((x) => caches.delete(x)))).then(() => clients.claim())));
+// Hai bản ra sát nhau: bản trước dọn kho lúc bản sau đang cất dở là xoá mất kho của bản sau. Nên đang có bản sau thì khoan dọn, và lên thay thì soát lại, thiếu file nào bù file đó (tối đa 4 giây)
+addEventListener("activate", (e) => e.waitUntil((async () => {
+  const kho = await caches.open(KHUNG), bu = async (f) => { if (!(await kho.match(f))) await kho.put(f, await dungBan(f)); };
+  await Promise.race([Promise.allSettled(TEN.map(bu)), cho(4000)]);
+  if (!registration.installing) await Promise.all((await caches.keys()).filter((x) => x !== HINH && x !== KHUNG).map((x) => caches.delete(x)));
+  await clients.claim();
+})()));
 addEventListener("fetch", (e) => {
   const rq = e.request, u = new URL(rq.url); if (rq.method !== "GET" || u.origin !== location.origin) return;
   const f = u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname.slice(1)), laHinh = f.startsWith("hinh/") && !VO[f];
