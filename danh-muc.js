@@ -41,6 +41,11 @@ export const DANH_MUC = [
   { ma: "de-38", ten: "Snow in the Kitchen", tenVi: "Tuyết rơi trong bếp", tranh: "canh-bep-trang.webp", toMo: "Cái gì trắng xoá khắp bếp thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-39", ten: "Dinner in a Tree", tenVi: "Bữa tối trên ngọn cây", tranh: "canh-an-tren-cay.webp", toMo: "Ai ăn tối trên ngọn cây thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-40", ten: "The Pumpkin House", tenVi: "Ngôi nhà bí ngô", tranh: "canh-nha-bi-ngo.webp", toMo: "Ai mở cửa sổ quả bí ngô thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-41", ten: "The Bubble Beard", tenVi: "Bộ râu bong bóng", tranh: "canh-rau-bot.webp", toMo: "Ai có bộ râu trắng xoá thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-42", ten: "Who Ate My Hat?", tenVi: "Ai ăn mất mũ của mình?", tranh: "canh-an-mu.webp", toMo: "Ai đang nhai chiếc mũ thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-43", ten: "Elephant's Tiny Bike", tenVi: "Chiếc xe tí hon của Voi", tranh: "canh-voi-dap-xe.webp", toMo: "Ai đạp chiếc xe tí hon thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-44", ten: "A Nest in a Hat", tenVi: "Chiếc tổ trong nón", tranh: "canh-to-trong-non.webp", toMo: "Ai làm tổ trên đầu trâu thế?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-45", ten: "The Long, Long Scarf", tenVi: "Chiếc khăn dài thật dài", tranh: "canh-khan-dai.webp", toMo: "Chiếc khăn quàng cho mấy bạn?", cap: 1, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
