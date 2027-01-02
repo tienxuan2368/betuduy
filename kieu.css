@@ -210,3 +210,8 @@ body:not(.dang-noi) .thanh .tron[data-v=giup]:not(:disabled):not(.da-xem)::after
 @keyframes loe{0%,22%,100%{opacity:0}9%,12%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.thanh .tron[data-v=giup]::before,.thanh .tron[data-v=giup]::after{animation:none!important}}
 @media (max-width:520px){.thanh .tron[data-v=giup]::after{box-shadow:0 0 7px 4px #ffdb52}}
+/* chặng còn câu chưa đúng: góc tranh, biểu tượng chặng bấm được để làm lại đúng những câu đó */
+button.manh{border:0;padding:0;cursor:pointer;width:100%;height:100%;font:inherit}button.manh.lai{box-shadow:inset 0 0 0 4px #ffcf3f}button.manh.lai:active{filter:brightness(1.15)}
+.dau-lai{font-style:normal;display:flex;align-items:center;justify-content:center;gap:.15em;background:#ffcf3f;color:#232a54;font-weight:800;line-height:1}
+button.manh.lai{display:flex;align-items:center;justify-content:center;gap:min(7cqmin,10px)}button.manh.lai>.bt{width:min(44cqmin,70px);height:min(44cqmin,70px);padding:min(10cqmin,15px);flex:none}.manh .dau-lai{position:relative;flex:none;height:clamp(24px,30cqmin,40px);padding:0 .5em;border-radius:99px;font-size:clamp(.85rem,17cqmin,1.3rem)}.manh .dau-lai .bt,.hanh-trinh .dau-lai .bt{width:1.15em;height:1.15em;padding:0;background:none;color:inherit;border-radius:0}
+.hanh-trinh .lai button{cursor:pointer}.hanh-trinh .lai button::after{content:none}.hanh-trinh .dau-lai{position:absolute;right:0;bottom:0;width:1.5em;height:1.5em;border-radius:50%;font-size:.72em}.hanh-trinh small{font-size:clamp(.78rem,2.8vw,.95rem);color:#ffdf7a;font-weight:700}

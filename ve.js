@@ -2,6 +2,7 @@ import ve2 from "./ve2.js";
 import ve3 from "./ve3.js";
 import ve4 from "./ve4.js";
 import ve5 from "./ve5.js";
+import ve6 from "./ve6.js";
 // Mỗi vật là một ảnh riêng do Codex vẽ; số lượng và vị trí do mã xếp theo dữ liệu nên đếm luôn đúng.
 const DUONG = ["#8e6ad8", "#d9772b", "#1f8f86"];
 // Câu tìm đường: Level 1 mỗi đường một màu; từ Level 2 mọi đường cùng màu, có viền đậm và khoảng hở trắng để thấy đường nào đi trên
@@ -412,7 +413,7 @@ const CANH = {
 "co-giao": () => svg("340 250", mot("cong-truong", 45, 0, 250, 250) + anh("co-giao.webp", 85, 78, 170, 168)),
 };
 const dung = {}; // mẩu vẽ ve4.js chia cho ve5.js
-for (const f of [ve2, ve3, ve4, ve5]) { const m = f({ ...dung, mot, dat, dat2, svg, hoaDao, muiTenCong, muiTen, oHoi, MAU, VAT, NEN, doiMau, mat }); Object.assign(VAT, m.VAT); Object.assign(CANH, m.CANH); Object.assign(dung, m.DUNG); m.RONG.forEach((x) => RONG.add(x)); } // Đề 11 tới 16, Đề 17 tới 23, Đề 24 tới 27, Đề 28 tới 35
+for (const f of [ve2, ve3, ve4, ve5, ve6]) { const m = f({ ...dung, mot, dat, dat2, svg, hoaDao, muiTenCong, muiTen, oHoi, MAU, VAT, NEN, doiMau, mat }); Object.assign(VAT, m.VAT); Object.assign(CANH, m.CANH); Object.assign(dung, m.DUNG); m.RONG.forEach((x) => RONG.add(x)); } // Đề 11 tới 16, Đề 17 tới 23, Đề 24 tới 27, Đề 28 tới 35
 export const canh = (ten, ...a) => CANH[ten](...a);
 // Làm nổi vật mà câu hỏi nói tới: một quầng sáng vàng dịu phía sau. Chỉ dùng cho vật câu hỏi gọi tên, không bao giờ cho đáp án (KHUNG mục 0c5)
 let soNoi = 0;
