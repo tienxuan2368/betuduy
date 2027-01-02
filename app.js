@@ -103,7 +103,7 @@ const sanTieng = (ds) => { for (const t of ds) { const f = "am-thanh/" + tenFile
   k.xong = Promise.any([layTieng(f).finally(() => (roi = true)), cho(1500).then(() => (roi ? Promise.reject() : layTieng(f)))]).then((b) => { k.url = URL.createObjectURL(b); }, () => { khoTieng.delete(f); }); }
   for (const [f, k] of khoTieng) { if (khoTieng.size <= 80) break; if (k.url) { if (loa.src !== k.url) URL.revokeObjectURL(k.url); khoTieng.delete(f); } } }; // giữ 80 tiếng gần nhất
 // Loa máy tính, loa bluetooth hay tự ngủ giữa hai câu rồi mất gần nửa giây mới kêu lại, làm mất chữ đầu.
-// Vì vậy lúc bé làm đề luôn phát nền một tiếng rất nhỏ, tai không nghe thấy, để loa không ngủ; trước mỗi lượt đọc còn có một đoạn đệm ngắn
+// Vì vậy lúc bé làm đề luôn phát nền một âm 20 Hz rất nhỏ, tai người không nghe được (bản cũ là tiếng xì nên mở loa to nghe thành "xòe xòe", người dùng báo 02/01/2027), để loa không ngủ; trước mỗi lượt đọc còn có một đoạn đệm ngắn
 const MO_LOA = "mo-loa.mp3", nen = new Audio(MO_LOA); nen.loop = true;
 // iPad, điện thoại không cho web chỉnh nhỏ tiếng nên tiếng nền lặp lại nghe thành "xòe xòe" theo nhịp (người dùng báo 01/01/2027): máy cảm ứng thì bỏ hẳn tiếng nền và đoạn đệm
 const CAM_UNG = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 1 && /Mac|iPad|iPhone|Android/.test(navigator.userAgent));
