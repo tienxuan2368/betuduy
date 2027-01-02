@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Chỉ chạy mã và tải file của chính trang này; không gửi dữ liệu đi đâu -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ALIIFHdP+ipz19uiguzoKs29Tm/v90oMX+nLhQhdnvk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Câu đố toán tư duy bằng tiếng Anh cho bé 4-6 tuổi. Câu hỏi nào cũng có giọng đọc tiếng Anh chuẩn, có tranh, đáp án và mẹo chỉ con. Đề mới hàng tuần.">
 <link rel="canonical" href="https://betuduy.com/">
@@ -13,8 +13,9 @@
 <meta name="theme-color" content="#1b2456">
 <link rel="icon" href="hinh/bieu-tuong.png"><link rel="apple-touch-icon" href="hinh/bieu-tuong.png">
 <title>Bé Tư Duy: toán tư duy, tiếng Anh cho bé 4-6 tuổi</title>
+<!-- Xin đề sắp mở ngay từ đầu, khỏi đợi tải xong mã. Sửa dòng này thì phải tính lại dấu sha256 ở trên (thieu-gi.mjs kiểm) --><script>try{let m=new URLSearchParams(location.search).get("de"),k=/^de-\d+$/;if(!k.test(m))m=JSON.parse(localStorage.getItem("betuduy:v1"))?.de;const l=document.createElement("link");l.rel="modulepreload";l.href="de/"+(k.test(m)?m:"de-01")+".js";document.head.append(l)}catch{}</script>
 <!-- Tải các phần cùng lúc, không nối đuôi nhau --><link rel="modulepreload" href="app.js"><link rel="modulepreload" href="danh-muc.js"><link rel="modulepreload" href="gioi-thieu.js"><link rel="modulepreload" href="ve.js"><link rel="modulepreload" href="ve2.js"><link rel="modulepreload" href="ve3.js"><link rel="modulepreload" href="ve4.js"><link rel="modulepreload" href="ve5.js"><link rel="modulepreload" href="ve6.js"><link rel="modulepreload" href="am-thanh.js">
-<link rel="preload" as="image" href="hinh/dom-than.webp"><link rel="preload" as="image" href="hinh/dom-tay.webp">
+<link rel="preload" as="image" href="hinh/dom-than.webp" fetchpriority="high"><link rel="preload" as="image" href="hinh/dom-tay.webp">
 <link rel="preload" as="style" href="kieu.css"><link rel="preload" as="style" href="trang.css">
 <style>
 .man-cho{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(18px,3vmin,30px);background:linear-gradient(#1b2456,#2f3b86)}
