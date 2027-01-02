@@ -141,7 +141,7 @@ const tamTham = (x, y, a, b) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}
 const vongDat = (x, y, a = 36, b = 15) => `<ellipse cx="${x}" cy="${y - 3}" rx="${a}" ry="${b}" fill="none" stroke="#232a54" stroke-width="6"/><ellipse cx="${x}" cy="${y - 3}" rx="${a}" ry="${b}" fill="none" stroke="#e5484d" stroke-width="3.500"/>`;
 // bóng nắng: chính hình đồ chơi lật xuống mặt đất, kéo về phía ngược với mặt trời
 const doChoiNang = (x, y, c, t = "toy-dinosaur") => { const d = y + c * .9; return `<filter id="den-bong"><feColorMatrix values="0 0 0 0 .14 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .6 0"/></filter><g transform="matrix(1 0 -.62 -.42 ${.62 * d} ${1.420 * d})" filter="url(#den-bong)">${mot("kho/" + t, x, y, c, c)}</g>` + mot("kho/" + t, x, y, c, c); };
-const DET = { hangden: 50, hangca: 60, daylenh: 48, vancau: 34 }; // vật dẹt: bỏ bớt khoảng trống trên dưới
+const DET = { daylenh5: 44, tinhnho: 46, minidai: 66, hangden: 50, hangca: 60, daylenh: 48, vancau: 34 }; // vật dẹt: bỏ bớt khoảng trống trên dưới
 export const RONG = new Set(["haiban", "hangvat", "chiathiep", "hangca", "vongbong", "daylenh", "vancau", "capvat", "chan"]); // vật vẽ trong ô ngang 190 x 100
 export const vat = (ten, ...a) => svg(DET[ten] ? (ten === "daylenh" && a.length > 4 ? "236 " : "190 ") + DET[ten] : RONG.has(ten) ? "190 100" : "100 100", DET[ten] ? `<g transform="translate(0 ${DET[ten] / 2 - 50})">${VAT[ten](...a)}</g>` : VAT[ten](...a), "vat-don");
 const dat = (ten, x, y, c, a = [], so = "") =>
