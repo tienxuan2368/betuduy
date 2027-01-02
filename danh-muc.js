@@ -32,6 +32,10 @@ export const DANH_MUC = [
   { ma: "de-29", ten: "The Hundred-Year-Old Tree", tenVi: "Cây trăm tuổi", tranh: "canh-cay-da.webp", toMo: "Bao nhiêu bạn mới ôm hết cây?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
   { ma: "de-30", ten: "The Giant Stone Hands", tenVi: "Đôi bàn tay đá khổng lồ", tranh: "canh-ban-tay-da.webp", toMo: "Bàn tay khổng lồ nâng gì thế?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
   { ma: "de-31", ten: "Footprints on the Moon", tenVi: "Dấu chân trên Mặt Trăng", tranh: "canh-mat-trang.webp", toMo: "Sao dấu chân còn lâu thế nhỉ?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-32", ten: "Follow the Sun", tenVi: "Hoa quay theo nắng", tranh: "canh-huong-duong.webp", toMo: "Hoa nhìn theo ai thế nhỉ?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-33", ten: "The Train Under the Sea", tenVi: "Tàu chạy dưới đáy biển", tranh: "canh-tau-day-bien.webp", toMo: "Tàu chạy qua chỗ nào thế nhỉ?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-34", ten: "The Moon Follows Me!", tenVi: "Trăng ơi, sao theo mình thế?", tranh: "canh-trang-theo.webp", toMo: "Ai cứ đi theo bạn nhỏ thế?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
+  { ma: "de-35", ten: "The Mountain Talks Back", tenVi: "Ngọn núi biết nhắc lại", tranh: "canh-nui-vong.webp", toMo: "Ai nhắc lại lời của dê con?", cap: 5, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
 ];
 // Số đề tính lại từ 01 trong mỗi level, theo thứ tự trong danh sách; mã (ma) thì giữ nguyên mãi vì kết quả trên máy bé lưu theo mã
 { const dem = {}; for (const d of DANH_MUC) d.so = String((dem[d.cap] = (dem[d.cap] ?? 0) + 1)).padStart(2, "0"); }
