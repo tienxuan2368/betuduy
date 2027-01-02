@@ -26,7 +26,7 @@ export default {
       en: "Look at the sea floor! How many big starfish?", vi: "Nhìn xuống đáy biển nào! Có mấy con sao biển to?",
       hinh: ["xep", 720, 250, "", ["svg", '<rect width="720" height="250" rx="16" fill="#f3d99b"/><g fill="none" stroke="#dfbf78" stroke-width="5" stroke-linecap="round"><path d="M40 60q40-16 80 0M560 150q40-16 80 0M330 236q40-14 80 0M30 240q40-14 80 0M640 236q30-12 56 0"/></g><g fill="#cfa95c"><circle cx="130" cy="150" r="5"/><circle cx="480" cy="28" r="5"/><circle cx="380" cy="120" r="4"/><circle cx="610" cy="215" r="5"/></g>'], ["starfish", 10, 120, 112], ["seashell", 130, 18, 104], ["starfish", 244, 128, 112], ["starfish", 152, 168, 46], ["starfish", 262, 6, 112], ["seashell", 380, 132, 104], ["starfish", 420, 44, 46], ["starfish", 498, 92, 112], ["seashell", 606, 10, 104]],
       demCo: ["starfish", 112], chon: [{ so: 4 }, { so: 6 }, { so: 7 }], dung: 0,
-      goiY: "Check two things: big, and starfish.", goiYVi: "Bạn kiểm tra đủ hai điều: là sao biển, và phải to.",
+      goiY: "Is it a starfish? Is it big?", goiYVi: "Bạn kiểm tra đủ hai điều: là sao biển, và phải to.",
       giai: "Four big starfish!", giaiVi: "Có 4 con sao biển to. Chọn 6 là đếm cả con nhỏ, chọn 7 là đếm nhầm vỏ sò.",
       kyNang: "Đếm theo hai điều kiện", neuSai: "Đố con đếm những cái thìa vừa to vừa bằng inox trong chạn.",
     },
@@ -53,8 +53,8 @@ export default {
       en: "Seven eggs in all. How many in the nest with the leaf?", vi: "Tất cả có bảy quả trứng. Tổ có chiếc lá che có mấy quả?",
       hinh: ["hai-to", 7, 4, 3],
       chon: [{ so: 3 }, { so: 4 }, { so: 2 }], dung: 0,
-      goiY: "Count the eggs on the left.", goiYVi: "Bạn đếm tổ bên kia trước, rồi nghĩ xem còn mấy quả nữa thì đủ 7.",
-      giai: "Four and three make seven!", giaiVi: "Tổ bên trái có 4 quả. 7 bớt 4 còn 3, nên có 1 quả trốn sau chiếc lá.",
+      goiY: "Count the eggs on the left.", goiYVi: "Bạn đếm trứng trong tổ bên trái trước, rồi nghĩ xem còn mấy quả nữa thì đủ 7.",
+      giai: "Four and three make seven!", giaiVi: "Tổ bên trái có 4 quả. 7 bớt 4 còn 3, nên tổ có lá có 3 quả: 2 quả nhìn thấy, 1 quả nấp sau lá.",
       kyNang: "Tìm phần bị che bằng cách tách số", neuSai: "Đặt 7 hạt đậu, úp bát lên một ít, hỏi con dưới bát có mấy hạt.",
     },
     {
@@ -68,7 +68,7 @@ export default {
     },
     {
       dang: "sua-nhom", chuDe: "xếp đồ chơi", lamThay: true,
-      en: "Firefly made two groups. Oops! Which one is wrong?", vi: "Đóm xếp thành hai nhóm mà có một hình xếp nhầm. Hình nào?",
+      en: "Firefly made two groups. Which picture is in the wrong one?", vi: "Đóm xếp thành hai nhóm mà có một hình xếp nhầm. Hình nào?",
       hinh: ["hai-nhom", [["bee", -1], ["airplane", 0], ["dragonfly", -1]], [["bus", -1], ["butterfly", 1], ["frog", -1], ["fish", 2]]],
       chon: [{ ve: ["co-the", "airplane", 0], en: "airplane" }, { ve: ["co-the", "butterfly", 1], en: "butterfly" }, { ve: ["co-the", "fish", 2], en: "fish" }], dung: 1,
       goiY: "What do all three on the left have?", goiYVi: "Cả ba hình bên trái đều có cái gì nhỉ?",
@@ -86,7 +86,7 @@ export default {
     },
     {
       dang: "ghep-do", chuDe: "đêm mất điện",
-      en: "No power in the house! Which two can make light?", vi: "Nhà mất điện rồi! Hai món nào dùng chung thì sáng được?",
+      en: "No power! The flashlight is empty. Which two make light?", vi: "Nhà mất điện, đèn pin lại chưa có pin! Hai món nào dùng chung thì sáng được?",
       hinh: ["toi-den"], noi: ["kho/panda"],
       chon: [{ ve: ["capvat", "lamp", "odien"], en: "lamp and wall socket" }, { ve: ["capvat", "flashlight", "spoon"], en: "flashlight and spoon" }, { ve: ["capvat", "flashlight", "pin"], en: "flashlight and battery" }], dung: 2,
       goiY: "The wall socket has no power.", goiYVi: "Mất điện thì ổ cắm trên tường không dùng được.",
@@ -105,7 +105,7 @@ export default {
     {
       dang: "chao-hoi", chuDe: "giao thừa", docChon: true,
       en: "It is midnight. A new year is here! What do you say?", vi: "Nửa đêm rồi, năm mới tới rồi! Bạn nói gì với cả nhà?",
-      hinh: ["xep", 620, 230, "", ["svg", '<rect width="620" height="230" rx="16" fill="#2d3a80"/><g fill="#ffe9a3"><circle cx="252" cy="30" r="4"/><circle cx="282" cy="92" r="3"/><circle cx="270" cy="160" r="3"/><circle cx="560" cy="112" r="4"/><circle cx="590" cy="160" r="3"/><circle cx="528" cy="24" r="3"/></g><path d="M578 26a30 30 0 1 0 24 48 25 25 0 0 1-24-48z" fill="#ffe27a"/>'], ["$dongho", 20, 14, 200, 12], ["family", 290, 4, 224]],
+      hinh: ["xep", 620, 230, "", ["svg", '<rect width="620" height="230" rx="16" fill="#2d3a80"/><g fill="#ffe9a3"><circle cx="252" cy="30" r="4"/><circle cx="282" cy="92" r="3"/><circle cx="270" cy="160" r="3"/><circle cx="560" cy="112" r="4"/><circle cx="590" cy="160" r="3"/><circle cx="528" cy="24" r="3"/></g><circle cx="582" cy="52" r="3" fill="#ffe9a3"/>'], ["$dongho", 20, 14, 200, 12], ["family", 290, 4, 224]],
       chon: [{ anh: "kho/peach-blossom.webp", en: "Happy New Year!" }, { anh: "kho/sun.webp", en: "Good morning!" }, { anh: "kho/cake.webp", en: "Happy birthday!" }], dung: 0,
       goiY: "What are we celebrating?", goiYVi: "Cả nhà đang mừng dịp gì nhỉ?",
       giai: "Happy New Year, everyone!", giaiVi: "“Happy New Year” là chúc mừng năm mới. “Good morning” là chào buổi sáng, “Happy birthday” là chúc mừng sinh nhật.",

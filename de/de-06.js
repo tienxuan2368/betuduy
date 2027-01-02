@@ -50,7 +50,7 @@ export default {
     },
     {
       dang: "dem-loc", chuDe: "vườn rau",
-      en: "Count the orange carrots still in the ground!", vi: "Còn mấy củ cà rốt ở dưới đất?",
+      en: "Count the orange carrots still in the ground!", vi: "Còn mấy củ cà rốt màu cam ở dưới đất?",
       hinh: ["xep", 840, 320, "dat", ["carrot", 10, 3, 80], ["carrot", 62, 3, 80], ["basket", 22, 40, 104], ["carrot-plant", 150, 96, 156], ["carrot-plant", 258, 96, 156], ["white-radish", 366, 96, 156], ["carrot-plant", 474, 96, 156], ["carrot-plant", 582, 96, 156], ["tomato-plant", 704, 2, 136]],
       demTen: ["carrot-plant"],
       chon: [{ so: 4 }, { so: 5 }, { so: 6 }], dung: 0,
@@ -101,7 +101,7 @@ export default {
       hinh: ["xep", 560, 240, "", ["honeycomb", 60, 4, 232], ["bee", 330, 40, 160]], noi: ["kho/honeycomb"],
       chon: [{ ve: ["khoang", "luc"], en: "six sides" }, { ve: ["khoang", "vuong"], en: "square" }, { ve: ["khoang", "thoi"], en: "diamond" }], dung: 0,
       goiY: "Look at the white space. Count its sides.", goiYVi: "Bạn nhìn chỗ trống màu trắng ở giữa, đếm xem có mấy cạnh.",
-      giai: "This gap has six sides, just like a bee room!", giaiVi: "Khoảng trống A có sáu cạnh. Nhờ sáu cạnh mà các phòng của ong xếp khít, không hở chỗ nào.",
+      giai: "This gap has six sides, just like a bee room!", giaiVi: "Khoảng trống A có sáu cạnh, giống căn phòng của ong. Các phòng sáu cạnh đều nhau xếp khít vào nhau, không hở chỗ nào.",
       kyNang: "Nhìn phần trống, không chỉ nhìn vật", neuSai: "Chụm hai bàn tay lại, cho con đoán khoảng trống ở giữa giống hình gì.",
     },
     {

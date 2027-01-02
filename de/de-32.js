@@ -31,7 +31,7 @@ export default {
     },
     {
       dang: "nhan-dien", chuDe: "vùng cực của Trái Đất",
-      en: "Go to the very top of the Earth! Who lives there?", vi: "Lên tận đỉnh trên cùng của Trái Đất! Ai sống ở đó?",
+      en: "Look at the top of this globe! Who lives there?", vi: "Nhìn phía trên cùng của quả địa cầu! Ai sống ở đó?",
       hinh: ["bac-cuc"],
       chon: [v("penguin", "penguin"), v("panda", "panda"), v("lion", "lion"), v("polar-bear", "polar bear")], dung: 3,
       goiY: "Be careful! One snow friend lives at the bottom!", goiYVi: "Cẩn thận nhé, có một bạn cũng thích băng tuyết nhưng lại sống ở tận phía dưới.",
@@ -78,7 +78,7 @@ export default {
       chon: [{ ve: ["chammau", "xanh"], en: "blue" }, { ve: ["chammau", "vang"], en: "yellow" }, { ve: ["chammau", "la"], en: "green" }, { ve: ["chammau", "do"], en: "red" }], dung: 3,
       goiY: "Which color takes the most room?", goiYVi: "Màu nào chiếm nhiều chỗ nhất trên vòng quay?",
       giai: "Red fills half of the wheel!", giaiVi: "Màu đỏ chiếm một nửa vòng nên mũi tên dễ dừng ở đó nhất. Dễ trúng nhất chứ không phải lần nào cũng trúng nhé.",
-      kyNang: "Hiểu khả năng nhiều hay ít", neuSai: "Bỏ vào túi 5 viên bi đỏ, 1 viên xanh, đoán màu rồi bốc thử mười lần.",
+      kyNang: "Hiểu khả năng nhiều hay ít", neuSai: "Bỏ vào túi 5 viên bi đỏ, 1 viên xanh. Đoán màu, bốc một viên rồi bỏ lại vào túi, làm mười lần.",
     },
     {
       dang: "dem-nhom", chuDe: "gieo hạt vào chậu", lamThay: true,
@@ -95,7 +95,7 @@ export default {
       hinh: ["bong-mat", ["o.xxo", "..x..", "xxx.o", "o.x.o"], ["snail", 0, 3], ["duck", 0, 0], ["turtle", 4, 0], ["frog", 4, 2], ["cat", 4, 3]],
       chon: [v("frog", "frog"), v("duck", "duck"), v("turtle", "turtle"), v("cat", "cat")], dung: 2,
       goiY: "Go box by box. No sunny boxes!", goiYVi: "Đi từng ô sát cạnh nhau, ô có mặt trời thì không bước vào.",
-      giai: "Up, right, and up to the top. Hello, Turtle!", giaiVi: "Chỉ có một dải bóng mát nối liền từ Ốc sên tới bạn Rùa. Quanh Vịt, Ếch và Mèo đều là ô nắng nên không vào được.",
+      giai: "Follow the shade all the way. Hello, Turtle!", giaiVi: "Chỉ có một dải bóng mát nối liền từ Ốc sên tới bạn Rùa. Muốn tới Vịt, Ếch hay Mèo thì đều phải bước qua ô nắng.",
       kyNang: "Tìm đường theo điều kiện", neuSai: "Chơi bước lên gạch màu đậm: chỉ được đi những viên cùng màu để tới chỗ ba mẹ.",
     },
     {
@@ -130,7 +130,7 @@ export default {
       hinh: ["the-xoay"],
       chon: [{ ve: ["thexoay", 90], en: "arrow right, dot at the bottom" }, { ve: ["thexoay", -90], en: "arrow left, dot at the top" }, { ve: ["thexoay", 180], en: "arrow down" }, { ve: ["thexoay", 90, true], en: "arrow right, dot at the top" }], dung: 0,
       goiY: "Turn your hand like a clock. Watch the red dot!", goiYVi: "Xoay bàn tay theo chiều kim đồng hồ. Nhớ để ý cả chấm đỏ nữa.",
-      giai: "The arrow points right, and the dot goes down!", giaiVi: "Mũi tên đang chỉ lên sẽ chỉ sang phải. Chấm đỏ ở góc trên bên phải chạy xuống góc dưới bên phải. Hình có chấm đỏ nằm phía trên là hình soi gương.",
+      giai: "The arrow points right, and the dot goes down!", giaiVi: "Mũi tên đang chỉ lên sẽ chỉ sang phải. Chấm đỏ ở góc trên bên phải chạy xuống góc dưới bên phải. Hình có mũi tên chỉ sang phải mà chấm đỏ vẫn ở trên thì chưa đúng.",
       kyNang: "Xoay hình trong đầu", neuSai: "Vẽ mũi tên và một chấm lên giấy vuông, cho con đoán trước rồi xoay thử.",
     },
     {
@@ -152,7 +152,7 @@ export default {
     },
     {
       dang: "them", chuDe: "bao lì xì của hai bạn",
-      en: "Rabbit has three. Bear has two more. How many together?", vi: "Thỏ có ba bao lì xì. Gấu hơn Thỏ hai bao. Cả hai có mấy?",
+      en: "Rabbit has three. Bear has two more than Rabbit. How many together?", vi: "Thỏ có ba bao lì xì. Gấu hơn Thỏ hai bao. Cả hai có mấy?",
       hinh: ["li-xi-hai"],
       chon: [{ so: 8 }, { so: 5 }, { so: 6 }, { so: 7 }], dung: 0,
       goiY: "Find how many Bear has. Then add Rabbit's!", goiYVi: "Tìm xem Gấu có mấy bao trước, rồi mới cộng với Thỏ.",

@@ -76,7 +76,7 @@ export default {
     },
     {
       dang: "sua-dem", chuDe: "nhện giăng tơ", lamThay: true,
-      en: "Firefly says six spiders. Oops! How many are there?", vi: "Đóm bảo có sáu con nhện. Ôi, nhầm rồi! Thật ra có mấy con?",
+      en: "Firefly says there are six spiders. How many really?", vi: "Đóm bảo có sáu con nhện. Ôi, nhầm rồi! Thật ra có mấy con?",
       hinh: ["dem-sai", "spider", [1, 2, 3, 5, 6]],
       chon: [{ so: 6 }, { so: 5 }, { so: 4 }], dung: 1,
       goiY: "Look at his numbers. Something is missing!", goiYVi: "Bạn đọc các số Đóm ghi, xem có thiếu số nào không.",
@@ -85,7 +85,7 @@ export default {
     },
     {
       dang: "nang-nhe", chuDe: "đệm êm",
-      en: "Look at the soft cushions. Which thing is the heaviest?", vi: "Bạn nhìn ba tấm đệm êm nhé. Món nào nặng nhất?",
+      en: "Heavy things sink deep! Which thing is the heaviest?", vi: "Món càng nặng thì đệm càng lún. Món nào nặng nhất?",
       hinh: ["ba-dem", ["puff-rice-bag", 12, 132], ["watermelon-whole", 50, 92], ["basket", 5, 132]],
       chon: [{ anh: "kho/basket.webp", en: "empty basket" }, { anh: "kho/puff-rice-bag.webp", en: "bag of puffed rice" }, { anh: "kho/watermelon-whole.webp", en: "watermelon" }], dung: 2,
       goiY: "Big is not always heavy.", goiYVi: "To chưa chắc đã nặng. Bạn nhìn xem tấm đệm nào lún sâu nhất.",
@@ -105,7 +105,7 @@ export default {
       dang: "an-toan", chuDe: "qua đường", docChon: true,
       en: "You want to cross the street. Whose hand do you hold?", vi: "Bạn muốn sang đường. Bạn nắm tay ai?",
       hinh: ["qua-duong"], noi: ["na"],
-      chon: [{ anh: "kho/mother.webp", en: "My mother." }, { anh: "kho/cat.webp", en: "My cat." }, { anh: "kho/teddy-bear.webp", en: "My teddy bear." }], dung: 0,
+      chon: [{ anh: "kho/mother.webp", en: "My mother's." }, { anh: "kho/cat.webp", en: "My cat's." }, { anh: "kho/teddy-bear.webp", en: "My teddy bear's." }], dung: 0,
       goiY: "Who can see the cars and keep you safe?", goiYVi: "Ai biết nhìn xe và giữ an toàn cho bạn?",
       giai: "Always hold a grown-up's hand!", giaiVi: "Sang đường luôn nắm tay người lớn, đi trên vạch trắng và nhìn xe cả hai bên.",
       kyNang: "Sang đường cùng người lớn", neuSai: "Mỗi lần sang đường, để con nói: dừng lại, nhìn hai bên, nắm tay.",

@@ -14,7 +14,7 @@ export default {
   cau: [
     {
       dang: "nhan-hinh",
-      en: "Squirrel's fish has a triangle tail. Which one?", vi: "Đèn cá của Sóc có cái đuôi hình tam giác. Đèn nào thế nhỉ?",
+      en: "Squirrel's lantern has a triangle tail. Which one?", vi: "Đèn cá của Sóc có cái đuôi hình tam giác. Đèn nào thế nhỉ?",
       chon: [{ ve: ["ca", "vuong", 5, "xanh", 6.6], en: "square tail" }, { ve: ["ca", "tamgiac", 5, "xanh", 6.6], en: "triangle tail" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "round tail" }], dung: 1,
       goiY: "The tail is at the back.", goiYVi: "Đuôi ở phía sau con cá. Bạn đếm xem đuôi nào có ba cạnh nhé.",
       giai: "This tail has three sides. It is a triangle!", giaiVi: "Đuôi đèn B có ba cạnh. Cái vây trên lưng đèn nào cũng nhọn nên không dùng để chọn được.",
@@ -22,9 +22,9 @@ export default {
     },
     {
       dang: "so-luong", loai: "it-nhat",
-      en: "Look at the three fish. Which has the fewest dots?", vi: "Bạn nhìn ba đèn cá nhé. Đèn nào có ít chấm nhất?",
+      en: "Look at three fish lanterns. Which has the fewest dots?", vi: "Bạn nhìn ba đèn cá nhé. Đèn nào có ít chấm nhất?",
       chon: [{ ve: ["ca", "tron", 6, "xanh", 4.6], en: "6" }, { ve: ["ca", "tron", 7, "xanh", 3], en: "7" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "5" }], dung: 2,
-      goiY: "Count the dots on each fish.", goiYVi: "Chấm to chưa chắc đã nhiều. Bạn đếm từng đèn nhé.",
+      goiY: "Count the dots on each lantern.", goiYVi: "Chấm to chưa chắc đã nhiều. Bạn đếm số chấm trên từng đèn nhé.",
       giai: "Six, seven, five. Five is the fewest!", giaiVi: "Ba đèn có 6, 7 và 5 chấm. Đèn C chấm to nhưng ít nhất.",
       kyNang: "So ít nhất, không nhìn cỡ mà đoán", neuSai: "Chọn B thường là con thấy chấm nhỏ nên nghĩ là ít. Cho con so 5 quả cam với 7 hạt đậu.",
     },
@@ -39,11 +39,11 @@ export default {
     },
     {
       dang: "ghep-do",
-      en: "The ball is in the water! Which two can get it out?", vi: "Bóng của Lân rơi giữa ao rồi! Ghép hai món nào thì vớt được bóng?",
+      en: "Ask a grown-up! Which two get the ball out?", vi: "Bóng của Lân rơi giữa ao rồi! Nhờ người lớn vớt nhé. Ghép hai món nào thì vớt được?",
       hinh: ["bong-ao"], noi: ["kho/ball-red"],
       chon: [{ ve: ["cap-do", 1, "hoop"], en: "long stick and ring" }, { ve: ["cap-do", 0, "scoop-net"], en: "short stick and net" }, { ve: ["cap-do", 1, "scoop-net"], en: "long stick and net" }], dung: 2,
       goiY: "The ball is far. The ball can fall.", goiYVi: "Bóng ở xa, mà không có gì đỡ thì bóng lại rơi xuống ao. Cần cả hai điều nhé.",
-      giai: "A long stick and a net. We got it!", giaiVi: "Que dài mới với tới, có lưới mới giữ được bóng. Vòng rỗng thì bóng lọt qua, que ngắn thì không tới.",
+      giai: "A long stick and a net. A grown-up got it!", giaiVi: "Que dài mới với tới, có lưới mới giữ được bóng. Vòng rỗng thì bóng lọt qua, que ngắn thì không tới. Đồ rơi xuống nước thì luôn nhờ người lớn nhé.",
       kyNang: "Ghép hai đồ vật để giải quyết việc khó", neuSai: "Thả món đồ chơi vào gầm ghế, để con tự chọn hai món trong nhà ghép lại lấy ra.",
     },
     {
@@ -66,7 +66,7 @@ export default {
     },
     {
       dang: "sua-lenh", lamThay: true,
-      en: "Oops! One arrow is wrong. Which arrow should go there?", vi: "Ối! Mũi tên khoanh đỏ sai rồi. Nên thay bằng mũi tên nào để Sóc tới cái trống?",
+      en: "The circled arrow is wrong! Which one reaches the drum?", vi: "Ối! Mũi tên khoanh đỏ sai rồi. Nên thay bằng mũi tên nào để Sóc tới cái trống?",
       hinh: ["ban-do-sai", 0, ["phai", "xuong", "trai", "xuong", "phai"], 2, ["phai", "xuong", "phai", "xuong", "phai"], ["school-drum", 3, 2]], noi: ["kho/school-drum"],
       chon: [{ ve: ["mot-lenh", "xuong"], en: "down" }, { ve: ["mot-lenh", "phai"], en: "right" }, { ve: ["mot-lenh", "len"], en: "up" }], dung: 1,
       goiY: "One arrow is one step.", goiYVi: "Mỗi mũi tên là một ô. Bạn đặt ngón tay lên Sóc rồi đi hai bước đầu, tới đó thì nên rẽ hướng nào?",
@@ -84,7 +84,7 @@ export default {
     },
     {
       dang: "tranh-vat-can", loai: "duong",
-      en: "Go to three lanterns. Stay dry. Which road?", vi: "Sóc cần tới chỗ có ba đèn lồng mà không bị ướt. Đi đường nào?",
+      en: "Reach the three lanterns. Stay dry! Which road?", vi: "Sóc cần tới chỗ có ba đèn lồng mà không bị ướt. Đi đường nào?",
       hinh: ["duong-nuoc", [2, 3, 3], [0, 2, 1], 1],
       chon: [{ duong: 0, en: "Road A" }, { duong: 1, en: "Road B" }, { duong: 2, en: "Road C" }], dung: 2,
       goiY: "Find three lanterns first. Then look for water.", goiYVi: "Bạn tìm chỗ có ba đèn trước, rồi xem đường nào không có vũng nước.",
@@ -93,7 +93,7 @@ export default {
     },
     {
       dang: "giao-dieu-kien",
-      en: "Triangle tail. Big blue dots. Which fish is ours?", vi: "Đuôi hình tam giác, chấm to màu xanh dương. Đèn nào là của chúng mình?",
+      en: "Triangle tail. Big blue dots. Which lantern is ours?", vi: "Đuôi hình tam giác, chấm to màu xanh dương. Đèn nào là của chúng mình?",
       chon: [{ ve: ["ca", "tamgiac", 5, "xanh", 6.6], en: "triangle tail, big blue dots" }, { ve: ["ca", "tron", 5, "xanh", 6.6], en: "round tail, big blue dots" }, { ve: ["ca", "tamgiac", 5, "xanh", 2.8], en: "triangle tail, small blue dots" }], dung: 0,
       goiY: "Check the tail. Then check the dots.", goiYVi: "Bạn xem đuôi trước, bỏ đèn sai. Rồi xem chấm to hay nhỏ.",
       giai: "A triangle tail and big blue dots. This is ours!", giaiVi: "Đèn B có đuôi tròn. Đèn C có chấm nhỏ. Chỉ đèn A đúng cả hai điều.",
@@ -114,7 +114,7 @@ export default {
       chon: [{ anh: "goi-me.webp", en: "Right here." }, { anh: "cong-truong.webp", en: "At the school gate." }, { anh: "nha.webp", en: "At home." }], dung: 0, docChon: true,
       goiY: "Your mother is looking for you, too.", goiYVi: "Mẹ cũng đang quay lại tìm bạn đấy. Bạn đứng ở đâu thì mẹ dễ thấy nhất?",
       giai: "Stay right here and call your mother!", giaiVi: "Đứng yên ngay tại chỗ và gọi to thì mẹ dễ tìm thấy nhất. Đi sang chỗ khác, dù là chỗ quen, mẹ sẽ khó tìm hơn.",
-      kyNang: "An toàn khi lạc ba mẹ", neuSai: "Dạy con khi bị lạc thì đứng yên tại chỗ, gọi to ba mẹ và không đi theo ai khỏi chỗ đó. Tập thử ở chợ hoặc siêu thị: con dừng lại, gọi tên ba mẹ.",
+      kyNang: "An toàn khi lạc ba mẹ", neuSai: "Dạy con khi bị lạc thì đứng yên ở chỗ an toàn, gọi to ba mẹ, không đi theo người lạ. Con có thể nhờ cô chú bảo vệ hoặc nhân viên giúp. Tập thử ở chợ hoặc siêu thị.",
     },
   ],
 };

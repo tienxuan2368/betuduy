@@ -67,7 +67,7 @@ export default {
     },
     {
       dang: "dem", chuDe: "bãi đỗ xe", lamThay: true,
-      en: "Firefly counted the lines! How many cars can park?", vi: "Đóm đếm được 5 vạch! Đỗ được mấy chiếc xe?",
+      en: "Firefly counted five lines! How many cars can park?", vi: "Đóm đếm được 5 vạch! Đỗ được mấy chiếc xe?",
       hinh: ["bai-xe",4],
       chon: [{ so: 5 },{ so: 4 },{ so: 3 }], dung: 1,
       goiY: "One car goes between two lines.", goiYVi: "Xe đỗ ở giữa hai vạch. Bạn đếm chỗ trống nhé.",
@@ -79,7 +79,7 @@ export default {
       en: "Look up! Who is flying the red kite?", vi: "Nhìn lên kìa! Ai đang thả con diều đỏ?",
       hinh: ["ba-day","day",[["dieumau","do"],["dieumau","xanh"],["dieumau","vang"]],[1,2,0],["kho/brother","kho/sister","kho/father"],0],
       chon: [{ anh: "kho/sister.webp", en: "sister" },{ anh: "kho/father.webp", en: "father" },{ anh: "kho/brother.webp", en: "brother" }], dung: 0,
-      goiY: "Start at the red kite. Go down.", goiYVi: "Bạn bắt đầu từ diều đỏ rồi lần dây đi xuống.",
+      goiY: "Start at the red kite. Follow its string.", goiYVi: "Bạn bắt đầu từ diều đỏ rồi lần dây đi xuống.",
       giai: "Sister has the red kite!", giaiVi: "Dây của diều đỏ đi xuống cuộn dây trên tay chị.",
       kyNang: "Lần theo một đường giữa ba đường bắt chéo", neuSai: "Buộc ba sợi len vào ba món đồ rồi cho con tìm đầu dây.",
     },

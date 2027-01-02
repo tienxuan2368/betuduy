@@ -14,10 +14,10 @@ export default {
     {
       dang: "dem", chuDe: "vòng tuổi của cây",
       en: "One ring for each year! How old was this tree?", vi: "Mỗi năm cây thêm một vòng trong thân! Cây này được mấy tuổi?",
-      hinh: ["vong-go", 9],
-      chon: [{ so: 8 }, { so: 9 }, { so: 7 }, { so: 10 }], dung: 1,
+      hinh: ["vong-go", 7],
+      chon: [{ so: 6 }, { so: 7 }, { so: 5 }, { so: 9 }], dung: 1,
       goiY: "Start from the middle and count out to the bark!", goiYVi: "Đặt ngón tay ở giữa rồi đếm dần ra ngoài, đừng đếm lớp vỏ cây.",
-      giai: "Nine rings. This tree was nine years old!", giaiVi: "Có 9 vòng sẫm màu nên cây 9 tuổi. Chọn 10 là đếm nhầm cả lớp vỏ cây.",
+      giai: "Seven rings. This tree was seven years old!", giaiVi: "Có 7 vòng sẫm màu nên cây 7 tuổi. Lớp vỏ ngoài cùng thì không tính.",
       kyNang: "Đếm kỹ các vòng lồng nhau", neuSai: "Gặp gốc cây bị cưa ngang, dừng lại cùng con đếm vòng từ giữa ra ngoài.",
     },
     {
@@ -82,12 +82,12 @@ export default {
     },
     {
       dang: "doi-xung", chuDe: "bấm lỗ giấy gấp",
-      en: "Fold twice, punch one hole, then open! How many holes?", vi: "Gấp giấy hai lần, bấm một lỗ, rồi mở ra! Có mấy lỗ?",
+      en: "Fold twice, punch one hole, then open! How many holes?", vi: "Gấp đôi giấy hai lần, bấm một lỗ ở giữa, rồi mở ra! Có mấy lỗ?",
       hinh: ["gap-lo"],
       chon: [{ so: 2 }, { so: 1 }, { so: 4 }, { so: 8 }], dung: 2,
       goiY: "How many layers does the hole go through?", goiYVi: "Lỗ bấm xuyên qua mấy lớp giấy chồng lên nhau?",
       giai: "Four layers of paper, so four holes!", giaiVi: "Gấp một lần có 2 lớp, gấp hai lần có 4 lớp. Bấm một lỗ là xuyên cả 4 lớp nên mở ra có 4 lỗ.",
-      kyNang: "Hình dung giấy gấp nhiều lớp", neuSai: "Gấp tờ giấy hai lần, bấm một lỗ giữa tờ rồi cho con đoán trước khi mở ra.",
+      kyNang: "Hình dung giấy gấp nhiều lớp", neuSai: "Gấp đôi tờ giấy hai lần, bấm một lỗ tránh các nếp gấp, cho con đoán trước khi mở ra.",
     },
     {
       dang: "sua-lenh", chuDe: "rô-bốt tưới cây", lamThay: true,
@@ -118,7 +118,7 @@ export default {
     },
     {
       dang: "day-tang", chuDe: "lá súng phủ ao",
-      en: "The green part doubles every day! Which day was it half?", vi: "Mỗi ngày phần lá xanh rộng gấp đôi! Ngày nào lá phủ nửa ao?",
+      en: "The green doubles every day! When was the pond half green?", vi: "Mỗi ngày phần lá xanh rộng gấp đôi! Ngày nào lá phủ nửa ao?",
       hinh: ["ao-sung"],
       chon: [{ so: 4 }, { so: 3 }, { so: 2 }, { so: 1 }], dung: 0,
       goiY: "What do you get when you double a half?", goiYVi: "Một nửa mà rộng gấp đôi thì thành bao nhiêu? Nghĩ từ ngày ao kín lá xem.",
@@ -158,7 +158,7 @@ export default {
       hinh: ["nhan-nham"],
       chon: [{ ve: ["hopnhan", "orange"], en: "orange label" }, { ve: ["hopnhan", "cake"], en: "cake label" }, { ve: ["hopnhan", "ball-blue"], en: "ball label" }, { ve: ["hopnhan", "doll"], en: "doll label" }], dung: 0,
       goiY: "The cake label is wrong too. So not that box!", goiYVi: "Nhãn bánh kem cũng dán sai, nên bánh không nằm trong hộp đó.",
-      giai: "Only the orange box is left. The cake is there!", giaiVi: "Hai hộp đã mở có búp bê và quả cam. Còn lại bánh và bóng trong hai hộp kín. Hộp dán nhãn bánh thì không có bánh, vậy bánh nằm trong hộp dán nhãn cam.",
+      giai: "Only the orange label box is left. Cake!", giaiVi: "Hai hộp đã mở có búp bê và quả cam. Còn lại bánh và bóng trong hai hộp kín. Hộp dán nhãn bánh thì không có bánh, vậy bánh nằm trong hộp dán nhãn cam.",
       kyNang: "Dùng thông tin sai để suy ra điều đúng", neuSai: "Bỏ ba món vào ba túi, cố ý dán sai nhãn, mở một túi rồi nhờ con đoán hai túi kia.",
     },
     {
@@ -168,7 +168,7 @@ export default {
       chon: [{ ve: ["nuttm", "hai"], en: "number two" }, { ve: ["nuttm", "mo"], en: "open the door" }, { ve: ["nuttm", "nam"], en: "number five" }, { ve: ["nuttm", "chuong"], en: "bell" }], dung: 3,
       goiY: "Which picture makes a loud sound?", goiYVi: "Hình nào kêu to lên để người khác nghe thấy?",
       giai: "Press the bell and wait. Help is coming!", giaiVi: "Nút hình chuông báo cho người trông toà nhà. Nhấn chuông rồi bình tĩnh chờ, không cố cạy cửa ra.",
-      kyNang: "Biết gọi giúp đỡ khi kẹt thang máy", neuSai: "Lần tới đi thang máy, chỉ cho con nút chuông ở đâu và dặn chỉ bấm khi thang bị kẹt.",
+      kyNang: "Biết gọi giúp đỡ khi kẹt thang máy", neuSai: "Lần tới đi thang máy, chỉ cho con nút chuông ở đâu và dặn chỉ bấm khi thật sự cần gọi người giúp.",
     },
     {
       dang: "giai-quyet", chuDe: "một chiếc xích đu", docChon: true,

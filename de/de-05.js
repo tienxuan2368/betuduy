@@ -44,16 +44,16 @@ export default {
       en: "Three crabs, three flags. Which flag is square?", vi: "Ba bạn cua, ba lá cờ. Cờ của bạn nào hình vuông?",
       chon: [{ ve: ["cuaco", "tamgiac"], en: "triangle flag" }, { ve: ["cuaco", "chunhat"], en: "long flag" }, { ve: ["cuaco", "vuong"], en: "square flag" }], dung: 2,
       goiY: "All four sides are the same.", goiYVi: "Hình vuông có bốn cạnh dài bằng nhau.",
-      giai: "This flag has four equal sides. It is a square!", giaiVi: "Cờ B cũng có bốn góc nhưng cạnh dài cạnh ngắn, nên không phải hình vuông.",
+      giai: "Four equal sides and four square corners!", giaiVi: "Cờ này có bốn cạnh bằng nhau và bốn góc vuông. Cờ B cũng có bốn góc vuông nhưng cạnh dài cạnh ngắn, nên không phải hình vuông.",
       kyNang: "Phân biệt hình vuông và chữ nhật", neuSai: "Gấp tờ giấy chữ nhật thành hình vuông, cho con so các cạnh.",
     },
     {
       dang: "ghep-doi", chuDe: "trời mưa", lamThay: true,
-      en: "Firefly mixed up the boots! Which two are not the same?", vi: "Đóm xếp ủng đi mưa bị lẫn rồi! Bạn tìm giúp đôi nào sai nhé.",
+      en: "Firefly mixed up the boots! Which pair does not match?", vi: "Đóm xếp ủng đi mưa bị lẫn rồi! Bạn tìm giúp đôi nào sai nhé.",
       chon: [{ ve: ["ung", "soc", "cham"], en: "stripes and dots" }, { ve: ["ung", "sao", "sao"], en: "two stars" }, { ve: ["ung", "hoa", "hoa"], en: "two flowers" }], dung: 0,
       goiY: "A pair looks the same.", goiYVi: "Một đôi thì hai chiếc phải giống nhau.",
       giai: "Stripes and dots do not match. Thank you!", giaiVi: "Một chiếc sọc, một chiếc chấm thì không thành đôi. Cảm ơn bạn đã sửa giúp Đóm!",
-      kyNang: "Nhận ra một đôi, tìm chỗ sai", neuSai: "Trộn mấy đôi tất, cố ý ghép sai một đôi rồi nhờ con sửa.",
+      kyNang: "Nhận ra một đôi, tìm chỗ sai", neuSai: "Xếp đúng các đôi tất trước, rồi đổi chỗ hai chiếc của hai đôi khác nhau, nhờ con sửa lại.",
     },
     {
       dang: "lan-duong", chuDe: "tàu hoả",
@@ -88,7 +88,7 @@ export default {
       hinh: ["day-vat", "lixi", ["fish", "lotus", "lotus", "fish", "lotus"]],
       chon: [{ ve: ["lixi", "lotus"], en: "lotus" }, { ve: ["lixi", "fish"], en: "fish" }, { ve: ["lixi", "star"], en: "star" }], dung: 0,
       goiY: "Find the part that repeats.", goiYVi: "Bạn tìm nhóm hình cứ lặp đi lặp lại nhé.",
-      giai: "Fish, lotus, lotus! The next one is a lotus.", giaiVi: "Cứ một bao cá thì có hai bao sen. Mới có một bao sen nên còn một bao nữa.",
+      giai: "Fish, lotus, lotus! The next one is a lotus.", giaiVi: "Cứ một bao cá thì có hai bao sen. Sau bao cá thứ hai mới có một bao sen, nên cần thêm một bao nữa.",
       kyNang: "Nối tiếp quy luật một và hai", neuSai: "Xếp thìa, đũa, đũa, thìa, đũa rồi hỏi con tiếp theo là gì.",
     },
     {

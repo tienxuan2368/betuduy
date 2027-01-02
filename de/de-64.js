@@ -14,11 +14,11 @@ export default {
   cau: [
     {
       dang: "dem-nhom", chuDe: "nến trên bánh",
-      en: "Three cakes, three candles each! One is out. How many burn?", vi: "Ba chiếc bánh, mỗi chiếc ba cây nến! Một cây tắt. Mấy cây còn cháy?",
+      en: "Three cakes, three candles each! One is out. How many shine?", vi: "Ba chiếc bánh, mỗi chiếc ba cây nến! Một cây tắt. Mấy cây còn cháy?",
       hinh: ["tranh",640,220,"#fff0d2",["san",640,220,196,"#d9a06a"],[[["o",61,62,10,30,"#fff6c9",2],["d","M66 38Q55 54 66 58 77 54 66 38z","#f2902a"]],[["o",105,62,10,30,"#fff6c9",2],["d","M110 38Q99 54 110 58 121 54 110 38z","#f2902a"]],[["o",149,62,10,30,"#fff6c9",2],["d","M154 38Q143 54 154 58 165 54 154 38z","#f2902a"]],["o",30,92,160,104,"#ff9ebf",14],["d","M34 116q19 22 38 0t38 0 38 0 38 0","none","#fff",7]],[[["o",271,62,10,30,"#fff6c9",2],["d","M276 38Q265 54 276 58 287 54 276 38z","#f2902a"]],[["o",315,62,10,30,"#fff6c9",2],["d","M320 38Q309 54 320 58 331 54 320 38z","#f2902a"]],[["o",359,62,10,30,"#fff6c9",2],["d","M364 58q-8 -8 0 -16 8 -8 0 -16","none","#8c98b0",4]],["o",240,92,160,104,"#cbb5f5",14],["d","M244 116q19 22 38 0t38 0 38 0 38 0","none","#fff",7]],[[["o",481,62,10,30,"#fff6c9",2],["d","M486 38Q475 54 486 58 497 54 486 38z","#f2902a"]],[["o",525,62,10,30,"#fff6c9",2],["d","M530 38Q519 54 530 58 541 54 530 38z","#f2902a"]],[["o",569,62,10,30,"#fff6c9",2],["d","M574 38Q563 54 574 58 585 54 574 38z","#f2902a"]],["o",450,92,160,104,"#ffe08a",14],["d","M454 116q19 22 38 0t38 0 38 0 38 0","none","#fff",7]]],
       chon: [{"so":9}, {"so":8}, {"so":7}, {"so":6}], dung: 1,
       goiY: "Count by threes. Then take one away.", goiYVi: "Đếm cách ba, rồi bớt đi một.",
-      giai: "Nine candles, one out! Eight burn!", giaiVi: "3 bánh, mỗi bánh 3 cây là 9 cây. Một cây tắt nên còn 8 cây đang cháy.",
+      giai: "Nine candles, one out! Eight still shine!", giaiVi: "3 bánh, mỗi bánh 3 cây là 9 cây. Một cây tắt nên còn 8 cây đang cháy.",
       kyNang: "Đếm theo nhóm rồi bớt", neuSai: "Xếp 3 đĩa, mỗi đĩa 3 hạt lạc, lấy đi một hạt rồi hỏi con còn mấy.",
     },
     {
@@ -32,7 +32,7 @@ export default {
     },
     {
       dang: "dem-tiep", chuDe: "lịch ngày mùng Một",
-      en: "Tet starts on February sixth! What date is four days later?", vi: "Tết bắt đầu vào ngày sáu tháng Hai! Bốn ngày sau là ngày mấy?",
+      en: "This Tet starts on February sixth! What date is four days later?", vi: "Tết năm nay bắt đầu vào ngày sáu tháng Hai! Bốn ngày sau là ngày mấy?",
       hinh: ["tranh",620,232,"#fff0d2",[["o",12,14,80,96,"#fff",10],["chu",52,74,1,34]],[["o",98,14,80,96,"#fff",10],["chu",138,74,2,34]],[["o",184,14,80,96,"#fff",10],["chu",224,74,3,34]],[["o",270,14,80,96,"#fff",10],["chu",310,74,4,34]],[["o",356,14,80,96,"#fff",10],["chu",396,74,5,34]],[["o",442,14,80,96,"#ffd9d6",10],["chu",482,46,6,28]],[["o",528,14,80,96,"#fff",10],["chu",568,74,7,34]],[["o",12,118,80,96,"#fff",10],["chu",52,178,8,34]],[["o",98,118,80,96,"#fff",10],["chu",138,178,9,34]],[["o",184,118,80,96,"#fff",10],["chu",224,178,10,34]],[["o",270,118,80,96,"#fff",10],["chu",310,178,11,34]],[["o",356,118,80,96,"#fff",10],["chu",396,178,12,34]],[["o",442,118,80,96,"#fff",10],["chu",482,178,13,34]],[["o",528,118,80,96,"#fff",10],["chu",568,178,14,34]],["peach-blossom",468,52,52]],
       chon: [{"so":9}, {"so":11}, {"so":10}, {"so":2}], dung: 2,
       goiY: "Start on six. Jump four times.", goiYVi: "Đứng ở số sáu rồi nhảy bốn bước.",
@@ -42,14 +42,14 @@ export default {
     {
       dang: "khac-nhom", chuDe: "đồ làm từ cây",
       en: "Three of these come from plants! Which one does not?", vi: "Ba thứ làm từ cây cỏ! Thứ nào thì không?",
-      chon: [{"anh":"kho/spoon.webp","en":"spoon"}, {"anh":"kho/basket.webp","en":"basket"}, {"anh":"kho/newspaper.webp","en":"newspaper"}, {"anh":"kho/chair.webp","en":"wooden chair"}], dung: 0,
-      goiY: "What is each thing made of?", goiYVi: "Mỗi thứ làm bằng gì nhỉ?",
+      chon: [{"anh":"kho/spoon.webp","en":"metal spoon"}, {"anh":"kho/basket.webp","en":"bamboo basket"}, {"anh":"kho/newspaper.webp","en":"newspaper"}, {"anh":"kho/chair.webp","en":"wooden chair"}], dung: 0,
+      goiY: "Which one is shiny and cold?", goiYVi: "Món nào sờ vào thấy lành lạnh, sáng bóng nhỉ?",
       giai: "The spoon is made of metal!", giaiVi: "Giỏ đan từ mây tre, giấy báo làm từ gỗ, ghế gỗ cũng từ cây. Thìa này làm bằng kim loại.",
       kyNang: "Phân loại theo chất liệu", neuSai: "Đi quanh nhà tìm năm đồ vật làm từ cây.",
     },
     {
       dang: "theo-mui-ten", chuDe: "bàn cờ của Chuột Túi",
-      en: "Start at three, move four right! Obey that box. Where now?", vi: "Đứng ở số ba, đi sang phải bốn ô! Làm theo ô đó. Giờ ở đâu?",
+      en: "From three, move four right! Do what it says. Where now?", vi: "Đứng ở số ba, đi sang phải bốn ô! Làm theo lời ghi ở ô dừng chân. Giờ ở đâu?",
       hinh: ["tranh",764,190,"#eaf5dc",[["o",10,96,74,80,"#fff",4],["chu",47,128,1,28]],[["o",84,96,74,80,"#fff",4],["chu",121,128,2,28]],[["o",158,96,74,80,"#fff",4],["chu",195,128,3,28]],[["o",232,96,74,80,"#fff",4],["chu",269,128,4,28]],[["o",306,96,74,80,"#f2902a",4],["chu",343,128,5,28]],[["o",380,96,74,80,"#fff",4],["chu",417,128,6,28]],[["o",454,96,74,80,"#4db85f",4],["chu",491,128,7,28]],[["o",528,96,74,80,"#fff",4],["chu",565,128,8,28]],[["o",602,96,74,80,"#fff",4],["chu",639,128,9,28]],[["o",676,96,74,80,"#fff",4],["chu",713,128,10,28]],["chu",343,166,"− 1",28],["chu",491,166,"+ 2",28],["~kangaroo",150,4,92]],
       chon: [{"so":7}, {"so":9}, {"so":6}, {"so":8}], dung: 1,
       goiY: "Which box do you land on first?", goiYVi: "Đi bốn ô thì bạn dừng ở ô nào?",
@@ -58,7 +58,7 @@ export default {
     },
     {
       dang: "sua-dem", chuDe: "đếm tiền chứ không đếm đồng", lamThay: true,
-      en: "Firefly says: four coins, so four! How much money is it?", vi: "Đóm bảo có bốn đồng xu nên là bốn đồng! Thật ra là bao nhiêu tiền?",
+      en: "Firefly says four coins make four! How much money is it?", vi: "Đóm bảo có bốn đồng xu nên là bốn đồng! Thật ra là bao nhiêu tiền?",
       hinh: ["tranh",560,190,"#eef4fb",[["tron",86,94,62,"#ffc93c"],["tron",86,94,48.4,"#ffe08a"],["chu",86,117.6,5,65.1]],[["tron",226,94,52,"#ffc93c"],["tron",226,94,40.6,"#ffe08a"],["chu",226,113.8,2,54.6]],[["tron",350,94,52,"#ffc93c"],["tron",350,94,40.6,"#ffe08a"],["chu",350,113.8,2,54.6]],[["tron",466,94,42,"#ffc93c"],["tron",466,94,32.8,"#ffe08a"],["chu",466,110,1,44.1]]],
       chon: [{"so":4}, {"so":8}, {"so":9}, {"so":10}], dung: 3,
       goiY: "Read the number on each coin. Add them.", goiYVi: "Đọc số trên từng đồng rồi cộng lại.",
@@ -76,9 +76,9 @@ export default {
     },
     {
       dang: "can-xem", chuDe: "quả bóng nào nảy cao",
-      en: "Which ball bounces higher? Pick the fair test!", vi: "Quả bóng nào nảy cao hơn? Chọn cách thử công bằng!",
+      en: "Which ball bounces higher? How can we test fairly?", vi: "Quả bóng nào nảy cao hơn? Thử thế nào thì công bằng?",
       chon: [{"ve":["mini",["d","M4 90H96","none","#232a54",4],["tron",28,18,12,"#e5484d"],["d","M28 34V80","none","#8c98b0",3],["tron",72,50,12,"#2f7fe0"],["d","M72 66V80","none","#8c98b0",3],[]],"en":"different heights"}, {"ve":["mini",["d","M4 90H96","none","#232a54",4],["tron",28,18,12,"#e5484d"],["d","M28 34V80","none","#8c98b0",3],["tron",72,18,12,"#2f7fe0"],["d","M72 34V62","none","#8c98b0",3],["o",52,68,40,21,"#cfe6ff",9]],"en":"different floors"}, {"ve":["mini",["d","M4 90H96","none","#232a54",4],["tron",28,18,12,"#e5484d"],["d","M28 34V80","none","#8c98b0",3],["tron",72,18,12,"#2f7fe0"],["d","M72 34V80","none","#8c98b0",3],[]],"en":"same height, same floor"}, {"ve":["mini",["d","M4 90H96","none","#232a54",4],["tron",28,18,12,"#e5484d"],["d","M28 34V80","none","#8c98b0",3],[]],"en":"only one ball"}], dung: 2,
-      goiY: "Everything must be the same except the ball.", goiYVi: "Mọi thứ phải giống nhau, chỉ khác quả bóng.",
+      goiY: "One ball drops from higher up. Is that fair?", goiYVi: "Nếu thả một quả từ cao hơn thì có công bằng không?",
       giai: "Same height and same floor is fair!", giaiVi: "Muốn so hai quả bóng thì phải thả cùng độ cao, xuống cùng một mặt sàn. Một quả rơi xuống gối thì không công bằng.",
       kyNang: "Hiểu so sánh công bằng", neuSai: "Cùng con thả hai quả bóng từ ngang vai, xem quả nào nảy cao hơn.",
     },
@@ -102,7 +102,7 @@ export default {
     },
     {
       dang: "bu-thieu", chuDe: "mũi khâu trên lá",
-      en: "Ten stitches close the leaf! Redo broken ones. How many more?", vi: "Mười mũi khâu mới khép được lá! Mũi đứt phải khâu lại. Cần khâu thêm mấy mũi?",
+      en: "We need ten good stitches! Redo red ones. How many to sew?", vi: "Mười mũi lành mới khép được lá! Tính cả mũi đứt phải khâu lại, cần khâu mấy mũi?",
       hinh: ["tranh",660,220,"#cfeeff",["d","M20 110Q150 4 330 12T640 110Q510 216 330 208T20 110z","#8fd06a","#232a54",3],["d","M40 110H620","none","#245c2a",26],["d","M90 84L106 136","none","#fff",10],["d","M144 84L160 136","none","#fff",10],["d","M198 84L214 136","none","#fff",10],["d","M252 84L268 136","none","#fff",10],[["d","M306 80l6 18M318 120l6 18","none","#d8202c",9]],[["d","M360 80l6 18M372 120l6 18","none","#d8202c",9]]],
       chon: [{"so":4}, {"so":5}, {"so":6}, {"so":8}], dung: 2,
       goiY: "Count the good white stitches first.", goiYVi: "Đếm mũi trắng còn lành trước nhé.",
@@ -114,7 +114,7 @@ export default {
       en: "Fly to Vietnam, Egypt, then France! Which photos match?", vi: "Bay tới Việt Nam, Ai Cập, rồi nước Pháp! Bộ ảnh nào đúng thứ tự?",
       hinh: ["tranh",700,200,"#cfeeff",["d","M110 150Q350 -40 590 150","none","#fff",8],[["tron",110,138,26,"#f2902a"],["chu",110,148,"1",30,"#fff"],["chu",110,190,"VIETNAM",27]],[["tron",350,64,26,"#f2902a"],["chu",350,74,"2",30,"#fff"],["chu",350,124,"EGYPT",27]],[["tron",590,138,26,"#f2902a"],["chu",590,148,"3",30,"#fff"],["chu",590,190,"FRANCE",27]],["airplane",176,20,92]],
       chon: [{"ve":["minidai",["one-pillar-pagoda",8,24,52],["eiffel-tower",69,24,52],["pyramid",130,24,52]],"en":"pagoda, tower, pyramid"}, {"ve":["minidai",["one-pillar-pagoda",8,24,52],["pyramid",69,24,52],["eiffel-tower",130,24,52]],"en":"pagoda, pyramid, tower"}, {"ve":["minidai",["pyramid",8,24,52],["one-pillar-pagoda",69,24,52],["eiffel-tower",130,24,52]],"en":"pyramid, pagoda, tower"}, {"ve":["minidai",["eiffel-tower",8,24,52],["pyramid",69,24,52],["one-pillar-pagoda",130,24,52]],"en":"tower, pyramid, pagoda"}], dung: 1,
-      goiY: "The pyramid is in Egypt. The iron tower is in France.", goiYVi: "Kim tự tháp ở Ai Cập. Tháp sắt cao ở nước Pháp.",
+      goiY: "Which country has the pyramids?", goiYVi: "Kim tự tháp ở nước nào nhỉ?",
       giai: "Pagoda, pyramid, then the tall tower!", giaiVi: "Chùa Một Cột ở Việt Nam, kim tự tháp ở Ai Cập, tháp Ép-phen ở Pháp.",
       kyNang: "Ghép địa danh với thứ tự", neuSai: "Mở quả địa cầu, cùng con tìm ba nước này và chỉ đường bay.",
     },
@@ -138,7 +138,7 @@ export default {
     },
     {
       dang: "giao-dieu-kien", chuDe: "nói đúng và nói sai",
-      en: "Owl is always right. Fox is always wrong! Which door?", vi: "Cú luôn nói đúng. Cáo luôn nói sai! Kho báu sau cửa nào?",
+      en: "Owl is right. Fox is wrong! Which door hides the treasure?", vi: "Cú luôn nói đúng. Cáo luôn nói sai! Kho báu sau cửa nào?",
       hinh: ["tranh",704,360,"#dff1ff",["owl",10,14,120],["noi",150,26,140,80],["so",186,66,1,24],["so",254,66,2,24],["d","M70 140l12 14 24 -28","none","#2f9e4f",10],["~fox",570,14,120],["o",400,26,130,80,"#fff",16],["d","M526 58L552 68 526 80z","#fff","#232a54",3],["so",465,66,1,24],["d","M612 138l30 26M642 138l-30 26","none","#e5484d",10],["treasure-chest",306,52,84],[["o",104,190,84,150,"#c98647",8],["tron",172,268,6,"#ffc93c"],["chu",146,262,1,46,"#fff"]],[["o",240,190,84,150,"#c98647",8],["tron",308,268,6,"#ffc93c"],["chu",282,262,2,46,"#fff"]],[["o",376,190,84,150,"#c98647",8],["tron",444,268,6,"#ffc93c"],["chu",418,262,3,46,"#fff"]],[["o",512,190,84,150,"#c98647",8],["tron",580,268,6,"#ffc93c"],["chu",554,262,4,46,"#fff"]],["d","M60 340H640","none","#232a54",6]],
       chon: [{"so":1}, {"so":3}, {"so":2}, {"so":4}], dung: 2,
       goiY: "Fox says one. So one is wrong!", goiYVi: "Cáo nói cửa một. Vậy cửa một là sai!",
@@ -156,19 +156,19 @@ export default {
     },
     {
       dang: "chua-biet", chuDe: "bốc bi trong túi",
-      en: "Grab two marbles with eyes shut! Which bag surely gives red?", vi: "Nhắm mắt bốc hai viên! Túi nào chắc chắn có ít nhất một viên đỏ?",
+      en: "Grab two marbles with eyes shut! Which bag surely gives red?", vi: "Nhắm mắt bốc hai viên! Bốc từ túi nào thì chắc chắn được ít nhất một viên đỏ?",
       chon: [{"ve":["mini",["nhom","translate(0 0) scale(1)",[["d","M30 24Q6 50 8 78 10 97 50 97T92 78Q94 50 70 24z","#f4f9ff","#232a54",3],["d","M26 8Q50 18 74 8L70 24H30z","#ffc93c","#232a54",3],["d","M26 24H74","none","#232a54",5],["tron",38.5,82,10,"#e5484d"],["tron",61.5,82,10,"#2f7fe0"],["tron",38.5,60,10,"#2f7fe0"],["tron",61.5,60,10,"#e5484d"]]]],"en":"two red, two blue"}, {"ve":["mini",["nhom","translate(0 0) scale(1)",[["d","M30 24Q6 50 8 78 10 97 50 97T92 78Q94 50 70 24z","#f4f9ff","#232a54",3],["d","M26 8Q50 18 74 8L70 24H30z","#8e6ad8","#232a54",3],["d","M26 24H74","none","#232a54",5],["tron",38.5,82,10,"#2f7fe0"],["tron",61.5,82,10,"#2f7fe0"],["tron",38.5,60,10,"#e5484d"],["tron",61.5,60,10,"#2f7fe0"]]]],"en":"one red, three blue"}, {"ve":["mini",["nhom","translate(0 0) scale(1)",[["d","M30 24Q6 50 8 78 10 97 50 97T92 78Q94 50 70 24z","#f4f9ff","#232a54",3],["d","M26 8Q50 18 74 8L70 24H30z","#f2902a","#232a54",3],["d","M26 24H74","none","#232a54",5],["tron",27,82,10,"#2f7fe0"],["tron",50,82,10,"#e5484d"],["tron",73,82,10,"#2f7fe0"],["tron",38.5,60,10,"#e5484d"],["tron",61.5,60,10,"#2f7fe0"]]]],"en":"two red, three blue"}, {"ve":["mini",["nhom","translate(0 0) scale(1)",[["d","M30 24Q6 50 8 78 10 97 50 97T92 78Q94 50 70 24z","#f4f9ff","#232a54",3],["d","M26 8Q50 18 74 8L70 24H30z","#4db85f","#232a54",3],["d","M26 24H74","none","#232a54",5],["tron",38.5,82,10,"#e5484d"],["tron",61.5,82,10,"#e5484d"],["tron",38.5,60,10,"#2f7fe0"],["tron",61.5,60,10,"#e5484d"]]]],"en":"three red, one blue"}], dung: 3,
       goiY: "Could you take two blue ones by bad luck?", goiYVi: "Xui nhất thì có bốc phải hai viên xanh không?",
       giai: "Only one blue! So one must be red!", giaiVi: "Túi này chỉ có 1 viên xanh, bốc 2 viên thì ít nhất một viên đỏ. Các túi kia có từ 2 viên xanh nên có thể bốc toàn xanh.",
-      kyNang: "Phân biệt chắc chắn và có thể", neuSai: "Bỏ 3 cúc đỏ 1 cúc xanh vào túi, bốc hai cái nhiều lần rồi ghi lại.",
+      kyNang: "Phân biệt chắc chắn và có thể", neuSai: "Bỏ 3 cúc đỏ 1 cúc xanh vào túi. Bốc hai chiếc, ghi lại, bỏ lại vào túi rồi bốc tiếp.",
     },
     {
       dang: "dong-cam", chuDe: "bà xâu kim", docChon: true,
-      en: "Grandmother cannot see the tiny needle hole! How can you help?", vi: "Bà không nhìn rõ lỗ kim bé xíu! Bạn giúp bà thế nào?",
+      en: "Grandmother cannot see the needle's tiny eye! How can you help?", vi: "Bà không nhìn rõ lỗ kim bé xíu! Bạn giúp bà thế nào?",
       hinh: ["tranh",560,230,"#fff0d2",["san",560,230,200,"#d9a06a"],["grandmother",30,14,194],["d","M300 150L430 70","none","#8c98b0",9],["tron",424,74,7,"#fff"],["d","M430 66Q480 20 510 70T470 150","none","#e5484d",5]],
       chon: [{"anh":"kho/scissors.webp","en":"Cut the thread."}, {"ve":["mini",["d","M4 40L14 46M96 40L86 46M44 48Q50 42 56 48","none","#232a54",6],["tron",29,50,16,"#dff1ff"],["tron",71,50,16,"#dff1ff"]],"en":"Bring her glasses."}, {"anh":"kho/mouth.webp","en":"Tell her to hurry."}, {"anh":"kho/play-two.webp","en":"Go and play."}], dung: 1,
       goiY: "What helps her see small things?", goiYVi: "Cái gì giúp bà nhìn rõ vật nhỏ?",
-      giai: "Glasses on! Now Grandmother sees the hole!", giaiVi: "Đeo kính vào là bà nhìn rõ lỗ kim. Giục bà hay bỏ đi chơi thì bà vẫn chưa xâu được.",
+      giai: "Glasses on! Now Grandmother can thread the needle!", giaiVi: "Đeo kính vào là bà nhìn rõ lỗ kim. Giục bà hay bỏ đi chơi thì bà vẫn chưa xâu được.",
       kyNang: "Giúp ông bà đúng chỗ cần", neuSai: "Giao cho con việc nhớ chỗ để kính của ông bà.",
     },
     {

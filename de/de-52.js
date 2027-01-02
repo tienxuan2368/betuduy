@@ -50,7 +50,7 @@ export default {
     },
     {
       dang: "do-dai", chuDe: "dải ruy băng trên ô vuông",
-      en: "Count the squares along each ribbon! Which is the longest?", vi: "Đếm số ô dọc theo mỗi dải ruy băng! Dải nào dài nhất?",
+      en: "Count the little lines along each ribbon! Which is longest?", vi: "Mỗi cạnh ô vuông là một đoạn! Dải ruy băng nào dài nhiều đoạn nhất?",
       hinh: ["tranh",520,400,"#fff",["d","M35 10V402","none","#cfd8e6",2],["d","M91 10V402","none","#cfd8e6",2],["d","M147 10V402","none","#cfd8e6",2],["d","M203 10V402","none","#cfd8e6",2],["d","M259 10V402","none","#cfd8e6",2],["d","M315 10V402","none","#cfd8e6",2],["d","M371 10V402","none","#cfd8e6",2],["d","M427 10V402","none","#cfd8e6",2],["d","M483 10V402","none","#cfd8e6",2],["d","M35 34H483","none","#cfd8e6",2],["d","M35 90H483","none","#cfd8e6",2],["d","M35 146H483","none","#cfd8e6",2],["d","M35 202H483","none","#cfd8e6",2],["d","M35 258H483","none","#cfd8e6",2],["d","M35 314H483","none","#cfd8e6",2],["d","M35 370H483","none","#cfd8e6",2],["d","M35 34H315","none","#232a54",24],["d","M35 34H315","none","#e5484d",16],["d","M91 146V314H259","none","#232a54",24],["d","M91 146V314H259","none","#2f7fe0",16],["d","M371 90V314","none","#232a54",24],["d","M371 90V314","none","#4db85f",16]],
       chon: [{"ve":["mini",["d","M12 50H88","none","#232a54",24],["d","M12 50H88","none","#e5484d",16]],"en":"red ribbon"}, {"ve":["mini",["d","M50 12V88","none","#232a54",24],["d","M50 12V88","none","#4db85f",16]],"en":"green ribbon"}, {"ve":["mini",["d","M22 14V78H86","none","#232a54",24],["d","M22 14V78H86","none","#2f7fe0",16]],"en":"blue ribbon"}], dung: 2,
       goiY: "Count around the corner too.", goiYVi: "Bạn đếm cả phần gấp khúc nữa nhé.",
@@ -72,7 +72,7 @@ export default {
       hinh: ["di-o",3,3,["robot",2,0],["trai","xuong","xuong","trai"],[["ball-red",0,2],["doll",2,2],["toy-dinosaur",0,0]]],
       chon: [{"anh":"kho/doll.webp","en":"doll"}, {"anh":"kho/toy-dinosaur.webp","en":"toy dinosaur"}, {"anh":"kho/ball-red.webp","en":"red ball"}], dung: 2,
       goiY: "Look at which way each arrow points.", goiYVi: "Bạn nhìn kỹ từng mũi tên chỉ về phía nào nhé.",
-      giai: "Robot picks up the red ball!", giaiVi: "Trái, xuống, xuống, trái thì tới quả bóng đỏ. Nếu rẽ phải ở cuối thì mới tới búp bê.",
+      giai: "Robot picks up the red ball!", giaiVi: "Trái, xuống, xuống, trái thì tới quả bóng đỏ. Nếu bước cuối đi sang ô bên phải của tranh thì mới tới búp bê.",
       kyNang: "Làm theo một chuỗi lệnh", neuSai: "Ba mẹ làm rô-bốt, con ra lệnh từng bước để nhặt đồ chơi.",
     },
     {
@@ -95,7 +95,7 @@ export default {
     },
     {
       dang: "can-xem", chuDe: "ba cánh cửa tủ",
-      en: "One robot hides inside! Which door shows you who it is?", vi: "Một rô-bốt trốn trong tủ! Mở cửa nào thì biết đó là bạn nào?",
+      en: "One robot stands inside! Which door shows you who it is?", vi: "Một rô-bốt đứng thẳng trong tủ! Mở cửa nào thì biết đó là bạn nào?",
       hinh: ["tranh",600,320,"#fff6e2",["nhom","translate(20 40) scale(1.3)",[["d","M50 14V30","none","#232a54",4],["sao",50,12,11,"#ffc93c"],["o",22,28,56,42,"#bcd3ea",8],["tron",38,48,6,"#232a54"],["tron",62,48,6,"#232a54"],["d","M40 60H60","none","#232a54",4],["o",16,74,68,50,"#2f7fe0",8],["o",24,128,20,28,"#4db85f",4],["o",56,128,20,28,"#4db85f",4]]],["nhom","translate(160 40) scale(1.3)",[["d","M50 16V30","none","#232a54",4],["tron",50,12,9,"#e5484d"],["o",22,28,56,42,"#bcd3ea",8],["tron",38,48,6,"#232a54"],["tron",62,48,6,"#232a54"],["d","M40 60H60","none","#232a54",4],["o",16,74,68,50,"#2f7fe0",8],["o",24,128,20,28,"#4db85f",4],["o",56,128,20,28,"#4db85f",4]]],["d","M316 30V290","none","#c9b79a",4],["o",372,22,176,88,"#c98647",8],["o",372,112,176,88,"#c98647",8],["o",372,202,176,88,"#c98647",8],["chu",460,86,1,54],["chu",460,176,2,54],["chu",460,266,3,54]],
       chon: [{"so":3}, {"so":2}, {"so":1}], dung: 2,
       goiY: "Find where the two robots are different.", goiYVi: "Bạn tìm xem hai rô-bốt khác nhau ở đâu nhé.",
@@ -113,7 +113,7 @@ export default {
     },
     {
       dang: "y-cua-ban", chuDe: "căn phòng lộn ngược", tuDo: true,
-      en: "Your room is upside down! What do you do?", vi: "Phòng của bạn bị lộn ngược! Bạn sẽ làm gì?",
+      en: "Your room is upside down! What is on the ceiling?", vi: "Phòng của bạn bị lộn ngược! Bạn thấy gì trên trần nhà?",
       hinh: ["tranh",440,260,"#ffe7c2",["nhom","translate(440 150) rotate(180)",[["bed",20,4,150],["chair",250,20,130]]],["lamp",170,138,110]],
       chon: [{"anh":"kho/kite.webp","en":"kite","ket":{"en":"You fly a kite down, not up!","vi":"Bạn thả diều xuống đất chứ không phải lên trời!"}}, {"anh":"kho/bat.webp","en":"bat","ket":{"en":"You sleep like a bat! Good night!","vi":"Bạn ngủ treo ngược như dơi! Ngủ ngon nhé!"}}, {"anh":"kho/pho.webp","en":"noodles","ket":{"en":"Your noodles float! Catch them!","vi":"Bát phở bay lơ lửng! Bắt lấy nào!"}}], dung: 0,
       goiY: "Every idea is good!", goiYVi: "Câu này bạn nghĩ sao cũng được nhé.",

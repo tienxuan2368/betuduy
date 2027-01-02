@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "nhan-hinh", chuDe: "bếp của mẹ",
-      en: "Look inside the okra! What shape is the slice?", vi: "Nhìn bên trong quả đậu bắp này! Nó có hình gì?",
+      en: "Look inside the okra! What shape is the slice?", vi: "Nhìn lát đậu bắp cắt ngang này! Lát cắt có hình gì?",
       hinh: ["mot", "kho/okra"],
       chon: [{ ve: ["hinh", "tron"], en: "circle" }, { ve: ["hinh", "sao"], en: "star" }, { ve: ["hinh", "vuong"], en: "square" }], dung: 1,
       goiY: "Look around the edge.", goiYVi: "Bạn nhìn quanh mép lát cắt nhé.",
@@ -85,7 +85,7 @@ export default {
     },
     {
       dang: "noi-quy-luat", chuDe: "chong chóng", lamThay: true,
-      en: "Oops! Firefly picked blue. Which one should come next?", vi: "Đóm cắm nhầm chong chóng xanh rồi! Đúng ra phải là cái nào?",
+      en: "Oops! Firefly picked blue. Which color should it be?", vi: "Đóm cắm nhầm chong chóng xanh rồi! Đúng ra phải là cái nào?",
       hinh: ["day-vat", "chongchong", ["do", "vang", "do", "vang"], "xanh"],
       chon: [{ ve: ["chongchong", "xanh"], en: "blue" }, { ve: ["chongchong", "vang"], en: "yellow" }, { ve: ["chongchong", "do"], en: "red" }], dung: 2,
       goiY: "Red, yellow, red, yellow. And then?", goiYVi: "Đỏ, vàng, đỏ, vàng. Rồi tới màu gì?",
@@ -112,7 +112,7 @@ export default {
     },
     {
       dang: "y-cua-ban", chuDe: "trang trí cây đào", tuDo: true,
-      en: "Let's dress up our peach tree! What goes on it?", vi: "Mình cùng trang trí cây đào nhé! Bạn muốn treo gì lên cây?",
+      en: "Let's dress up our peach tree! What will you hang?", vi: "Mình cùng trang trí cây đào nhé! Bạn muốn treo gì lên cây?",
       hinh: ["xep", 360, 270, "", ["$chau", 56, 6, 258, "peach-tree", "xanh"]],
       chon: [
         { ve: ["lixi", "star"], en: "red envelope", ket: { en: "Happy wishes for everyone!", vi: "Lời chúc vui vẻ cho cả nhà!" } },

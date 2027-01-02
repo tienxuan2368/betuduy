@@ -22,10 +22,10 @@ export default {
     },
     {
       dang: "nhan-dien", chuDe: "câu đố đồ vật",
-      en: "It has two hands, but no fingers! What is it?", vi: "Có hai tay mà chẳng có ngón nào! Là cái gì?",
+      en: "It has two hands, but no fingers! What is it?", vi: "Nó có hai “hand”, tức là bàn tay, mà chẳng có ngón nào! Là cái gì?",
       chon: [v("gloves", "gloves"), v("hand", "hand"), v("chair", "chair"), v("clock", "clock")], dung: 3,
       goiY: "Its hands go round and round all day!", goiYVi: "Hai cái tay của nó cứ quay tròn suốt ngày.",
-      giai: "A clock has a short hand and a long hand!", giaiVi: "Trong tiếng Anh, kim đồng hồ được gọi là “hand”, tức là bàn tay. Bàn tay thật thì có năm ngón, găng tay cũng có chỗ cho từng ngón, còn cái ghế có chân chứ không có tay.",
+      giai: "A clock has a short hand and a long hand!", giaiVi: "Trong tiếng Anh, kim đồng hồ được gọi là “hand”, tức là bàn tay. Bàn tay thật thì có năm ngón, găng tay cũng có chỗ cho từng ngón, còn cái ghế thì không có “hand” nào cả.",
       kyNang: "Hiểu một từ tiếng Anh có nhiều nghĩa", neuSai: "Chỉ vào đồng hồ treo tường, cho con tìm “hand” ngắn chỉ giờ và “hand” dài chỉ phút.",
     },
     {
@@ -39,15 +39,15 @@ export default {
     },
     {
       dang: "nhan-dien", chuDe: "công trình nổi tiếng",
-      en: "Which famous building leans, but never falls?", vi: "Công trình nổi tiếng nào nghiêng mà chẳng bao giờ đổ?",
+      en: "Which famous building leans to one side?", vi: "Công trình nổi tiếng nào nghiêng hẳn sang một bên?",
       chon: [v("leaning-tower", "the Leaning Tower of Pisa"), v("big-ben", "Big Ben"), v("one-pillar-pagoda", "the One Pillar Pagoda"), v("eiffel-tower", "the Eiffel Tower")], dung: 0,
       goiY: "Hold a pencil straight up. Compare each building!", goiYVi: "Dựng thẳng một chiếc bút chì rồi so với từng công trình.",
-      giai: "It is the Leaning Tower of Pisa, in Italy!", giaiVi: "Tháp nghiêng Pisa ở nước Ý nghiêng từ hồi mới xây vì nền đất mềm. Tháp đồng hồ ở Anh, tháp sắt ở Pháp và chùa Một Cột ở Hà Nội đều đứng thẳng.",
+      giai: "It is the Leaning Tower of Pisa, in Italy!", giaiVi: "Tháp nghiêng Pisa ở nước Ý nghiêng từ hồi mới xây vì nền đất mềm. Ba công trình kia ở Anh, ở Pháp và ở Hà Nội, nhìn không thấy nghiêng.",
       kyNang: "Quan sát thẳng và nghiêng", neuSai: "Xếp một chồng cốc nhựa hơi nghiêng, cùng con xem nghiêng tới đâu thì đổ.",
     },
     {
       dang: "do-dai", chuDe: "ngồi trên bục",
-      en: "All the heads line up! Who is really the tallest?", vi: "Đầu các bạn cao bằng nhau! Thật ra bạn nào cao nhất?",
+      en: "All the heads line up! Who sits the tallest?", vi: "Đầu các bạn cao bằng nhau! Ngồi cùng trên sàn thì bạn nào cao nhất?",
       hinh: ["buc-cao", ["rabbit", 168, "xanh"], ["bear", 152, "vang"], ["panda", 186, "la"], ["dog", 136, "do"]],
       chon: [v("bear", "bear"), v("panda", "panda"), v("dog", "dog"), v("rabbit", "rabbit")], dung: 1,
       goiY: "Look at the boxes they sit on!", goiYVi: "Nhìn xuống xem mỗi bạn ngồi trên bục cao hay thấp.",
@@ -87,7 +87,7 @@ export default {
       chon: [{ ve: ["vach", 8], en: "eight marks" }, { ve: ["vach", 9], en: "nine marks" }, { ve: ["vach", 6], en: "six marks" }, { ve: ["vach", 10], en: "ten marks" }], dung: 0,
       goiY: "Count the birds first. One bundle is five!", goiYVi: "Đếm chim trước nhé. Một bó có vạch chéo là năm.",
       giai: "Eight birds! Five, six, seven, eight!", giaiVi: "Có 8 con chim mà Đóm mới vạch 7. Bốn vạch đứng và một vạch chéo là một bó 5. Thêm 3 vạch nữa là 8.",
-      kyNang: "Đọc số bằng bó năm vạch", neuSai: "Cùng con vạch đếm số xe đi qua cửa nhà, cứ năm vạch gạch chéo thành một bó.",
+      kyNang: "Đọc số bằng bó năm vạch", neuSai: "Cùng con vạch đếm số xe đi qua cửa nhà: bốn vạch đứng, vạch thứ năm gạch chéo thành một bó.",
     },
     {
       dang: "lan-duong", chuDe: "bốn hòn đảo nhiều cầu",
@@ -144,7 +144,7 @@ export default {
     },
     {
       dang: "chon-lenh", chuDe: "thắp đèn trong lâu đài",
-      en: "Robot must light all three lamps! Which arrows work?", vi: "Rô-bốt phải đi qua cả ba chiếc đèn! Dãy mũi tên nào đúng?",
+      en: "Robot must pass all three lamps! Which arrows work?", vi: "Rô-bốt phải đi qua cả ba chiếc đèn! Dãy mũi tên nào đúng?",
       hinh: ["ba-den"],
       chon: [{ ve: ["daylenh5", "len", "phai", "len", "phai", "phai"], en: "up, right, up, right, right" }, { ve: ["daylenh5", "phai", "phai", "len", "len", "phai"], en: "right, right, up, up, right" }, { ve: ["daylenh5", "phai", "len", "phai", "phai", "len"], en: "right, up, right, right, up" }, { ve: ["daylenh5", "phai", "len", "len", "phai", "phai"], en: "right, up, up, right, right" }], dung: 3,
       goiY: "Which way is the closest lamp? Go there first!", goiYVi: "Đèn gần rô-bốt nhất ở phía nào? Loại ngay dãy đi sai bước đầu.",
@@ -153,7 +153,7 @@ export default {
     },
     {
       dang: "cap-nhat", chuDe: "khách lên xuống xe buýt",
-      en: "Follow the bus! How many friends ride to the end?", vi: "Theo chân xe buýt! Cuối cùng còn mấy bạn trên xe?",
+      en: "Follow the bus! How many friends stay on after stop three?", vi: "Theo chân xe buýt! Sau bến thứ ba, còn mấy bạn trên xe?",
       hinh: ["xe-buyt"],
       chon: [{ so: 6 }, { so: 7 }, { so: 5 }, { so: 10 }], dung: 0,
       goiY: "Red means get off. Green means get on!", goiYVi: "Mũi tên đỏ là xuống xe, mũi tên xanh là lên xe. Tính từng bến một.",

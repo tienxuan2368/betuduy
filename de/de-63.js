@@ -27,7 +27,7 @@ export default {
       hinh: ["tranh",620,270,"#dff1ff",[["o",16,14,112,114,"#fff",6],["mushroom",30,28,84],["hourglass",142,22,96],["hourglass",234,22,96],["hourglass",326,22,96],["hourglass",418,22,96],["hourglass",510,22,96]],[["o",16,142,112,114,"#fff",6],["pineapple",30,156,84],["hourglass",142,150,96],["hourglass",234,150,96],["hourglass",326,150,96]]],
       chon: [{"ve":["minidai",["mushroom",14,20,60],["chu",102,61,"+2",30],["hourglass",128,20,58]],"en":"mushroom, two more"}, {"ve":["minidai",["pineapple",14,20,60],["chu",102,61,"+2",30],["hourglass",128,20,58]],"en":"pineapple, two more"}, {"ve":["minidai",["mushroom",14,20,60],["chu",102,61,"+5",30],["hourglass",128,20,58]],"en":"mushroom, five more"}, {"ve":["minidai",["pineapple",14,20,60],["chu",102,61,"+3",30],["hourglass",128,20,58]],"en":"pineapple, three more"}], dung: 0,
       goiY: "Match the timers one by one. What is left?", goiYVi: "Ghép từng đồng hồ cát với nhau, xem bên nào còn dư.",
-      giai: "Mushroom needs two more turns!", giaiVi: "Tranh nấm hết 5 đồng hồ cát, tranh dứa hết 3. Nấm lâu hơn 2 đồng hồ cát.",
+      giai: "Mushroom took two more turns!", giaiVi: "Tranh nấm hết 5 đồng hồ cát, tranh dứa hết 3. Nấm lâu hơn 2 đồng hồ cát.",
       kyNang: "So sánh hơn kém bao nhiêu", neuSai: "Dùng đồng hồ cát hoặc bài hát đo xem đánh răng hay mặc áo lâu hơn.",
     },
     {
@@ -49,16 +49,16 @@ export default {
     },
     {
       dang: "lop-chong", chuDe: "đan giỏ bằng dải giấy",
-      en: "Follow the blue strip! How many times does it go under?", vi: "Đi theo dải xanh! Nó chui xuống dưới mấy lần?",
+      en: "Follow the blue strip! How many times does it go under?", vi: "Đi theo dải xanh dương! Nó chui xuống dưới mấy lần?",
       hinh: ["tranh",620,230,"#fff6e2",["o",74,16,56,198,"#e5484d",4],["o",178,16,56,198,"#ffc93c",4],["o",282,16,56,198,"#8e6ad8",4],["o",386,16,56,198,"#f2902a",4],["o",490,16,56,198,"#4db85f",4],["o",24,88,572,54,"#2f7fe0",4],[["o",74,76,56,78,"#e5484d",0],["d","M74 70V160M130 70V160","none","#232a54",4.5],["d","M77 76H127M77 154H127","none","#e5484d",7]],[["o",282,76,56,78,"#8e6ad8",0],["d","M282 70V160M338 70V160","none","#232a54",4.5],["d","M285 76H335M285 154H335","none","#8e6ad8",7]],[["o",490,76,56,78,"#4db85f",0],["d","M490 70V160M546 70V160","none","#232a54",4.5],["d","M493 76H543M493 154H543","none","#4db85f",7]]],
       chon: [{"so":2}, {"so":3}, {"so":5}, {"so":4}], dung: 1,
       goiY: "Say it aloud: under, over, under…", goiYVi: "Vừa dò vừa nói: dưới, trên, dưới…",
-      giai: "Under red, purple, and green! Three times!", giaiVi: "Dải xanh chui dưới dải đỏ, dải tím và dải xanh lá, còn nằm trên dải vàng và dải cam. Vậy chui xuống 3 lần.",
+      giai: "Under red, purple, and green! Three times!", giaiVi: "Dải xanh dương chui dưới dải đỏ, dải tím và dải xanh lá, còn nằm trên dải vàng và dải cam. Vậy chui xuống 3 lần.",
       kyNang: "Nhìn lớp trên và lớp dưới", neuSai: "Cắt giấy màu đan nong mốt, vừa đan vừa nói trên, dưới.",
     },
     {
       dang: "nhan-qua", chuDe: "hai giọt nước thi chạy",
-      en: "Blue moves three boxes each turn, yellow one! Who wins, and when?", vi: "Mỗi lượt, giọt xanh đi ba ô, giọt vàng đi một ô! Ai tới cốc trước, sau mấy lượt?",
+      en: "Each turn: blue moves three, yellow moves one! Who wins, and when?", vi: "Mỗi lượt, giọt xanh đi ba ô, giọt vàng đi một ô! Ai tới cốc trước, sau mấy lượt?",
       hinh: ["tranh",720,250,"#eaf5dc",[["o",110,26,74,80,"#fff",4],["o",184,26,74,80,"#fff",4],["o",258,26,74,80,"#fff",4],["o",332,26,74,80,"#fff",4],["o",406,26,74,80,"#fff",4],["o",480,26,74,80,"#fff",4],["d","M60 24Q28 66 28 80 28 108 60 108T92 80Q92 66 60 24z","#2f7fe0"],["chu",60,94,3,32,"#fff"],["cup",482,31,70]],[["o",110,144,74,80,"#fff",4],["o",184,144,74,80,"#fff",4],["o",258,144,74,80,"#fff",4],["o",332,144,74,80,"#fff",4],["d","M60 142Q28 184 28 198 28 226 60 226T92 198Q92 184 60 142z","#ffc93c"],["chu",60,212,1,32,"#232a54"],["cup",334,149,70]]],
       chon: [{"ve":["minidai",["tron",52,50,27,"#ffc93c"],["chu",130,63,"4",40]],"en":"yellow, after four turns"}, {"ve":["minidai",["tron",34,50,22,"#2f7fe0"],["tron",82,50,22,"#ffc93c"],["chu",146,63,"2",40]],"en":"both, after two turns"}, {"ve":["minidai",["tron",52,50,27,"#2f7fe0"],["chu",130,63,"3",40]],"en":"blue, after three turns"}, {"ve":["minidai",["tron",52,50,27,"#2f7fe0"],["chu",130,63,"2",40]],"en":"blue, after two turns"}], dung: 3,
       goiY: "Jump blue by threes. How many jumps?", goiYVi: "Cho giọt xanh nhảy ba ô một. Nhảy mấy lần thì tới?",
@@ -76,11 +76,11 @@ export default {
     },
     {
       dang: "sua-dem", chuDe: "đếm ngón chân khủng long", lamThay: true,
-      en: "Four footprints! Firefly counts four toes. How many toes really?", vi: "Bốn dấu chân! Đóm đếm được bốn ngón. Thật ra có mấy ngón?",
+      en: "Four footprints! Firefly says four toe marks. How many really?", vi: "Bốn dấu chân! Đóm bảo có bốn dấu ngón. Thật ra có mấy dấu ngón chân?",
       hinh: ["tranh",540,250,"#f3d79b",["nhom","rotate(20 79 171)",[["nhom","translate(24 116) scale(1.1)",[["d","M50 78V20M50 78L16 36M50 78L84 36","none","#232a54",27],["tron",50,80,19,"#8a5a3b"],["d","M50 78V20M50 78L16 36M50 78L84 36","none","#8a5a3b",19]]]]],["nhom","rotate(20 201 69)",[["nhom","translate(146 14) scale(1.1)",[["d","M50 78V20M50 78L16 36M50 78L84 36","none","#232a54",27],["tron",50,80,19,"#8a5a3b"],["d","M50 78V20M50 78L16 36M50 78L84 36","none","#8a5a3b",19]]]]],["nhom","rotate(20 327 171)",[["nhom","translate(272 116) scale(1.1)",[["d","M50 78V20M50 78L16 36M50 78L84 36","none","#232a54",27],["tron",50,80,19,"#8a5a3b"],["d","M50 78V20M50 78L16 36M50 78L84 36","none","#8a5a3b",19]]]]],["nhom","rotate(20 453 69)",[["nhom","translate(398 14) scale(1.1)",[["d","M50 78V20M50 78L16 36M50 78L84 36","none","#232a54",27],["tron",50,80,19,"#8a5a3b"],["d","M50 78V20M50 78L16 36M50 78L84 36","none","#8a5a3b",19]]]]]],
       chon: [{"so":4}, {"so":7}, {"so":12}, {"so":16}], dung: 2,
       goiY: "How many toes are in one footprint?", goiYVi: "Mỗi dấu chân có mấy ngón?",
-      giai: "Three, six, nine, twelve toes!", giaiVi: "Mỗi dấu chân có 3 ngón. 4 dấu chân là 3, 6, 9, 12 ngón.",
+      giai: "Three, six, nine, twelve toe marks!", giaiVi: "Mỗi dấu chân có 3 dấu ngón. 4 dấu chân là 3, 6, 9, 12 dấu ngón.",
       kyNang: "Đếm theo nhóm ba", neuSai: "Đếm ngón tay cả nhà: mỗi bàn tay 5 ngón, hai người có bao nhiêu?",
     },
     {

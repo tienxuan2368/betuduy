@@ -50,7 +50,7 @@ export default {
     },
     {
       dang: "sua-quy-luat", chuDe: "hàng dấu chân to nhỏ", lamThay: true,
-      en: "Firefly made these footprints! Which box is wrong?", vi: "Đóm in hàng dấu chân này! Ô nào bị in sai?",
+      en: "The first three footprints keep repeating! Which box is wrong?", vi: "Ba dấu chân đầu cứ lặp lại! Ô nào Đóm in sai?",
       hinh: ["tranh",686,172,"#f6dfa8",["o",10,14,104,104,"#fff",12],["tron",62,66,40,"#c99a55"],["d","M31.1 47.5Q41.8 47.8 40.3 37.2Q32.3 39.2 31.1 47.5z","#fff1d6","#232a54",2],["d","M45.7 33.9Q54.5 39.9 58.9 30.1Q51.0 27.5 45.7 33.9z","#fff1d6","#232a54",2],["d","M65.1 30.1Q69.5 39.9 78.3 33.9Q73.0 27.5 65.1 30.1z","#fff1d6","#232a54",2],["d","M83.7 37.2Q82.2 47.8 92.9 47.5Q91.7 39.2 83.7 37.2z","#fff1d6","#232a54",2],["chu",62,158,1,34],["o",122,14,104,104,"#fff",12],["tron",174,74,20,"#c99a55"],["d","M158.6 64.7Q163.9 64.9 163.2 59.6Q159.1 60.6 158.6 64.7z","#fff1d6","#232a54",2],["d","M165.8 58.0Q170.3 60.9 172.4 56.1Q168.5 54.8 165.8 58.0z","#fff1d6","#232a54",2],["d","M175.6 56.1Q177.7 60.9 182.2 58.0Q179.5 54.8 175.6 56.1z","#fff1d6","#232a54",2],["d","M184.8 59.6Q184.1 64.9 189.4 64.7Q188.9 60.6 184.8 59.6z","#fff1d6","#232a54",2],["chu",174,158,2,34],["o",234,14,104,104,"#fff",12],["tron",286,74,20,"#c99a55"],["d","M270.6 64.7Q275.9 64.9 275.2 59.6Q271.1 60.6 270.6 64.7z","#fff1d6","#232a54",2],["d","M277.8 58.0Q282.3 60.9 284.4 56.1Q280.5 54.8 277.8 58.0z","#fff1d6","#232a54",2],["d","M287.6 56.1Q289.7 60.9 294.2 58.0Q291.5 54.8 287.6 56.1z","#fff1d6","#232a54",2],["d","M296.8 59.6Q296.1 64.9 301.4 64.7Q300.9 60.6 296.8 59.6z","#fff1d6","#232a54",2],["chu",286,158,3,34],["o",346,14,104,104,"#fff",12],["tron",398,66,40,"#c99a55"],["d","M367.1 47.5Q377.8 47.8 376.3 37.2Q368.3 39.2 367.1 47.5z","#fff1d6","#232a54",2],["d","M381.7 33.9Q390.5 39.9 394.9 30.1Q387.0 27.5 381.7 33.9z","#fff1d6","#232a54",2],["d","M401.1 30.1Q405.5 39.9 414.3 33.9Q409.0 27.5 401.1 30.1z","#fff1d6","#232a54",2],["d","M419.7 37.2Q418.2 47.8 428.9 47.5Q427.7 39.2 419.7 37.2z","#fff1d6","#232a54",2],["chu",398,158,4,34],["o",458,14,104,104,"#fff",12],["tron",510,66,40,"#c99a55"],["d","M479.1 47.5Q489.8 47.8 488.3 37.2Q480.3 39.2 479.1 47.5z","#fff1d6","#232a54",2],["d","M493.7 33.9Q502.5 39.9 506.9 30.1Q499.0 27.5 493.7 33.9z","#fff1d6","#232a54",2],["d","M513.1 30.1Q517.5 39.9 526.3 33.9Q521.0 27.5 513.1 30.1z","#fff1d6","#232a54",2],["d","M531.7 37.2Q530.2 47.8 540.9 47.5Q539.7 39.2 531.7 37.2z","#fff1d6","#232a54",2],["chu",510,158,5,34],["o",570,14,104,104,"#fff",12],["tron",622,74,20,"#c99a55"],["d","M606.6 64.7Q611.9 64.9 611.2 59.6Q607.1 60.6 606.6 64.7z","#fff1d6","#232a54",2],["d","M613.8 58.0Q618.3 60.9 620.4 56.1Q616.5 54.8 613.8 58.0z","#fff1d6","#232a54",2],["d","M623.6 56.1Q625.7 60.9 630.2 58.0Q627.5 54.8 623.6 56.1z","#fff1d6","#232a54",2],["d","M632.8 59.6Q632.1 64.9 637.4 64.7Q636.9 60.6 632.8 59.6z","#fff1d6","#232a54",2],["chu",622,158,6,34]],
       chon: [{"so":4}, {"so":5}, {"so":6}], dung: 1,
       goiY: "Look at the first three boxes.", goiYVi: "Bạn nhìn kĩ ba ô đầu tiên nhé.",
@@ -68,7 +68,7 @@ export default {
     },
     {
       dang: "them-du", chuDe: "bày ghế ăn cơm Tết",
-      en: "Each Tet table needs four chairs! How many more?", vi: "Mỗi bàn tiệc Tết cần bốn ghế! Còn thiếu mấy ghế?",
+      en: "Four chairs for each table! How many more in all?", vi: "Mỗi bàn tiệc Tết cần bốn ghế! Cả hai bàn còn thiếu mấy ghế?",
       hinh: ["tranh",560,240,"#fff0d2",["o",120,10,50,50,"#f2902a",12],["o",210,92,50,50,"#f2902a",12],["o",30,92,50,50,"#f2902a",12],["o",90,66,110,104,"#c98647",10],["o",390,10,50,50,"#f2902a",12],["o",390,176,50,50,"#f2902a",12],["o",360,66,110,104,"#c98647",10]],
       chon: [{"so":3}, {"so":5}, {"so":4}], dung: 0,
       goiY: "Check one table. Then the other.", goiYVi: "Bạn xem từng bàn một nhé.",
@@ -77,7 +77,7 @@ export default {
     },
     {
       dang: "bo-bot", chuDe: "lấy quả bóng trong ống",
-      en: "Get both red balls out! How many others come out first?", vi: "Lấy cả hai quả bóng đỏ ra nhé! Phải lấy mấy quả khác ra trước?",
+      en: "Get both red balls! How many others come out in all?", vi: "Lấy cả hai quả bóng đỏ ra nhé! Phải lấy ra tất cả mấy quả khác?",
       hinh: ["tranh",460,340,"#eaf5dc",["san",460,340,312,"#e0b27a"],["d","M50 40V306Q50 318 62 318H138Q150 318 150 306V40","#f4fbff","#232a54",6],["tron",100,110,37,"#ffc93c"],["tron",100,192,37,"#e5484d"],["tron",100,274,37,"#4db85f"],["mtt",190,120,190,40,"#f2902a",12],["d","M250 40V306Q250 318 262 318H338Q350 318 350 306V40","#f4fbff","#232a54",6],["tron",300,110,37,"#2f7fe0"],["tron",300,192,37,"#8e6ad8"],["tron",300,274,37,"#e5484d"],["mtt",390,120,390,40,"#f2902a",12]],
       chon: [{"so":4}, {"so":3}, {"so":2}], dung: 1,
       goiY: "The tubes are open at the top only.", goiYVi: "Hai ống chỉ hở ở phía trên thôi nhé.",
@@ -86,8 +86,8 @@ export default {
     },
     {
       dang: "doi-tieu-chi", chuDe: "ghép thẻ theo luật mới",
-      en: "Same number as the frogs! Same animal as the cats!", vi: "Số lượng giống thẻ Ếch! Con vật giống thẻ Mèo! Là thẻ nào?",
-      hinh: ["tranh",430,240,"#e6e3f7",["o",24,16,150,92,"#fff",14],["frog",61,42,38],["frog",99,42,38],["mtt",184,66,250,96,"#f2902a",11],["o",24,130,150,92,"#fff",14],["cat",42,156,38],["cat",80,156,38],["cat",118,156,38],["mtt",184,174,250,142,"#f2902a",11],["hoi",276,70,98]],
+      en: "Count the frogs! Which card shows that many cats?", vi: "Đếm số Ếch nhé! Thẻ nào có đúng bấy nhiêu bạn Mèo?",
+      hinh: ["tranh",430,240,"#e6e3f7",["o",24,16,150,92,"#fff",14],["frog",61,42,38],["frog",99,42,38],["mtt",184,66,250,96,"#f2902a",11],["o",24,130,150,92,"#fff",14],["cat",64,142,70],["mtt",184,174,250,142,"#f2902a",11],["hoi",276,70,98]],
       chon: [{"ve":["minidai",["o",25,18,140,64,"#fff",12],["cat",32,29,42],["cat",74,29,42],["cat",116,29,42]],"en":"3 cats"}, {"ve":["minidai",["o",25,18,140,64,"#fff",12],["frog",53,29,42],["frog",95,29,42]],"en":"2 frogs"}, {"ve":["minidai",["o",25,18,140,64,"#fff",12],["cat",53,29,42],["cat",95,29,42]],"en":"2 cats"}], dung: 2,
       goiY: "Two rules! Check them one by one.", goiYVi: "Có hai luật nhé! Bạn kiểm tra từng luật một.",
       giai: "Two cats! Both rules fit!", giaiVi: "Thẻ Ếch có hai bạn nên cần số hai. Thẻ kia toàn Mèo nên cần Mèo. Vậy là thẻ có hai bạn Mèo.",
@@ -95,7 +95,7 @@ export default {
     },
     {
       dang: "nang-nhe", chuDe: "ba chiếc hộp rơi xuống bùn",
-      en: "Three boxes, all one size! Which is the heaviest?", vi: "Ba chiếc hộp to bằng nhau rơi xuống bùn! Hộp nào nặng nhất?",
+      en: "Same size boxes, same soft mud! Which is the heaviest?", vi: "Ba hộp to bằng nhau, đặt nhẹ lên cùng một lớp bùn! Hộp nào nặng nhất?",
       hinh: ["tranh",560,270,"#dff1ff",["o",0,130,560,140,"#b98556",0],["d","M56 130V150H164V130z","#8a5a3b","#232a54",3],["o",66,62,88,88,"#4db8e8",6],["d","M110 62V150","none","#fff",8],["d","M226 130V216H334V130z","#8a5a3b","#232a54",3],["o",236,128,88,88,"#e5484d",6],["d","M280 128V216","none","#fff",8],["d","M396 130V180H504V130z","#8a5a3b","#232a54",3],["o",406,92,88,88,"#ffc93c",6],["d","M450 92V180","none","#fff",8]],
       chon: [{"ve":["mini",["o",13,13,74,74,"#ffc93c",6],["d","M50 13V87","none","#fff",8]],"en":"yellow box"}, {"ve":["mini",["o",13,13,74,74,"#e5484d",6],["d","M50 13V87","none","#fff",8]],"en":"red box"}, {"ve":["mini",["o",13,13,74,74,"#4db8e8",6],["d","M50 13V87","none","#fff",8]],"en":"blue box"}], dung: 1,
       goiY: "Look at how deep each box sank.", goiYVi: "Bạn nhìn xem mỗi hộp lún sâu tới đâu.",
@@ -105,7 +105,7 @@ export default {
     {
       dang: "chao-hoi", chuDe: "giẫm nhầm chân bạn", docChon: true,
       en: "Oops! You stepped on a friend's foot. What do you say?", vi: "Ôi! Bạn lỡ giẫm lên chân bạn mình. Bạn nói gì?",
-      hinh: ["tranh",436,240,"#fff6e2",["san",436,240,212,"#e5c796"],["sister-worried",176,6,222],["brother",78,6,222],["d","M222 190l-8-20M240 186v-22M258 190l8-20","none","#e5484d",7]],
+      hinh: ["tranh",436,240,"#fff6e2",["san",436,240,212,"#e5c796"],["sister-worried",176,6,222],["brother",98,10,222],["d","M238 190l-9-18M256 186v-20M274 190l9-18","none","#e5484d",7]],
       chon: [{"ve":["mini",["sister-worried",-4,6,88],["heart",52,8,44]],"en":"I am sorry! Are you OK?"}, {"ve":["mini",["apricot-tree",4,4,92]],"en":"Happy New Year!"}, {"ve":["mini",["hand",8,6,86]],"en":"See you tomorrow!"}], dung: 0,
       goiY: "Your friend's foot hurts.", goiYVi: "Chân bạn ấy đang đau đấy.",
       giai: "I am sorry! Are you OK?", giaiVi: "Lỡ làm bạn đau thì xin lỗi ngay, rồi hỏi xem bạn có sao không.",

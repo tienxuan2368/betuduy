@@ -14,7 +14,7 @@ export default {
   cau: [
     {
       dang: "dem-nhom", chuDe: "găng và giày phi hành gia",
-      en: "Two gloves and two boots each! How many for two astronauts?", vi: "Mỗi phi hành gia cần hai găng và hai ủng! Hai người cần tất cả mấy chiếc?",
+      en: "Two gloves and two boots each! How many things for two astronauts?", vi: "Mỗi phi hành gia cần hai găng và hai ủng! Hai người cần tất cả mấy chiếc, tính cả găng lẫn ủng?",
       hinh: ["tranh",560,250,"#26406f",["astronaut",40,10,230],["astronaut",290,10,230]],
       chon: [{"so":4}, {"so":6}, {"so":8}, {"so":10}], dung: 2,
       goiY: "How many for one astronaut first?", goiYVi: "Tính cho một người trước xem là mấy chiếc.",
@@ -23,7 +23,7 @@ export default {
     },
     {
       dang: "nhan-hinh", chuDe: "ly nước trong trạm vũ trụ",
-      en: "What does loose water do in space?", vi: "Trong trạm vũ trụ, nước đổ ra ngoài thì thế nào?",
+      en: "Water spills inside a space station! What does it do?", vi: "Trong trạm vũ trụ, nước đổ ra ngoài thì thế nào?",
       chon: [{"ve":["mini",["nhom","translate(4 34) scale(0.6)",[["d","M26 14L32 90H68L74 14z","#fff","#232a54",3],[],["d","M26 14L32 90H68L74 14z","none","#232a54",3]]],["nhom","translate(46 4) scale(0.52)",[["tron",50,50,36,"#7cc8ee"],["d","M34 38Q40 30 50 30","none","#fff",6]]]],"en":"water floats in a ball"}, {"ve":["mini",["nhom","translate(8 6) scale(0.86)",[["d","M26 14L32 90H68L74 14z","#fff","#232a54",3],["d","M28 40L32 90H68L72 40z","#7cc8ee","#232a54",0],["d","M26 14L32 90H68L74 14z","none","#232a54",3]]]],"en":"water stays in the glass"}, {"ve":["mini",["d","M14 20H56Q72 20 72 40V48","none","#8c98b0",14],["d","M72 52V80","none","#4fb4ea",9],["d","M44 84H96L90 96H50z","#fff","#232a54",3]],"en":"water runs out of a tap"}, {"ve":["mini",["cloud",14,0,72],["d","M30 66L24 86M50 66L44 86M70 66L64 86","none","#4fb4ea",7]],"en":"water drops fall from a cloud"}], dung: 0,
       goiY: "Look how astronauts move in there.", goiYVi: "Nhớ xem phi hành gia di chuyển trong đó thế nào.",
       giai: "Loose water floats like a little ball!", giaiVi: "Trong trạm vũ trụ mọi thứ trôi lơ lửng, nước co lại thành viên tròn. Ở Trái Đất thì nước chảy xuống dưới.",
@@ -50,7 +50,7 @@ export default {
     {
       dang: "do-bang-khoi", chuDe: "khay bánh chưng trên tàu",
       en: "Tet cakes fill the whole tray! How many cakes altogether?", vi: "Bánh chưng Tết xếp kín cả khay! Tất cả có mấy chiếc?",
-      hinh: ["tranh",480,370,"#fff0d2",["o",14,12,452,346,"#a8714f",16],["banh-chung",28,24,104],["banh-chung",134,24,104],["banh-chung",240,24,104],["banh-chung",346,24,104],["banh-chung",28,132,104],["banh-chung",28,240,104],["d","M138 134Q216 126 294 134T452 132Q444 200 452 238T450 346Q380 336 300 346T138 344Q146 290 138 238T138 134z","#ff9fb4","#232a54",5],["tron",180,186,11,"#fff"],["tron",256,186,11,"#fff"],["tron",332,186,11,"#fff"],["tron",408,186,11,"#fff"],["tron",180,286,11,"#fff"],["tron",256,286,11,"#fff"],["tron",332,286,11,"#fff"],["tron",408,286,11,"#fff"],["d","M206 150Q214 220 202 330M372 150Q364 230 376 330","none","#e67a94",5]],
+      hinh: ["tranh",480,370,"#fff0d2",["o",14,12,452,346,"#a8714f",16],["banh-chung",28,24,104],["banh-chung",134,24,104],["banh-chung",240,24,104],["banh-chung",346,24,104],["banh-chung",28,132,104],["banh-chung",28,240,104],["d","M138 134Q216 126 294 134T452 132Q444 200 452 238T450 346Q380 336 300 346T138 344Q146 290 138 238T138 134z","#ff9fb4","#232a54",5],["d","M206 150Q214 220 202 330M372 150Q364 230 376 330","none","#e67a94",5]],
       chon: [{"so":6}, {"so":7}, {"so":10}, {"so":12}], dung: 3,
       goiY: "How many in each row? How many rows?", goiYVi: "Mỗi hàng mấy chiếc? Có mấy hàng?",
       giai: "Four, eight, twelve!", giaiVi: "Hàng trên có 4 chiếc, cột trái cho biết có 3 hàng. Ba hàng, mỗi hàng 4 chiếc là 12.",
@@ -71,13 +71,13 @@ export default {
       hinh: ["tranh",650,440,"#26406f",["cat",30,30,100],["dog",190,30,100],["astronaut",342,18,116],["rabbit",510,30,100],["d","M80 84V130C80 250 560 190 560 336","none","#232a54",16],["d","M80 84V130C80 250 560 190 560 336","none","#fff",8],["d","M240 84V130C240 210 80 290 80 336","none","#232a54",16],["d","M240 84V130C240 210 80 290 80 336","none","#fff",8],["d","M400 62V130C400 330 240 170 240 336","none","#232a54",16],["d","M400 62V130C400 330 240 170 240 336","none","#fff",8],["d","M560 90V130C560 220 400 300 400 336","none","#232a54",16],["d","M560 90V130C560 220 400 300 400 336","none","#fff",8],[["o",32,328,96,106,"#e6d8fb",12],["grapes",46,350,68]],[["o",192,328,96,106,"#ffe3c2",12],["orange",206,350,68]],[["o",352,328,96,106,"#ffd6d6",12],["watermelon",366,350,68]],[["o",512,328,96,106,"#fff0b8",12],["mango",526,350,68]]],
       chon: [{"anh":"kho/grapes.webp","en":"grapes"}, {"anh":"kho/mango.webp","en":"mango"}, {"anh":"kho/orange.webp","en":"orange"}, {"anh":"kho/watermelon.webp","en":"watermelon"}], dung: 2,
       goiY: "Go slowly where the straws cross.", goiYVi: "Tới chỗ ống bắt chéo thì đi thật chậm.",
-      giai: "The astronaut drinks orange juice!", giaiVi: "Ống của phi hành gia vòng sang trái, bắt chéo các ống khác rồi tới hộp nước cam.",
+      giai: "The astronaut drinks orange juice!", giaiVi: "Ống của phi hành gia vòng sang trái, bắt chéo ống của Mèo rồi tới hộp nước cam.",
       kyNang: "Giữ đúng một đường giữa nhiều đường", neuSai: "Vẽ ba sợi dây rối, cùng con tìm đầu kia của từng sợi.",
     },
     {
       dang: "chuyen-quy-luat", chuDe: "nhẹ bỗng trên Mặt Trăng",
-      en: "On the Moon, six blocks feel like one! How do twelve feel?", vi: "Trên Mặt Trăng, sáu khối chỉ nặng như một khối! Vậy mười hai khối nặng như mấy?",
-      hinh: ["tranh",640,300,"#26406f",["earth",90,12,104],["moon",470,10,110],[["o",24,130,236,74,"#fff",12],["o",89,136,30,29,"#2f7fe0",4],["o",125,136,30,29,"#2f7fe0",4],["o",161,136,30,29,"#2f7fe0",4],["o",89,168,30,29,"#2f7fe0",4],["o",125,168,30,29,"#2f7fe0",4],["o",161,168,30,29,"#2f7fe0",4],["mtt",284,167,440,167,"#f2902a",11],["o",470,130,110,74,"#fff",12],["o",510,152,30,29,"#2f7fe0",4]],[["o",24,214,236,74,"#fff",12],["o",35,220,30,29,"#2f7fe0",4],["o",71,220,30,29,"#2f7fe0",4],["o",107,220,30,29,"#2f7fe0",4],["o",143,220,30,29,"#2f7fe0",4],["o",179,220,30,29,"#2f7fe0",4],["o",215,220,30,29,"#2f7fe0",4],["o",35,252,30,29,"#2f7fe0",4],["o",71,252,30,29,"#2f7fe0",4],["o",107,252,30,29,"#2f7fe0",4],["o",143,252,30,29,"#2f7fe0",4],["o",179,252,30,29,"#2f7fe0",4],["o",215,252,30,29,"#2f7fe0",4],["mtt",284,251,440,251,"#f2902a",11],["o",470,214,110,74,"#fff",12],["chu",525,268,"?",46]]],
+      en: "Six Moon blocks weigh like one Earth block! What about twelve?", vi: "Sáu khối ở Mặt Trăng chỉ nặng như một khối ở Trái Đất! Mười hai khối thì nặng như mấy khối?",
+      hinh: ["tranh",640,300,"#26406f",["moon",86,10,110],["earth",474,12,104],[["o",24,130,236,74,"#fff",12],["o",89,136,30,29,"#2f7fe0",4],["o",125,136,30,29,"#2f7fe0",4],["o",161,136,30,29,"#2f7fe0",4],["o",89,168,30,29,"#2f7fe0",4],["o",125,168,30,29,"#2f7fe0",4],["o",161,168,30,29,"#2f7fe0",4],["mtt",284,167,440,167,"#f2902a",11],["o",470,130,110,74,"#fff",12],["o",510,152,30,29,"#2f7fe0",4]],[["o",24,214,236,74,"#fff",12],["o",35,220,30,29,"#2f7fe0",4],["o",71,220,30,29,"#2f7fe0",4],["o",107,220,30,29,"#2f7fe0",4],["o",143,220,30,29,"#2f7fe0",4],["o",179,220,30,29,"#2f7fe0",4],["o",215,220,30,29,"#2f7fe0",4],["o",35,252,30,29,"#2f7fe0",4],["o",71,252,30,29,"#2f7fe0",4],["o",107,252,30,29,"#2f7fe0",4],["o",143,252,30,29,"#2f7fe0",4],["o",179,252,30,29,"#2f7fe0",4],["o",215,252,30,29,"#2f7fe0",4],["mtt",284,251,440,251,"#f2902a",11],["o",470,214,110,74,"#fff",12],["chu",525,268,"?",46]]],
       chon: [{"so":2}, {"so":7}, {"so":6}, {"so":1}], dung: 0,
       goiY: "How many sixes hide inside twelve?", goiYVi: "Trong mười hai có mấy lần sáu?",
       giai: "Two sixes make twelve! It feels like two!", giaiVi: "Trên Mặt Trăng mọi vật nhẹ đi, cứ 6 khối chỉ nặng như 1 khối. Mười hai là hai lần 6 nên nặng như 2 khối.",
@@ -94,7 +94,7 @@ export default {
     },
     {
       dang: "an-toan", chuDe: "trước khi xe chạy", docChon: true,
-      en: "Ready to go! Rocket or car, what comes first?", vi: "Trước khi tên lửa bay hay ô tô chạy, phải làm gì đầu tiên?",
+      en: "Ready to go! What do you do before you ride?", vi: "Trước khi tên lửa bay hay ô tô chạy, phải làm gì đầu tiên?",
       hinh: ["tranh",560,230,"#dff1ff",["rocket",50,14,200],["car",300,30,200]],
       chon: [{"anh":"kho/rice-bowl.webp","en":"Eat some rice."}, {"anh":"kho/seat-belt.webp","en":"Put on the seat belt."}, {"anh":"kho/guitar.webp","en":"Play a song."}, {"anh":"kho/camera.webp","en":"Take a photo."}], dung: 1,
       goiY: "What keeps you safe in the seat?", goiYVi: "Cái gì giữ bạn ngồi chắc trên ghế?",
@@ -129,7 +129,7 @@ export default {
     },
     {
       dang: "bac-cau", chuDe: "ai nhận huy hiệu nào",
-      en: "Bear has the egg badge! Fox refuses the banana. Owl gets what?", vi: "Mỗi bạn một huy hiệu! Gấu nhận hình trứng, Cáo không lấy hình chuối. Cú được hình gì?",
+      en: "One each! Bear has egg. Fox refuses banana. What does Owl get?", vi: "Mỗi bạn một huy hiệu! Gấu nhận hình trứng, Cáo không lấy hình chuối. Cú được hình gì?",
       hinh: ["tranh",576,320,"#fff6e2",["bear",24,14,140],["fox",210,14,140],["owl",396,14,140],["o",92,168,392,142,"#ffe9b8",70],[["tron",168,239,54,"#ffc93c"],["tron",168,239,44.279999999999994,"#fff"],["corn",135.6,206.6,64.8]],[["tron",288,239,54,"#ffc93c"],["tron",288,239,44.279999999999994,"#fff"],["egg",255.6,206.6,64.8]],[["tron",408,239,54,"#ffc93c"],["tron",408,239,44.279999999999994,"#fff"],["banana",375.6,206.6,64.8]]],
       chon: [{"ve":["mini",[["tron",50,50,44,"#ffc93c"],["tron",50,50,36.08,"#fff"],["banana",23.6,23.6,52.8]]],"en":"banana badge"}, {"ve":["mini",[["tron",50,50,44,"#ffc93c"],["tron",50,50,36.08,"#fff"],["egg",23.6,23.6,52.8]]],"en":"egg badge"}, {"ve":["mini",[["tron",50,50,44,"#ffc93c"],["tron",50,50,36.08,"#fff"],["corn",23.6,23.6,52.8]]],"en":"corn badge"}, {"ve":["mini",["d","M22 22L78 78M78 22L22 78","none","#c3cad8",12]],"en":"no badge"}], dung: 0,
       goiY: "One badge for each friend. What can Fox take?", goiYVi: "Mỗi bạn một huy hiệu. Cáo lấy được hình nào?",

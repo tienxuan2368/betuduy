@@ -17,7 +17,7 @@ export default {
       en: "One spoon for each bowl! Which table is ready?", vi: "Mỗi bát một cái thìa! Bàn nào đã dọn đủ?",
       chon: [{ ve: ["banbat",4,3], en: "four bowls, three spoons" },{ ve: ["banbat",3,2], en: "three bowls, two spoons" },{ ve: ["banbat",3,3], en: "three bowls, three spoons" }], dung: 2,
       goiY: "Give each bowl one spoon.", goiYVi: "Bạn ghép từng bát với một cái thìa nhé.",
-      giai: "Three bowls and three spoons!", giaiVi: "Bàn này 3 bát, 3 thìa, vừa đủ. Hai bàn kia còn một bát thiếu thìa.",
+      giai: "Three bowls and three spoons!", giaiVi: "Bàn này 3 bát, 3 thìa, vừa đủ. Mỗi bàn kia đều còn một bát thiếu thìa.",
       kyNang: "Ghép một với một", neuSai: "Nhờ con dọn bàn: mỗi bát một cái thìa.",
     },
     {
@@ -70,7 +70,7 @@ export default {
       en: "Which tap waters the yellow flower?", vi: "Vòi nước nào tưới cho chậu hoa vàng?",
       hinh: ["ba-day","ong",[["voi",1],["voi",2],["voi",3]],[2,0,1],[["chaucuc","vang"],["chaucuc","hong"],["chaucuc","trang"]],1],
       chon: [{ so: 1 },{ so: 2 },{ so: 3 }], dung: 1,
-      goiY: "Start at the yellow flower. Go back!", goiYVi: "Bạn bắt đầu từ chậu hoa vàng rồi đi ngược lên nhé.",
+      goiY: "Start at the yellow flower. Follow the pipe back!", goiYVi: "Bạn bắt đầu từ chậu hoa vàng rồi lần theo ống nước lên nhé.",
       giai: "Tap two! The flower says thank you.", giaiVi: "Lần ngược ống nước từ chậu hoa vàng thì tới vòi số 2.",
       kyNang: "Lần ngược từ đích về đầu", neuSai: "Đan chéo ba sợi ruy băng, cho con lần tìm hai đầu của mỗi sợi.",
     },
@@ -111,7 +111,7 @@ export default {
     },
     {
       dang: "y-cua-ban", chuDe: "máy bay Tết", tuDo: true,
-      en: "Tet is here! What will you paint on the plane?", vi: "Máy bay chở mọi người về ăn Tết! Bạn vẽ gì lên máy bay?",
+      en: "Tet is here! What will you paint on the plane?", vi: "Tết đến rồi! Bạn vẽ gì lên máy bay?",
       hinh: ["may-bay-ve"],
       chon: [{ anh: "kho/peach-blossom.webp", en: "peach flowers", ket: { en: "Spring is in the sky!", vi: "Mùa xuân bay trên trời rồi!" }},{ anh: "kho/round-lantern.webp", en: "red lantern", ket: { en: "The plane glows at night!", vi: "Máy bay sáng đỏ giữa trời đêm!" }},{ anh: "kho/banh-chung.webp", en: "Tet cake", ket: { en: "Yummy! Everyone smiles!", vi: "Ngon quá! Ai nhìn cũng cười!" }}], dung: 0,
       goiY: "Every idea is good!", goiYVi: "Câu này bạn nghĩ sao cũng được nhé.",

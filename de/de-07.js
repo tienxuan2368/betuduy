@@ -35,12 +35,12 @@ export default {
       hinh: ["xep", 720, 190, "", ["svg", '<path d="M6 176H714" stroke="#b07a4b" stroke-width="12" stroke-linecap="round"/>'], ["$chau", 4, 24, 146, "apricot-tree", "vang"], ["$chau", 146, 24, 146, "peach-tree", "xanh"], ["$chau", 288, 24, 146, "apricot-tree", "vang"], ["$chau", 430, 24, 146, "kumquat-tree", "do"], ["$chau", 572, 24, 146, "chrysanthemum", "nau"]],
       chon: [{ ve: ["chau", "kumquat-tree", "do"], en: "kumquat tree" }, { ve: ["chau", "peach-tree", "xanh"], en: "peach tree" }, { ve: ["chau", "chrysanthemum", "nau"], en: "chrysanthemums" }], dung: 1,
       goiY: "Find both yellow pots first.", goiYVi: "Bạn tìm đủ hai chậu vàng trước đã.",
-      giai: "The peach tree is between the yellow pots!", giaiVi: "Cây đào hoa hồng đứng giữa hai cây mai vàng.",
+      giai: "The peach tree is between the yellow pots!", giaiVi: "Cây đào nở hoa màu hồng đứng giữa hai chậu màu vàng.",
       kyNang: "Hiểu từ “between”, ở giữa", neuSai: "Đặt hai cái gối, nhờ con ngồi vào giữa rồi nói “between”.",
     },
     {
       dang: "lan-duong", chuDe: "ong lấy mật",
-      en: "Fly past the pink flower. Then take the low path!", vi: "Ong bay qua bông hoa hồng, rồi đi theo mũi tên ở dưới. Ong tới thùng nào?",
+      en: "Pink flower first, then the low path! Which box?", vi: "Ong bay qua bông hoa màu hồng, rồi đi theo mũi tên ở dưới. Ong tới thùng nào?",
       hinh: ["ong-giao-mat"], noi: ["kho/bee"],
       chon: [{ ve: ["co-the", "bee-box", 0], en: "bee box A" }, { ve: ["co-the", "bee-box", 1], en: "bee box B" }, { ve: ["co-the", "bee-box", 2], en: "bee box C" }], dung: 2,
       goiY: "Flower first. Then the low path.", goiYVi: "Bạn chọn đúng hoa trước, rồi mới chọn mũi tên.",
@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "giao-dieu-kien", chuDe: "ruộng lúa chín",
-      en: "Find two gold ones. Both must bend left!", vi: "Bạn tìm khóm lúa có hai bông vàng, cả hai cùng cúi sang trái nhé!",
+      en: "Exactly two gold ones, both bending left! Which bunch?", vi: "Khóm lúa nào có đúng hai bông vàng, cả hai cùng cúi sang trái?",
       chon: [{ ve: ["lua", "vt", "x", "vp"], en: "two gold, different ways" }, { ve: ["lua", "vt", "x", "vt"], en: "two gold, both left" }, { ve: ["lua", "vt", "vt", "vt"], en: "three gold, all left" }], dung: 1,
       goiY: "Count the gold ones. Then look where they bend.", goiYVi: "Bạn đếm bông vàng trước, rồi xem chúng cúi về phía nào.",
       giai: "Two gold ones, both bending left!", giaiVi: "Khóm A có một bông cúi sang phải. Khóm C có tới ba bông vàng.",
@@ -57,7 +57,7 @@ export default {
     },
     {
       dang: "chia-deu", chuDe: "thiệp Tết", loai: "chia-doi", can: 8,
-      en: "Share all eight Tet cards. Which way is fair?", vi: "Chia hết tám tấm thiệp Tết cho hai bạn. Cách nào công bằng?",
+      en: "Share eight Tet cards between two friends! Which is fair?", vi: "Chia hết tám tấm thiệp Tết cho hai bạn. Cách nào công bằng?",
       hinh: ["the-tet-hang", 8],
       chon: [{ ve: ["chiathiep", 4, 4], en: "four and four" }, { ve: ["chiathiep", 5, 3], en: "five and three" }, { ve: ["chiathiep", 3, 3], en: "three and three" }], dung: 0,
       goiY: "Use all eight. Both get the same.", goiYVi: "Phải dùng hết tám tấm, và hai bên bằng nhau.",
@@ -66,7 +66,7 @@ export default {
     },
     {
       dang: "chuyen-quy-luat", chuDe: "bể cá",
-      en: "Big, small, small. Which fish follow the same pattern?", vi: "Sỏi xếp to, nhỏ, nhỏ. Hàng cá nào cũng lặp giống như vậy?",
+      en: "Big, small, small! Which fish colors follow this pattern?", vi: "Sỏi xếp to, nhỏ, nhỏ. Màu của hàng cá nào cũng lặp giống như vậy?",
       hinh: ["day-soi", "TnnTnn"],
       chon: [{ ve: ["hangca", "vddvdd"], en: "yellow, red, red" }, { ve: ["hangca", "vddvvd"], en: "mixed" }, { ve: ["hangca", "vvdvvd"], en: "yellow, yellow, red" }], dung: 0,
       goiY: "One, then two the same. Again!", goiYVi: "Cứ một rồi hai cái giống nhau, rồi lặp lại.",
@@ -75,7 +75,7 @@ export default {
     },
     {
       dang: "do-bang-khoi", chuDe: "sửa xe đạp", lamThay: true,
-      en: "Firefly says eight blocks long. Oops! How long is the pump?", vi: "Đóm bảo cái bơm dài tám ô. Nhầm rồi! Thật ra bơm dài mấy ô?",
+      en: "Firefly says eight blocks! How long is the pump really?", vi: "Đóm bảo cái bơm dài tám ô. Nhầm rồi! Thật ra bơm dài mấy ô?",
       hinh: ["do-bom", 8, 2, 7],
       chon: [{ so: 8 }, { so: 7 }, { so: 6 }], dung: 2,
       goiY: "Look at both ends of the pump.", goiYVi: "Bạn nhìn hai vạch đỏ ở hai đầu cái bơm.",
@@ -84,7 +84,7 @@ export default {
     },
     {
       dang: "can-xem", chuDe: "tàu vũ trụ",
-      en: "One rocket is hiding. Open one door to know! Which door?", vi: "Một trong bốn tàu đang nấp. Mở cánh cửa nào thì chắc chắn biết đó là tàu nào?",
+      en: "One rocket is hiding! Which door shows which one?", vi: "Một trong bốn tàu đang nấp. Mở cánh cửa nào thì chắc chắn biết đó là tàu nào?",
       hinh: ["tau-bi-mat", [["do", 1, "vang"], ["do", 2, "tim"], ["xanh", 3, "vang"], ["xanh", 4, "tim"]]],
       chon: [{ ve: ["tamche", 0], en: "top door" }, { ve: ["tamche", 1], en: "middle door" }, { ve: ["tamche", 2], en: "bottom door" }], dung: 1,
       goiY: "What is different on every rocket?", goiYVi: "Chỗ nào thì cả bốn tàu đều khác nhau?",
@@ -93,7 +93,7 @@ export default {
     },
     {
       dang: "doi-cach", chuDe: "bóng nắng",
-      en: "Do not touch the toy! How can we circle its shadow?", vi: "Không được chạm vào đồ chơi! Làm sao để chiếc vòng nằm quanh cái bóng?",
+      en: "Leave the toy alone! How can the ring circle its shadow?", vi: "Không được chạm vào đồ chơi! Làm sao để chiếc vòng nằm quanh cái bóng?",
       hinh: ["bong-nang"],
       chon: [{ ve: ["vongbong", "bong"], en: "move the ring to the shadow" }, { ve: ["vongbong", "do"], en: "put the ring around the toy" }, { ve: ["vongbong", "doi"], en: "move the toy" }], dung: 0,
       goiY: "The toy stays. What else can move?", goiYVi: "Đồ chơi đứng yên. Còn cái gì dời được nhỉ?",
@@ -102,9 +102,9 @@ export default {
     },
     {
       dang: "chao-hoi", chuDe: "nhường bạn", docChon: true,
-      en: "Your friend really wants a turn. What can you say?", vi: "Bạn của mình cũng rất muốn chơi. Nói gì để nhường bạn?",
+      en: "Give your friend a turn! What do you say?", vi: "Bạn của mình cũng rất muốn chơi. Nói gì để nhường bạn?",
       chon: [{ anh: "kho/bear.webp", en: "Me first!" }, { anh: "kho/rabbit.webp", en: "You go first!" }, { anh: "kho/cat.webp", en: "That is mine!" }], dung: 1,
-      goiY: "Who goes first? Your friend!", goiYVi: "Ai được chơi trước? Là bạn của mình mà.",
+      goiY: "Your friend is waiting. Which words are kind?", goiYVi: "Bạn ấy đang chờ tới lượt. Câu nào nghe thật tử tế?",
       giai: "You go first! That is so kind!", giaiVi: "“You go first” nghĩa là bạn chơi trước đi. Nói vậy là nhường bạn.",
       kyNang: "Nói lời nhường bạn", neuSai: "Khi chơi cờ, ba mẹ nói “You go first” rồi lần sau để con nói.",
     },

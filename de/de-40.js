@@ -33,9 +33,9 @@ export default {
       dang: "khac-nhom", chuDe: "cất đồ vào tủ lạnh",
       en: "Home from the market! What goes in the fridge?", vi: "Đi chợ về rồi! Cái gì cất vào tủ lạnh?",
       hinh: ["tu-lanh"],
-      chon: [{"anh":"kho/milk.webp","en":"milk"}, {"anh":"kho/slippers.webp","en":"slippers"}, {"anh":"kho/soap.webp","en":"soap"}], dung: 0,
+      chon: [{"anh":"kho/milk.webp","en":"fresh milk"}, {"anh":"kho/slippers.webp","en":"slippers"}, {"anh":"kho/soap.webp","en":"soap"}], dung: 0,
       goiY: "What must stay cold?", goiYVi: "Món nào phải giữ lạnh nhỉ?",
-      giai: "Milk goes in the fridge!", giaiVi: "Sữa để ngoài dễ hỏng nên cất tủ lạnh cùng trứng và cà rốt.",
+      giai: "Fresh milk goes in the fridge!", giaiVi: "Sữa tươi để ngoài dễ hỏng nên cất tủ lạnh cùng trứng và cà rốt.",
       kyNang: "Xếp đồ đúng nhóm", neuSai: "Đi chợ về, nhờ con chia đồ nào cất tủ lạnh, đồ nào để tủ bếp.",
     },
     {
@@ -58,7 +58,7 @@ export default {
     },
     {
       dang: "doi-xung", chuDe: "chọn áo cân hai bên",
-      en: "Which shirt is the same on both sides?", vi: "Chiếc áo nào hai bên giống hệt nhau?",
+      en: "Left and right sides match! Which shirt is it?", vi: "Chiếc áo nào bên trái và bên phải giống hệt nhau?",
       chon: [{"ve":["aomay","tui","vang"],"en":"one pocket"}, {"ve":["aomay","deu","xanh"],"en":"two pockets"}, {"ve":["aomay","taydai","do"],"en":"one long sleeve"}], dung: 1,
       goiY: "Check the sleeves and the pockets.", goiYVi: "Bạn nhìn tay áo và túi áo nhé.",
       giai: "The blue shirt matches on both sides!", giaiVi: "Áo xanh hai bên đều có túi, tay áo dài bằng nhau. Áo vàng có một túi, áo đỏ có một tay dài.",
@@ -75,12 +75,12 @@ export default {
     },
     {
       dang: "dau-vet", chuDe: "lông rơi trên sân",
-      en: "Red, green and orange feathers! Who was here?", vi: "Lông đỏ, lông xanh, lông cam! Ai vừa ở đây?",
+      en: "Red, green and orange feathers! Who was here?", vi: "Lông đỏ, lông xanh lá, lông cam! Ai vừa ở đây?",
       hinh: ["long-vu"],
-      chon: [{"anh":"kho/chicken.webp","en":"chicken"}, {"anh":"kho/duck.webp","en":"duck"}, {"anh":"kho/rooster.webp","en":"rooster"}], dung: 2,
+      chon: [{"anh":"kho/chicken.webp","en":"hen"}, {"anh":"kho/duck.webp","en":"duckling"}, {"anh":"kho/rooster.webp","en":"rooster"}], dung: 2,
       goiY: "Look for the same colors.", goiYVi: "Bạn tìm ai có đủ các màu ấy nhé.",
-      giai: "Rooster lost his feathers!", giaiVi: "Gà trống có lông đỏ, xanh và cam. Gà mái lông trắng, vịt con lông vàng.",
-      kyNang: "Nhìn dấu vết đoán con vật", neuSai: "Đi dạo nhặt lá, lông chim, đoán xem chúng rơi từ đâu.",
+      giai: "Rooster lost his feathers!", giaiVi: "Gà trống có lông đỏ, xanh lá và cam. Gà mái lông trắng, vịt con lông vàng.",
+      kyNang: "Nhìn dấu vết đoán con vật", neuSai: "Đi dạo, cùng con nhìn lá rụng, lông chim rơi, đoán xem chúng từ đâu tới.",
     },
     {
       dang: "dem", chuDe: "những cái tai",
@@ -88,7 +88,7 @@ export default {
       hinh: ["tranh",590,200,"#eaf5dc",["panda",16,14,176],["fish",214,24,160],["fox",404,14,176]],
       chon: [{"so":3}, {"so":4}, {"so":5}], dung: 1,
       goiY: "Does every friend show two ears?", goiYVi: "Có phải bạn nào cũng lộ ra hai cái tai không?",
-      giai: "Four ears! You looked so well!", giaiVi: "Gấu trúc 2 tai, Cáo 2 tai, cộng lại là 4. Tai của Cá nằm bên trong nên mình không nhìn thấy.",
+      giai: "Four ears! What sharp eyes you have!", giaiVi: "Gấu trúc 2 tai, Cáo 2 tai, cộng lại là 4. Tai của Cá nằm bên trong nên mình không nhìn thấy.",
       kyNang: "Nhìn kỹ rồi mới đếm", neuSai: "Đếm mắt, tai, tay của cả nhà theo từng cặp.",
     },
     {

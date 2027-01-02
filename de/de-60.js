@@ -23,7 +23,7 @@ export default {
     },
     {
       dang: "nhan-dien", chuDe: "câu đố trái cây",
-      en: "Green crown, sweet and spiky! Who am I?", vi: "Đội vương miện xanh, ngọt mà gai góc! Tôi là ai?",
+      en: "Green crown, spiky yellow skin! Who am I?", vi: "Đội vương miện xanh, ngọt mà gai góc! Tôi là ai?",
       chon: [{"anh":"kho/dragon-fruit.webp","en":"dragon fruit"}, {"anh":"kho/strawberry.webp","en":"strawberry"}, {"anh":"kho/pineapple.webp","en":"pineapple"}], dung: 2,
       goiY: "It needs both the crown and the spikes.", goiYVi: "Phải có cả vương miện lẫn gai nhé.",
       giai: "It is a pineapple!", giaiVi: "Dứa vừa có chùm lá xanh trên đỉnh vừa có vỏ gai. Thanh long có tai lá mềm chứ không có gai, dâu tây có lá mà vỏ mềm.",
@@ -40,7 +40,7 @@ export default {
     },
     {
       dang: "chia-deu", chuDe: "cắt bánh pizza",
-      en: "Cut across the middle, then up and down! How many pieces?", vi: "Cắt ngang qua giữa, rồi cắt dọc! Được mấy miếng?",
+      en: "Cut across, then cut down through both halves! How many pieces?", vi: "Cắt ngang qua giữa, rồi cắt dọc qua cả hai nửa! Được mấy miếng?",
       hinh: ["tranh",616,250,"#eaf5dc",["tron",130,125,104,"#d9913f"],["tron",130,125,89.44,"#ffd45e"],["tron",130,66.75999999999999,15.6,"#e5484d"],["tron",184.07999999999998,100.03999999999999,15.6,"#e5484d"],["tron",177.84,160.36,15.6,"#e5484d"],["tron",123.76,185.32,15.6,"#e5484d"],["tron",75.92,152.04,15.6,"#e5484d"],["tron",80.08,93.8,15.6,"#e5484d"],["o",300,30,130,190,"#fff",16],["d","M316 125H414","none","#e5484d",9],["o",460,30,130,190,"#fff",16],["d","M525 48V202","none","#e5484d",9],["chu",365,70,1,34],["chu",490,70,2,34]],
       chon: [{"so":2}, {"so":3}, {"so":4}], dung: 2,
       goiY: "Draw both lines on your hand.", goiYVi: "Bạn vẽ thử hai đường lên lòng bàn tay.",
@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "sua-dem", chuDe: "công thức làm bánh", lamThay: true,
-      en: "Firefly forgot something in the recipe! What must he add?", vi: "Đóm quên một thứ trong công thức! Đóm phải thêm gì?",
+      en: "Look at the recipe card! What does the tray still need?", vi: "Nhìn thẻ công thức nhé! Khay của Đóm còn thiếu gì?",
       hinh: ["tranh",704,290,"#fff0d2",["o",14,14,320,262,"#fff",16],["egg",40,22,78],["egg",132,22,78],["egg",224,22,78],["banana",40,106,76],["banana",132,106,76],["milk",40,190,76],["milk",132,190,76],["o",352,18,340,254,"#8a5a3b",30],["o",370,36,304,218,"#d9a06a",18],["milk",384,46,88],["egg",482,52,78],["milk",574,46,88],["egg",392,154,78],["banana",478,150,88],["egg",582,154,78]],
       chon: [{"anh":"kho/egg.webp","en":"egg"}, {"anh":"kho/banana.webp","en":"banana"}, {"anh":"kho/milk.webp","en":"milk"}], dung: 1,
       goiY: "Count each kind on the card, then on the tray.", goiYVi: "Đếm từng loại trên thẻ, rồi đếm trên khay.",
@@ -94,7 +94,7 @@ export default {
     },
     {
       dang: "xoay-hinh", chuDe: "mâm cơm Tết xoay",
-      en: "The Tet table turns one step! What stops in front of Bear?", vi: "Mâm Tết xoay một nấc theo mũi tên! Món nào tới trước mặt Gấu?",
+      en: "Turn the Tet tray one step! What stops at Bear?", vi: "Mâm Tết xoay một nấc theo mũi tên! Món nào tới trước mặt Gấu?",
       hinh: ["tranh",560,498,"#fff0d2",["tron",280,196,180,"#c98647"],["tron",280,196,160,"#e9b37a"],["banh-chung",234,44,92],["orange",348,150,92],["watermelon",234,262,92],["candy",118,150,92],["mt",424,52,462,290,-70,14],["mt",136,340,98,102,-70,14],["bear",216,366,128]],
       chon: [{"anh":"kho/orange.webp","en":"orange"}, {"anh":"kho/candy.webp","en":"candy"}, {"anh":"kho/watermelon.webp","en":"watermelon"}], dung: 0,
       goiY: "Follow the arrow with your finger.", goiYVi: "Lần ngón tay theo mũi tên nhé.",

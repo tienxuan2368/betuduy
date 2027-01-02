@@ -50,7 +50,7 @@ export default {
     },
     {
       dang: "them-du", chuDe: "mâm cam Tết",
-      en: "Make both trays equal! How many more oranges does this tray need?", vi: "Cho hai khay bằng nhau nhé! Khay này cần thêm mấy quả cam?",
+      en: "The two trays must match! How many oranges are missing?", vi: "Cho hai khay bằng nhau nhé! Khay ít hơn cần thêm mấy quả cam?",
       hinh: ["hai-khay-cam",7,4],
       chon: [{ so: 2 },{ so: 3 },{ so: 4 }], dung: 1,
       goiY: "Pair the oranges, one from each tray.", goiYVi: "Bạn ghép từng quả cam ở hai khay thành đôi nhé.",
@@ -91,7 +91,7 @@ export default {
       chon: [{ ve: ["chai","thap"], en: "up to the low hole" },{ ve: ["chai","cao"], en: "up to the high hole" },{ ve: ["chai","can"], en: "no water" }], dung: 0,
       goiY: "Which hole stops leaking first?", goiYVi: "Lỗ nào ngừng chảy trước nhỉ?",
       giai: "The water stops at the low hole!", giaiVi: "Nước tụt qua lỗ cao mà lỗ thấp vẫn đang chảy. Khi nước xuống ngang lỗ thấp thì mới dừng.",
-      kyNang: "Đoán điều sắp xảy ra", neuSai: "Chọc hai lỗ cao thấp trên chai nhựa, đổ nước vào trong chậu rồi cùng con xem nước dừng ở đâu.",
+      kyNang: "Đoán điều sắp xảy ra", neuSai: "Chọc hai lỗ cao thấp trên chai nhựa, đặt chai đứng trong chậu, rót đầy nước rồi cùng con xem nước dừng ở đâu.",
     },
     {
       dang: "lop-chong", chuDe: "đan giấy màu",

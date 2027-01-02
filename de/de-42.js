@@ -26,7 +26,7 @@ export default {
       en: "Ding dong! Who is closest to the door?", vi: "Kính coong! Ai ngồi gần cửa nhất?",
       hinh: ["tranh",700,230,"#fff6e2",["san",700,230,196,"#e5c796"],["panda",12,84,124],["dog",248,84,124],["cat",404,84,124],["door",500,6,208]],
       chon: [{"anh":"kho/panda.webp","en":"panda"}, {"anh":"kho/cat.webp","en":"cat"}, {"anh":"kho/dog.webp","en":"dog"}], dung: 1,
-      goiY: "Closest means the shortest way.", goiYVi: "“Closest” là gần nhất, đi ít bước nhất.",
+      goiY: "Look at the door. Who is right next to it?", goiYVi: "“Closest” là gần nhất. Bạn nhìn cái cửa xem ai ngồi sát bên.",
       giai: "Cat is closest to the door!", giaiVi: "Mèo ngồi sát cửa nhất. Gấu trúc ngồi xa cửa nhất.",
       kyNang: "Hiểu gần, xa", neuSai: "Hỏi con: trong phòng, ai đang ngồi gần con nhất?",
     },
@@ -68,10 +68,10 @@ export default {
     },
     {
       dang: "so-luong", chuDe: "ba bát cá",
-      en: "Three fish bowls! Which one has the fewest fish?", vi: "Ba bát cá! Bát nào có ít cá nhất?",
+      en: "Three fish bowls! Which one has the fewest fish?", vi: "Ba bát cá! Bát nào có ít con cá nhất?",
       chon: [{"ve":["batca",[[14,42],[40,36],[64,44],[26,64],[54,66]],24],"en":"five little fish"}, {"ve":["batca",[[14,36],[46,50]],36],"en":"two big fish"}, {"ve":["batca",[[14,40],[52,38],[18,64],[54,62]],30],"en":"four fish"}], dung: 1,
-      goiY: "Count each bowl. Do not look at size.", goiYVi: "Bạn đếm từng bát, đừng nhìn cá to hay nhỏ nhé.",
-      giai: "Two fish is the fewest!", giaiVi: "Bát này chỉ có 2 con cá, tuy cá to. Hai bát kia có 4 và 5 con cá nhỏ hơn.",
+      goiY: "Count the fish. Big or small, one is one!", goiYVi: "Bạn đếm số con trong từng bát, đừng nhìn cá to hay nhỏ nhé.",
+      giai: "Only two fish! That is the fewest!", giaiVi: "Bát này chỉ có 2 con cá, tuy cá to. Hai bát kia có 4 và 5 con cá nhỏ hơn.",
       kyNang: "So số lượng, không nhìn cỡ", neuSai: "Để 2 quả cam và 5 quả quất, hỏi con bên nào ít quả hơn.",
     },
     {
@@ -85,7 +85,7 @@ export default {
     },
     {
       dang: "noi-quy-luat", chuDe: "phơi đồ trên dây", lamThay: true,
-      en: "Oops! Firefly hung the slippers! What should go there?", vi: "Ôi, Đóm treo nhầm đôi dép! Đúng ra phải treo gì?",
+      en: "Oops! Firefly hung the slippers! What keeps the pattern going?", vi: "Ôi, Đóm treo nhầm đôi dép! Treo gì thì mới đúng quy luật?",
       hinh: ["day-phoi","scarf","gloves","gloves","scarf","gloves","slippers"],
       chon: [{"anh":"kho/scarf.webp","en":"scarf"}, {"anh":"kho/raincoat.webp","en":"raincoat"}, {"anh":"kho/gloves.webp","en":"gloves"}], dung: 2,
       goiY: "Say each thing aloud. What repeats?", goiYVi: "Bạn đọc tên từng món lên. Đoạn nào lặp lại nhỉ?",

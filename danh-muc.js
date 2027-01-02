@@ -59,7 +59,7 @@ export const DANH_MUC = [
   { ma: "de-56", ten: "The Snail's Castle", tenVi: "Lâu đài của Ốc Sên", tranh: "canh-oc-lau-dai.webp", toMo: "Ốc Sên cõng gì trên lưng thế?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-57", ten: "The Moon in the Well", tenVi: "Mặt trăng dưới giếng", tranh: "canh-gieng-trang.webp", toMo: "Dưới giếng có gì sáng thế?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-58", ten: "The Octopus Band", tenVi: "Ban nhạc Bạch Tuộc", tranh: "canh-bach-tuoc-nhac.webp", toMo: "Ai chơi được ba nhạc cụ một lúc?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
-  { ma: "de-59", ten: "The Hidden Chameleon", tenVi: "Tắc Kè trốn đâu rồi?", tranh: "canh-tac-ke.webp", toMo: "Ai đang trốn giữa đám lá xanh?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
+  { ma: "de-59", ten: "The Hidden Chameleon", tenVi: "Tắc Kè Hoa trốn đâu rồi?", tranh: "canh-tac-ke.webp", toMo: "Ai đang trốn giữa đám lá xanh?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-60", ten: "A Cake as Tall as a Tree", tenVi: "Chiếc bánh cao bằng cái cây", tranh: "canh-banh-cao.webp", toMo: "Ai đang trèo thang lên đỉnh bánh?", cap: 3, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 12 },
   { ma: "de-61", ten: "Why Are Flamingos Pink?", tenVi: "Vì sao hồng hạc màu hồng?", tranh: "canh-hong-hac.webp", toMo: "Hồng hạc đang tìm gì dưới nước?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },
   { ma: "de-62", ten: "The Ice Hotel", tenVi: "Khách sạn bằng băng", tranh: "canh-khach-san-bang.webp", toMo: "Cái giường này làm bằng gì thế?", cap: 4, ban: 1, nhom: "Đóm đi khắp nơi", soCau: 20 },

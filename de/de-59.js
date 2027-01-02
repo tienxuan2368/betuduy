@@ -1,6 +1,6 @@
 // ĐỀ 59. Đề trộn nhiều chủ đề (KHUNG mục 2c). Sau khi sửa chạy: node kiem-tra-de.mjs   (cách ghi: xem đầu file de-01.js)
 export default {
-  ma: "de-59", ten: "The Hidden Chameleon", tenVi: "Tắc Kè trốn đâu rồi?", muc: "co-ban", cap: 3, ban: 1, truyen: "tac-ke",
+  ma: "de-59", ten: "The Hidden Chameleon", tenVi: "Tắc Kè Hoa trốn đâu rồi?", muc: "co-ban", cap: 3, ban: 1, truyen: "tac-ke",
   tranh: "canh-tac-ke.webp",
   nhiemVu: { en: "Play hide and seek at home!", vi: "Hôm nay cả nhà chơi trốn tìm nhé." },
   chaoVi: "Suỵt! Có bạn trốn giỏi lắm, đứng ngay trước mặt mà không ai thấy. Mình tìm nhé!",
@@ -58,11 +58,11 @@ export default {
     },
     {
       dang: "sua-nhom", chuDe: "đồ nóng và đồ lạnh", lamThay: true,
-      en: "Firefly made two groups! Which one must move?", vi: "Đóm xếp thành hai nhóm! Vật nào phải đổi nhóm?",
+      en: "Firefly made two groups! What is in the wrong group?", vi: "Đóm xếp thành hai nhóm! Vật nào đứng nhầm nhóm?",
       hinh: ["tranh",700,260,"#fff",["o",8,10,336,240,"#ffd9d6",24],["o",356,10,336,240,"#cfe6ff",24],["sun",24,26,100],["pho",200,30,110],["ice-cream-3",112,130,110],["igloo",372,26,110],["snowman-plain",552,22,118],["snow-hill",464,130,108]],
       chon: [{"anh":"kho/pho.webp","en":"noodle soup"}, {"anh":"kho/ice-cream-3.webp","en":"ice cream"}, {"anh":"kho/igloo.webp","en":"igloo"}], dung: 1,
       goiY: "Which things are cold? Which are warm?", goiYVi: "Bạn thử nghĩ tới nóng và lạnh xem.",
-      giai: "Ice cream is cold! It goes to blue!", giaiVi: "Nhóm đỏ là thứ nóng: mặt trời, bát phở. Nhóm xanh là thứ lạnh: nhà băng, người tuyết, đồi tuyết. Kem lạnh nên phải sang nhóm xanh.",
+      giai: "Ice cream is cold! It belongs with the blue group!", giaiVi: "Nhóm đỏ là thứ nóng: mặt trời, bát phở. Nhóm xanh là thứ lạnh: nhà tuyết, người tuyết, đồi tuyết. Kem lạnh nên phải sang nhóm xanh.",
       kyNang: "Tự tìm ra luật của nhóm", neuSai: "Chia đồ bếp thành hai nhóm theo luật bí mật, để con đoán luật.",
     },
     {
@@ -80,15 +80,15 @@ export default {
       hinh: ["tranh",520,250,"#f2d9a8",["nhom","translate(40 150) scale(1.5)",[["d","M4 30Q2 12 22 14 34 20 46 14 66 12 64 32 44 44 34 36 22 42 4 30z","#d9a04f","#232a54",3],["d","M14 24l6 4M28 24l6 4M44 22l6 4","none","#a8714f",3]]],["nhom","translate(210 180) scale(1.3)",[["d","M4 30Q2 12 22 14 34 20 46 14 66 12 64 32 44 44 34 36 22 42 4 30z","#d9a04f","#232a54",3],["d","M14 24l6 4M28 24l6 4M44 22l6 4","none","#a8714f",3]]],["nhom","translate(390 160) scale(1.3)",[["d","M4 30Q2 12 22 14 34 20 46 14 66 12 64 32 44 44 34 36 22 42 4 30z","#d9a04f","#232a54",3],["d","M14 24l6 4M28 24l6 4M44 22l6 4","none","#a8714f",3]]],["nhom","translate(110 24) scale(1.2)",[["d","M50 96Q40 60 20 54 6 30 30 6 62 0 72 34 74 56 54 70z","#e5484d","#232a54",3],["d","M50 96Q46 50 34 18","none","#232a54",4]]],["nhom","translate(290 30) scale(1.2)",[["d","M50 96Q40 60 20 54 6 30 30 6 62 0 72 34 74 56 54 70z","#2f7fe0","#232a54",3],["d","M50 96Q46 50 34 18","none","#232a54",4]]]],
       chon: [{"anh":"kho/parrot.webp","en":"parrot"}, {"anh":"kho/flamingo.webp","en":"flamingo"}, {"anh":"kho/peacock.webp","en":"peacock"}], dung: 0,
       goiY: "Check both colors.", goiYVi: "Kiểm đủ cả hai màu nhé.",
-      giai: "Parrot is red and blue!", giaiVi: "Vẹt có cả lông đỏ lẫn lông xanh. Hồng hạc chỉ có màu hồng, công có màu xanh mà không có lông đỏ.",
+      giai: "Parrot is red and blue!", giaiVi: "Trong ba bạn ở đây, chỉ Vẹt có cả lông đỏ lẫn lông xanh.",
       kyNang: "Ghép đủ các manh mối", neuSai: "Để lại vài dấu vết trong bếp, cho con đoán ai vừa ăn gì.",
     },
     {
       dang: "ghep-do", chuDe: "soi kiến trong đêm",
-      en: "See a tiny ant in the dark! Which two help?", vi: "Xem chú kiến tí hon trong bóng tối! Hai thứ nào giúp được?",
+      en: "It's dark, and the ant is tiny! Which two help?", vi: "Trời tối, kiến lại bé tí! Hai thứ nào giúp vừa thấy sáng vừa thấy kiến to ra?",
       hinh: ["tranh",460,210,"#1f2c55",["tron",230,105,80,"#2b3b6e"],["ant",213,92,34]],
       chon: [{"ve":["minidai",["flashlight",22,22,56],["magnifying-glass",112,22,56]],"en":"flashlight and magnifying glass"}, {"ve":["minidai",["magnifying-glass",22,22,56],["compass",112,22,56]],"en":"magnifying glass and compass"}, {"ve":["minidai",["flashlight",22,22,56],["ruler",112,22,56]],"en":"flashlight and ruler"}], dung: 0,
-      goiY: "You need light. You also need to see it bigger.", goiYVi: "Cần có ánh sáng, lại cần thấy kiến to hơn.",
+      goiY: "What makes light? What makes things look bigger?", goiYVi: "Cái gì soi sáng? Cái gì làm vật trông to hơn?",
       giai: "Light and a magnifying glass!", giaiVi: "Trời tối nên cần đèn pin soi sáng, kiến bé nên cần kính lúp cho to lên. Hai cặp kia chỉ giải quyết được một nửa.",
       kyNang: "Ghép hai đồ dùng giải quyết hai khó khăn", neuSai: "Tối nay tắt đèn, cùng con soi lá cây bằng đèn pin và kính lúp.",
     },
@@ -97,7 +97,7 @@ export default {
       en: "Blue days are watering days! Which one comes next?", vi: "Ngày có giọt nước là ngày tưới cây! Lần tới là ngày nào?",
       hinh: ["tranh",700,280,"#eaf5dc",[["o",14,20,86,114,"#cfe6ff",10],["chu",57,62,1,32],["d","M57 74Q78 102 74 112 57 132 40 112 36 102 57 74z","#2f7fe0","#232a54",3]],[["o",106,20,86,114,"#fff",10],["chu",149,62,2,32],[]],[["o",198,20,86,114,"#fff",10],["chu",241,62,3,32],[]],[["o",290,20,86,114,"#cfe6ff",10],["chu",333,62,4,32],["d","M333 74Q354 102 350 112 333 132 316 112 312 102 333 74z","#2f7fe0","#232a54",3]],[["o",382,20,86,114,"#fff",10],["chu",425,62,5,32],[]],[["o",474,20,86,114,"#fff",10],["chu",517,62,6,32],[]],[["o",14,146,86,114,"#cfe6ff",10],["chu",57,188,7,32],["d","M57 200Q78 228 74 238 57 258 40 238 36 228 57 200z","#2f7fe0","#232a54",3]],[["o",106,146,86,114,"#fff",10],["chu",149,188,8,32],[]],[["o",198,146,86,114,"#fff",10],["chu",241,188,9,32],[]],[["o",290,146,86,114,"#fff",10],["chu",333,188,10,32],[]],[["o",382,146,86,114,"#fff",10],["chu",425,188,11,32],[]],[["o",474,146,86,114,"#fff",10],["chu",517,188,12,32],[]],["watering-can",574,80,118]],
       chon: [{"so":8}, {"so":9}, {"so":10}], dung: 2,
-      goiY: "How many days between two blue days?", goiYVi: "Hai ngày có giọt nước cách nhau mấy ngày?",
+      goiY: "Hop from day one to day four. How many hops?", goiYVi: "Từ ngày 1 nhảy tới ngày 4 là mấy bước?",
       giai: "One, four, seven, ten!", giaiVi: "Tưới ngày 1, 4, 7, mỗi lần cách 3 ngày. 7 thêm 3 là ngày 10.",
       kyNang: "Đếm cách đều trên lịch", neuSai: "Đánh dấu lịch tưới cây ở nhà, cho con tìm ngày kế tiếp.",
     },
@@ -112,7 +112,7 @@ export default {
     },
     {
       dang: "y-cua-ban", chuDe: "đổi màu như tắc kè", tuDo: true,
-      en: "Imagine! You change color like Chameleon. Where will you hide?", vi: "Bạn đổi được màu như Tắc Kè! Bạn sẽ trốn ở đâu?",
+      en: "Imagine! You change color like Chameleon. Where will you hide?", vi: "Bạn đổi được màu như Tắc Kè Hoa! Bạn sẽ trốn ở đâu?",
       hinh: ["tranh",432,250,"#eaf5dc",["san",432,250,196,"#8fcf74"],["chameleon",90,8,236]],
       chon: [{"anh":"kho/rainbow.webp","en":"in a rainbow","ket":{"en":"Seven colors at once! Nobody can see you!","vi":"Bảy màu một lúc, chẳng ai thấy bạn!"}}, {"anh":"kho/sunflower.webp","en":"on a sunflower","ket":{"en":"Bright yellow! Bee says hello!","vi":"Vàng rực luôn! Ong bay tới chào bạn!"}}, {"anh":"kho/starry-blanket.webp","en":"under a starry blanket","ket":{"en":"You look like the night sky!","vi":"Bạn giống hệt bầu trời đêm!"}}], dung: 0,
       goiY: "Every idea is good!", goiYVi: "Câu này bạn nghĩ sao cũng được nhé.",

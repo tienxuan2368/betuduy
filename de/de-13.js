@@ -26,7 +26,7 @@ export default {
       en: "Firefly says we smell with our ears! What do we smell with?", vi: "Đóm bảo mình ngửi hoa bằng tai! Đúng ra mình ngửi bằng gì?",
       hinh: ["ngui-nham","peach-blossom"],
       chon: [{ anh: "kho/mouth.webp", en: "mouth" },{ anh: "kho/ear.webp", en: "ear" },{ anh: "kho/nose.webp", en: "nose" }], dung: 2,
-      goiY: "Smell something. What did you use?", goiYVi: "Bạn thử hít một hơi xem, mình dùng gì nhỉ?",
+      goiY: "Smell something. What did you use?", goiYVi: "Bạn thử ngửi một món đồ xem, mình dùng gì để ngửi nhỉ?",
       giai: "We smell with our noses! Thank you, my friend!", giaiVi: "Mũi để ngửi, tai để nghe, miệng để ăn và nói. Cảm ơn bạn đã sửa giúp Đóm!",
       kyNang: "Biết giác quan dùng để làm gì", neuSai: "Bịt mắt con, cho ngửi cam, xà phòng rồi đoán tên.",
     },
@@ -41,7 +41,7 @@ export default {
     },
     {
       dang: "nhan-hinh", chuDe: "làm khung diều",
-      en: "Four sticks make a kite! Which one is it?", vi: "Bốn que tre ghép thành khung diều! Đó là chiếc nào?",
+      en: "One stick for each side! Which kite needs four sticks?", vi: "Mỗi que tre làm một cạnh khung diều. Khung nào dùng đúng bốn que?",
       hinh: ["que-tre",4],
       chon: [{ ve: ["khungdieu","thoi"], en: "four sides" },{ ve: ["khungdieu","tamgiac"], en: "three sides" },{ ve: ["khungdieu","ngugiac"], en: "five sides" }], dung: 0,
       goiY: "Count the sides of each kite.", goiYVi: "Bạn đếm số cạnh của từng khung diều nhé.",
@@ -71,7 +71,7 @@ export default {
       en: "Same height! Which tower has the fewest blocks?", vi: "Ba tháp cao bằng nhau! Tháp nào có ít khối nhất?",
       chon: [{ ve: ["thap",5], en: "five blocks" },{ ve: ["thap",3], en: "three blocks" },{ ve: ["thap",4], en: "four blocks" }], dung: 1,
       goiY: "Count the blocks in each tower.", goiYVi: "Bạn đếm số khối của từng tháp nhé.",
-      giai: "Only three big blocks!", giaiVi: "Ba tháp cao bằng nhau nhưng khối càng to thì càng cần ít. Tháp này chỉ có 3 khối.",
+      giai: "Only three big blocks!", giaiVi: "Ba tháp cao bằng nhau. Khối càng cao thì càng cần ít khối. Tháp này chỉ có 3 khối.",
       kyNang: "So ít nhất, không bị chiều cao đánh lừa", neuSai: "Xếp hai tháp cao bằng nhau, một tháp khối to, một tháp khối nhỏ, rồi cùng đếm.",
     },
     {

@@ -68,7 +68,7 @@ export default {
     },
     {
       dang: "bot",
-      en: "There are 7 cookies. Bear eats 2. How many are left?", vi: "Có 7 cái bánh quy. Gấu ăn vụng 2 cái. Còn lại mấy cái?",
+      en: "There are 7 cookies. Bear eats 2. How many are left?", vi: "Có 7 cái bánh quy. Gấu ăn 2 cái. Còn lại mấy cái?",
       hinh: ["an-banh", 7, 2, true],
       chon: [{ so: 2 }, { so: 7 }, { so: 5 }], dung: 2,
       goiY: "Count the cookies on the plate.", goiYVi: "Bạn đếm những cái bánh còn trên đĩa nhé.",
@@ -82,7 +82,7 @@ export default {
       chon: [{ ve: ["co-the", "round-lantern", 0], en: "lantern A" }, { ve: ["co-the", "star-lantern", 1], en: "lantern B" }, { ve: ["co-the", "star-lantern", 2], en: "lantern C" }], dung: 2,
       goiY: "Star, round, round. Say it again.", goiYVi: "Bạn đọc theo nhịp: sao, tròn, tròn. Đọc tới đâu thấy lạc nhịp?",
       giai: "Lantern C should be round!", giaiVi: "Cứ một đèn sao thì có hai đèn tròn. Chỗ C phải là đèn tròn, Đóm treo nhầm đèn sao.",
-      kyNang: "Tìm chỗ sai trong quy luật (chỉ số 46)", neuSai: "Xếp thìa, đũa, đũa, thìa, đũa, đũa rồi đổi một chiếc, nhờ con tìm chỗ sai.",
+      kyNang: "Tìm chỗ sai trong quy luật (chỉ số 46)", neuSai: "Xếp thìa, đũa, đũa ba lượt, giữ nguyên hai lượt đầu rồi đổi một chiếc ở lượt cuối, nhờ con tìm chỗ sai.",
     },
     {
       dang: "lan-duong",
@@ -95,7 +95,7 @@ export default {
     },
     {
       dang: "thu-tu",
-      en: "They bring gifts to Rabbit. Who is second in line?", vi: "Các bạn xếp hàng tặng quà Thỏ. Ai đứng thứ hai?",
+      en: "Start next to Rabbit. Who is second in line?", vi: "Các bạn xếp hàng tặng quà Thỏ. Đếm từ phía Thỏ, ai đứng thứ hai?",
       hinh: ["xep-hang", "duck", "frog", "cat", "turtle"],
       thu: 2, chon: [{ anh: "kho/frog.webp", en: "frog" }, { anh: "kho/cat.webp", en: "cat" }, { anh: "kho/duck.webp", en: "duck" }], dung: 0,
       goiY: "Duck is first.", goiYVi: "Vịt đứng sát Thỏ nên là thứ nhất. Vậy ai là thứ hai?",

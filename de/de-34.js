@@ -35,7 +35,7 @@ export default {
       chon: [v("scissors", "cut it"), v("envelope", "put it in an envelope"), v("soap", "wash it"), v("paintbrush", "paint it")], dung: 1,
       goiY: "The letter needs something to keep it safe!", goiYVi: "Lá thư cần một thứ bọc bên ngoài để không rơi mất.",
       giai: "Write it, put it in an envelope, then mail it!", giaiVi: "Viết thư xong thì cho vào phong bì, ghi địa chỉ, dán tem rồi mới bỏ vào hộp thư.",
-      kyNang: "Sắp xếp các bước của một việc", neuSai: "Cùng con viết một lá thư cho ông bà rồi tự tay con bỏ phong bì và dán tem.",
+      kyNang: "Sắp xếp các bước của một việc", neuSai: "Cùng con viết một lá thư cho ông bà rồi để con tự bỏ thư vào phong bì và dán tem.",
     },
     {
       dang: "nhan-dien", chuDe: "quốc kì hai màu",
@@ -47,7 +47,7 @@ export default {
     },
     {
       dang: "them-du", chuDe: "vỉ trứng mười hai ô",
-      en: "Put these two eggs in too! How many more fill it?", vi: "Xếp nốt hai quả này vào vỉ! Cần thêm mấy quả nữa mới đầy?",
+      en: "Put these two eggs in! How many more eggs fill the tray?", vi: "Xếp nốt hai quả này vào vỉ! Sau đó cần thêm mấy quả nữa mới đầy?",
       hinh: ["vi-trung12", 8, 2],
       chon: [{ so: 2 }, { so: 4 }, { so: 3 }, { so: 6 }], dung: 0,
       goiY: "Put the two eggs in first. Which spots stay empty?", goiYVi: "Xếp hai quả bên ngoài vào trước rồi đếm xem còn ô nào trống.",

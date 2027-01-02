@@ -31,11 +31,11 @@ export default {
     },
     {
       dang: "chuc-nang", chuDe: "đo nóng lạnh",
-      en: "Warm or cold outside? Which one can tell us?", vi: "Ngoài trời nóng hay lạnh? Vật nào cho mình biết?",
+      en: "Hot or cold outside? Which one can tell us?", vi: "Ngoài trời nóng hay lạnh? Vật nào cho mình biết?",
       hinh: ["tranh",460,240,"#dff1ff",["san",460,240,206,"#8fcf74"],["sun",14,14,116],["cloud",330,20,118],["chu",230,84,"?",76],["sister",166,90,128]],
       chon: [{"anh":"kho/hourglass.webp","en":"hourglass"}, {"anh":"kho/compass.webp","en":"compass"}, {"anh":"kho/thermometer.webp","en":"thermometer"}], dung: 2,
-      goiY: "One has a line that goes up and down.", goiYVi: "Có một vật có vạch chạy lên chạy xuống.",
-      giai: "A thermometer shows warm or cold!", giaiVi: "Nhiệt kế đo nóng lạnh: trời càng nóng, vạch càng lên cao. Đồng hồ cát đo thời gian, la bàn chỉ hướng.",
+      goiY: "Something red inside goes up and down.", goiYVi: "Có một vật, bên trong có cột đỏ dâng lên hạ xuống.",
+      giai: "A thermometer shows hot or cold!", giaiVi: "Nhiệt kế đo nóng lạnh: trời càng nóng, cột đỏ càng dâng cao. Đồng hồ cát đo thời gian, la bàn chỉ hướng.",
       kyNang: "Biết công dụng dụng cụ đo", neuSai: "Sáng mai cùng con xem nhiệt độ rồi chọn áo.",
     },
     {
@@ -58,7 +58,7 @@ export default {
     },
     {
       dang: "bu-thieu", chuDe: "hai giỏ bánh chưng",
-      en: "Ten Tet cakes! Both baskets hold the same. How many in one?", vi: "Mười chiếc bánh chưng! Hai giỏ đựng bằng nhau. Một giỏ có mấy chiếc?",
+      en: "Ten cakes! The rest hide in two equal baskets. How many each?", vi: "Có tất cả mười chiếc bánh chưng! Số còn lại chia đều trong hai giỏ. Một giỏ có mấy chiếc?",
       hinh: ["tranh",640,260,"#fff0d2",["san",640,260,222,"#d9a06a"],["banh-chung",14,26,92],["banh-chung",106,26,92],["banh-chung",14,120,92],["banh-chung",106,120,92],["nhom","translate(226 50) scale(1.75)",[["d","M14 46Q16 92 24 94H76Q84 92 86 46z","#d9a04f","#232a54",3],["d","M17 62H83M20 78H80M34 50L38 92M50 50V92M66 50L62 92","none","#a8714f",3],["d","M6 46Q10 22 50 20T94 46z","#e5484d","#232a54",3],["tron",50,19,6,"#ffc93c"]]],["nhom","translate(430 50) scale(1.75)",[["d","M14 46Q16 92 24 94H76Q84 92 86 46z","#d9a04f","#232a54",3],["d","M17 62H83M20 78H80M34 50L38 92M50 50V92M66 50L62 92","none","#a8714f",3],["d","M6 46Q10 22 50 20T94 46z","#e5484d","#232a54",3],["tron",50,19,6,"#ffc93c"]]]],
       chon: [{"so":3}, {"so":6}, {"so":4}], dung: 0,
       goiY: "Count the cakes outside first.", goiYVi: "Đếm số bánh ở ngoài trước đã nhé.",
@@ -67,7 +67,7 @@ export default {
     },
     {
       dang: "day-tang", chuDe: "tháp bóng tam giác",
-      en: "Each triangle gets one more row! How many balls come next?", vi: "Mỗi tam giác thêm một hàng! Hình sau có mấy quả bóng?",
+      en: "Add one more row! How many balls in all?", vi: "Mỗi tam giác thêm một hàng! Hình sau có tất cả mấy quả bóng?",
       hinh: ["tranh",720,240,"#eef4fb",[[["tron",70,196,24,"#e5484d"]]],[[["tron",220,150,24,"#e5484d"]],[["tron",194,196,24,"#ffc93c"],["tron",246,196,24,"#ffc93c"]]],[[["tron",420,104,24,"#e5484d"]],[["tron",394,150,24,"#ffc93c"],["tron",446,150,24,"#ffc93c"]],[["tron",368,196,24,"#2f7fe0"],["tron",420,196,24,"#2f7fe0"],["tron",472,196,24,"#2f7fe0"]]],["hoi",570,84,120]],
       chon: [{"so":7}, {"so":9}, {"so":10}], dung: 2,
       goiY: "Look at the bottom rows. What changes?", goiYVi: "Nhìn hàng dưới cùng xem mỗi lần thay đổi thế nào.",
@@ -94,7 +94,7 @@ export default {
     },
     {
       dang: "nhin-tu-tren", chuDe: "lâu đài nhìn từ trên cao",
-      en: "Your balloon flies over this castle! What do you see below?", vi: "Khinh khí cầu chở bạn bay trên lâu đài này! Nhìn xuống bạn thấy gì?",
+      en: "Look straight down from your balloon! What shape is the castle?", vi: "Khinh khí cầu bay ngay trên lâu đài! Nhìn thẳng xuống bạn thấy gì?",
       hinh: ["tranh",470,360,"#dff1ff",["san",470,360,250,"#8fcf74"],["hot-air-balloon",10,6,130],["d","M70 212V288L232 352V276z","#f6d9a8","#232a54",3],["d","M394 212V288L232 352V276z","#d9b27c","#232a54",3],["d","M232 148L394 212 232 276 70 212z","#fff0d2","#232a54",3],["d","M128 311V268Q142 250 158 280V323z","#a8714f","#232a54",3],["d","M290 90V208A42 17 0 0 0 374 208V90z","#e9b98a","#232a54",3],["d","M280 92L332 8 384 92A52 18 0 0 1 280 92z","#e5484d","#232a54",3]],
       chon: [{"ve":["mini",["o",10,10,80,80,"#f6d9a8",4],["tron",72,28,17,"#e5484d"],["tron",72,28,2,"#232a54"]],"en":"square, circle in the corner"}, {"ve":["mini",["o",10,10,80,80,"#f6d9a8",4],["tron",50,50,17,"#e5484d"],["tron",50,50,2,"#232a54"]],"en":"square, circle in the middle"}, {"ve":["mini",["o",18,28,64,64,"#f6d9a8",4],["d","M50 2L67.1 33.5H32.9z","#e5484d","#232a54",3]],"en":"square with a triangle"}], dung: 0,
       goiY: "Is the tower in the middle or the corner?", goiYVi: "Ngọn tháp đứng ở giữa hay ở góc nhỉ?",

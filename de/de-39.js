@@ -33,7 +33,7 @@ export default {
     {
       dang: "gia-dinh", chuDe: "ai ít tuổi nhất",
       en: "Three people in one family. Who is the youngest?", vi: "Ba người trong một nhà. Ai ít tuổi nhất?",
-      chon: [{"anh":"kho/grandfather.webp","en":"grandfather"}, {"anh":"kho/baby.webp","en":"baby"}, {"anh":"kho/sister.webp","en":"sister"}], dung: 1,
+      chon: [{"anh":"kho/grandfather.webp","en":"grandfather"}, {"anh":"kho/baby.webp","en":"baby"}, {"anh":"kho/sister.webp","en":"big sister"}], dung: 1,
       goiY: "Who was born last?", goiYVi: "Ai sinh ra sau cùng nhỉ?",
       giai: "The baby is the youngest!", giaiVi: "Em bé sinh ra sau cùng nên ít tuổi nhất. Ông sinh ra trước tiên, rồi tới chị.",
       kyNang: "Hiểu lớn tuổi, ít tuổi", neuSai: "Kể cho con nghe trong nhà ai sinh trước, ai sinh sau.",
@@ -98,7 +98,7 @@ export default {
       hinh: ["banh-kep"],
       chon: [{"ve":["lop","pho"],"en":"cheese"}, {"ve":["lop","rau"],"en":"lettuce"}, {"ve":["lop","trung"],"en":"egg"}], dung: 1,
       goiY: "Find red. Go down one.", goiYVi: "Tìm lớp màu đỏ rồi xuống một lớp nhé.",
-      giai: "Lettuce is right under the tomato!", giaiVi: "Ngay dưới cà chua là rau xanh. Phô mai và trứng nằm thấp hơn nữa.",
+      giai: "Lettuce is right under the tomato!", giaiVi: "Ngay dưới cà chua là rau xà lách. Phô mai và trứng nằm thấp hơn nữa.",
       kyNang: "Đọc thứ tự các lớp", neuSai: "Cùng con làm bánh mì kẹp, gọi tên từng lớp từ trên xuống.",
     },
     {

@@ -89,7 +89,7 @@ export default {
       en: "The bus can't go under! Which two must come off?", vi: "Xe không chui qua được! Phải bỏ hai món nào xuống?",
       hinh: ["tranh",680,340,"#dff1ff",["san",680,340,300,"#9aa6ba"],["o",440,0,244,104,"#a8714f",0],["d","M440 104H680V300H440z","#4a4458"],["d","M360 104H440","none","#e5484d",7],["o",20,168,330,112,"#ffc93c",20],["o",40,184,84,50,"#eaf5ff",8],["o",140,184,84,50,"#eaf5ff",8],["o",240,184,84,50,"#eaf5ff",8],["tron",90,284,28,"#3a4152"],["tron",280,284,28,"#3a4152"],["suitcase",22,60,110],["basket",140,106,64],["lamp",212,42,128]],
       chon: [{"ve":["minidai",["lamp",22,17,66],["suitcase",104,17,66]],"en":"lamp and suitcase"}, {"ve":["minidai",["lamp",22,17,66],["basket",104,17,66]],"en":"lamp and basket"}, {"ve":["minidai",["suitcase",22,17,66],["basket",104,17,66]],"en":"suitcase and basket"}], dung: 0,
-      goiY: "Follow the red line to the left.", goiYVi: "Bạn kéo vạch đỏ sang bên trái xem.",
+      goiY: "Follow the red line to the left.", goiYVi: "Bạn nhìn theo vạch đỏ sang bên trái xem, món nào cao hơn vạch?",
       giai: "The lamp and the suitcase come off!", giaiVi: "Đèn và va li cao hơn vạch đỏ nên phải bỏ xuống. Chiếc giỏ thấp hơn nên vẫn để trên nóc được.",
       kyNang: "Bớt đúng thứ gây vướng", neuSai: "Cho con đẩy xe đồ chơi qua gầm ghế, xem phải bỏ món nào.",
     },

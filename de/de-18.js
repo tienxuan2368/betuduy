@@ -46,7 +46,7 @@ export default {
       chon: [{ ve: ["lasen","butterfly"], en: "the leaf with Butterfly" },{ ve: ["lasen","snail"], en: "the leaf with Snail" },{ ve: ["lasen","ladybug"], en: "the leaf with Ladybug" }], dung: 0,
       goiY: "The first arrow takes Frog to a new leaf.", goiYVi: "Mũi tên đầu tiên là Ếch đã nhảy sang lá mới rồi nhé.",
       giai: "Right, down, down, left! Hello, Butterfly!", giaiVi: "Sang phải, xuống, xuống, rồi sang trái là tới lá có Bướm. Lá đang đứng lúc đầu thì không tính là một lần nhảy.",
-      kyNang: "Làm theo bốn lệnh, không tính ô đang đứng", neuSai: "Đặt gối làm lá sen, đọc từng lệnh phải, trái, tiến, lùi cho con nhảy.",
+      kyNang: "Làm theo bốn lệnh, không tính ô đang đứng", neuSai: "Dán giấy làm lá sen thật chắc xuống sàn, đọc từng lệnh phải, trái, tiến, lùi cho con bước.",
     },
     {
       dang: "doi-xung", chuDe: "quạt giấy",
@@ -61,7 +61,7 @@ export default {
       dang: "tim-nguy-hiem", chuDe: "bếp ngày Tết",
       en: "Look at the Tet kitchen. What should you not touch?", vi: "Nhìn bếp ngày Tết này. Bạn không nên chạm vào gì?",
       hinh: ["bep-tet"],
-      chon: [{ ve: ["gon","rice"], en: "bowl of rice" },{ ve: ["rorau"], en: "basket of vegetables" },{ anh: "kho/tall-water-pot.webp", en: "boiling pot" }], dung: 2,
+      chon: [{ ve: ["gon","rice"], en: "bowl of dry rice" },{ ve: ["rorau"], en: "basket of vegetables" },{ anh: "kho/tall-water-pot.webp", en: "boiling pot" }], dung: 2,
       goiY: "Which one could burn you?", goiYVi: "Món nào có thể làm bạn bị bỏng nhỉ?",
       giai: "The boiling pot can burn you!", giaiVi: "Nồi đang sôi trên bếp rất nóng, chạm vào là bỏng. Bát gạo và rổ rau thì không nóng.",
       kyNang: "Tránh xa nồi đang sôi", neuSai: "Kẻ một vạch trước bếp, thống nhất với con: khi bếp bật thì đứng ngoài vạch.",
@@ -89,8 +89,8 @@ export default {
       en: "The bowl tips over! Where will the stone stop?", vi: "Chiếc bát nghiêng rồi! Viên đá sẽ dừng ở đâu?",
       hinh: ["bat-nghieng"],
       chon: [{ ve: ["daao","day"], en: "at the bottom" },{ ve: ["daao","mat"], en: "on top of the water" },{ ve: ["daao","giua"], en: "in the middle of the water" }], dung: 0,
-      goiY: "Is a stone heavy or light?", goiYVi: "Bạn nhớ xem viên đá nặng hay nhẹ nhỉ?",
-      giai: "Splash! The stone sinks to the bottom!", giaiVi: "Viên đá nặng nên chìm xuống tận đáy ao. Nó không nổi được và cũng không dừng ở giữa chừng.",
+      goiY: "Think of a stone in a bathtub!", goiYVi: "Bạn nhớ xem, thả viên sỏi vào chậu nước thì nó thế nào?",
+      giai: "Splash! The stone sinks to the bottom!", giaiVi: "Viên đá chìm xuống tận đáy ao. Nó không nổi được và cũng không dừng ở giữa chừng.",
       kyNang: "Đoán điều sắp xảy ra", neuSai: "Cùng con thả thìa, nắp nhựa, viên sỏi vào chậu nước. Món nào cũng đoán trước rồi mới thả.",
     },
     {
@@ -109,7 +109,7 @@ export default {
       chon: [{ ve: ["choan","cay"], en: "under the tree" },{ ve: ["choan","nha"], en: "inside the house" },{ ve: ["choan","ao"], en: "by the pond" }], dung: 1,
       goiY: "Lightning can hit tall trees.", goiYVi: "Sét hay đánh vào cây cao và chỗ trống trải đấy.",
       giai: "Go inside the house!", giaiVi: "Có sấm sét thì vào nhà ngay. Không trú dưới cây to, không đứng gần ao hồ.",
-      kyNang: "Có sấm sét thì vào nhà", neuSai: "Cùng con tập: nghe tiếng sấm là dừng chơi, vào nhà và đóng cửa sổ.",
+      kyNang: "Có sấm sét thì vào nhà", neuSai: "Cùng con tập: nghe tiếng sấm là dừng chơi, vào nhà và đứng xa cửa sổ.",
     },
     {
       dang: "y-cua-ban", chuDe: "chiếc bát nổi", tuDo: true,

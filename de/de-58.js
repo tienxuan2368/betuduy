@@ -85,7 +85,7 @@ export default {
     },
     {
       dang: "phan-vi-du", chuDe: "vật có dây",
-      en: "Fox says everything with strings is an instrument! Which proves him wrong?", vi: "Cáo bảo vật nào có dây cũng là nhạc cụ! Vật nào cho thấy Cáo sai?",
+      en: "Fox says anything with a string makes music! Which proves him wrong?", vi: "Cáo bảo vật nào có dây cũng là nhạc cụ! Vật nào cho thấy Cáo sai?",
       hinh: ["tranh",470,220,"#eaf5dc",["san",470,220,190,"#8fcf74"],["fox",10,26,176],["o",200,26,250,120,"#fff",22],["d","M206 90L178 104 214 112z","#fff","#232a54",3],["d","M238 60V114M262 60V114M286 60V114","none","#232a54",4],["mtt",310,88,350,88,"#f2902a",9],["d","M382 110V58L418 50V102","none","#232a54",6],["tron",373,111,11,"#232a54"],["tron",409,103,11,"#232a54"]],
       chon: [{"ve":["mini",["d","M36 36Q86 34 85 78","none","#232a54",4],["kite",2,3,68],["o",76,76,18,20,"#c98647",3],["d","M76 82H94M76 89H94","none","#fff",3]],"en":"kite on a string"}, {"anh":"kho/guitar.webp","en":"guitar"}, {"anh":"kho/small-bell.webp","en":"small bell"}], dung: 0,
       goiY: "Does it have a string? Is it an instrument?", goiYVi: "Vật đó có dây không? Có phải nhạc cụ không?",
@@ -105,9 +105,9 @@ export default {
       dang: "dong-cam", chuDe: "bạn đánh sai nốt nhạc", docChon: true,
       en: "Your friend played a wrong note. She feels shy. What now?", vi: "Bạn của mình đánh sai một nốt nên ngại. Làm sao nhỉ?",
       hinh: ["tranh",456,230,"#fff0d2",["san",456,230,200,"#d9a06a"],["piano",20,30,176],["sister-worried",220,30,176]],
-      chon: [{"anh":"kho/mouth.webp","en":"Laugh at the mistake."}, {"anh":"kho/piano.webp","en":"Take her turn without asking."}, {"anh":"kho/child-clap.webp","en":"Clap. Say: try again!"}], dung: 2,
+      chon: [{"anh":"kho/mouth.webp","en":"Laugh at the mistake."}, {"anh":"kho/piano.webp","en":"Take her turn without asking."}, {"anh":"kho/child-clap.webp","en":"Clap and say: Try again!"}], dung: 2,
       goiY: "What would you want to hear?", goiYVi: "Nếu là bạn, bạn muốn nghe gì?",
-      giai: "Clap and say: try again!", giaiVi: "Vỗ tay và động viên giúp bạn dám chơi tiếp. Cười chê làm bạn buồn, giành chơi thì bạn mất lượt.",
+      giai: "Clap and say: Try again!", giaiVi: "Vỗ tay và động viên giúp bạn dám chơi tiếp. Cười chê làm bạn buồn, giành chơi thì bạn mất lượt.",
       kyNang: "Động viên khi bạn mắc lỗi", neuSai: "Khi con làm sai, ba mẹ cũng vỗ tay và nói “thử lại nhé”.",
     },
     {

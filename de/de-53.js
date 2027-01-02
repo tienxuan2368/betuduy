@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "noi-quy-luat", chuDe: "chuỗi hạt của Rồng", lamThay: true,
-      en: "Oops! Firefly used the wrong bead last! What goes there?", vi: "Ôi, Đóm xâu nhầm hạt cuối! Đúng ra là hạt nào?",
+      en: "Oops! The last bead is wrong! Which bead goes there?", vi: "Ôi, Đóm xâu nhầm hạt cuối! Đúng ra là hạt nào?",
       hinh: ["tranh",700,150,"#eaf5dc",["d","M10 75H690","none","#8a5a3b",6],["tron",64,75,42,"#e5484d"],["o",136,33,84,84,"#e5484d",8],["tron",292,75,42,"#2f7fe0"],["o",364,33,84,84,"#2f7fe0",8],["tron",520,75,42,"#e5484d"],["tron",634,75,42,"#2f7fe0"],["sai",634,75,54,54]],
       chon: [{"ve":["mini",["tron",50,50,38,"#e5484d"]],"en":"red circle"}, {"ve":["mini",["o",14,14,72,72,"#2f7fe0",8]],"en":"blue square"}, {"ve":["mini",["o",14,14,72,72,"#e5484d",8]],"en":"red square"}], dung: 2,
       goiY: "Check two things: shape and color.", goiYVi: "Bạn nhìn cả hình lẫn màu nhé.",
@@ -95,7 +95,7 @@ export default {
     {
       dang: "nang-nhe", chuDe: "Rồng hắt hơi",
       en: "Dragon sneezes! Light things fly away. How many things stay?", vi: "Rồng hắt hơi! Món nhẹ bay hết. Còn lại mấy món?",
-      hinh: ["tranh",700,230,"#dff1ff",["san",700,230,190,"#e0b27a"],["watermelon-whole",14,82,112],["balloon-blue",128,70,112],["rock",244,92,112],["envelope",364,92,96],["cooking-pot",470,86,112],["lotus-leaf",588,96,96]],
+      hinh: ["tranh",700,230,"#dff1ff",["san",700,230,190,"#e0b27a"],["watermelon-whole",14,82,112],["balloon-blue",128,70,112],["rock",244,92,112],["envelope",364,92,96],["pot-upright",470,92,112],["lotus-leaf",588,96,96]],
       chon: [{"so":3}, {"so":6}, {"so":2}], dung: 0,
       goiY: "Is each thing heavy or light?", goiYVi: "Bạn xét từng món xem nặng hay nhẹ nhé.",
       giai: "Three heavy things stay!", giaiVi: "Dưa hấu, hòn đá, cái nồi nặng nên ở lại. Bóng bay, lá thư, chiếc lá nhẹ nên bay mất.",
@@ -103,7 +103,7 @@ export default {
     },
     {
       dang: "dong-cam", chuDe: "bạn làm đổ bát mì", docChon: true,
-      en: "Your friend spilled her noodles! How can you help?", vi: "Bạn của bạn làm đổ mất bát mì! Bạn giúp thế nào?",
+      en: "Your friend spilled her noodles! How can you help?", vi: "Bạn của bạn làm đổ bát phở nóng! Bạn giúp thế nào?",
       hinh: ["tranh",430,250,"#fff6e2",["san",430,250,206,"#e5c796"],["sister-worried",20,10,212],["nhom","translate(370 120) rotate(100)",[["bowl",0,0,120]]],["d","M196 222q16-20 32 0t32 0 30-4M206 236q18-14 34 0t40-2","none","#f6e3a8",7]],
       chon: [{"ve":["mini",["pho",6,6,88]],"en":"Finish my noodles first."}, {"ve":["mini",["mother",-6,4,92],["sister-worried",40,26,70]],"en":"Call a grown-up. Stay with her."}, {"ve":["mini",["ball-red",10,8,80]],"en":"Go out to play."}], dung: 1,
       goiY: "Hot noodles! Who can clean them safely?", goiYVi: "Phở còn nóng đấy! Ai dọn mà vẫn an toàn nhỉ?",

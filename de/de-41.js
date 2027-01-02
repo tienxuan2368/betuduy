@@ -67,7 +67,7 @@ export default {
     },
     {
       dang: "noi-quy-luat", chuDe: "dây bóng bay",
-      en: "Red, red, blue! Red, red, and then?", vi: "Đỏ, đỏ, xanh! Đỏ, đỏ, rồi tới màu gì?",
+      en: "Red, red, blue! Red, red, and then?", vi: "Đỏ, đỏ, xanh dương! Đỏ, đỏ, rồi tới màu gì?",
       hinh: ["chuoi","balloon-red","balloon-red","balloon-blue","balloon-red","balloon-red",""],
       chon: [{"anh":"kho/balloon-blue.webp","en":"blue balloon"}, {"anh":"kho/balloon-red.webp","en":"red balloon"}, {"anh":"kho/balloon-yellow.webp","en":"yellow balloon"}], dung: 0,
       goiY: "Say the colors aloud.", goiYVi: "Bạn đọc to tên các màu lên xem.",
@@ -81,15 +81,15 @@ export default {
       chon: [{"ve":["bap6","xuong"],"en":"Mouse stays down"}, {"ve":["bap6","len"],"en":"Mouse goes up"}, {"ve":["bap6","ngang"],"en":"nobody moves"}], dung: 1,
       goiY: "Which friend is heavier?", goiYVi: "Bạn nào nặng hơn nhỉ?",
       giai: "Mouse goes up high!", giaiVi: "Voi nặng hơn nên đầu bên Voi hạ xuống, đầu bên Chuột được nâng lên cao.",
-      kyNang: "Đoán kết quả từ nặng, nhẹ", neuSai: "Chơi bập bênh cùng con, hỏi vì sao bên ba mẹ cứ chìm xuống.",
+      kyNang: "Đoán kết quả từ nặng, nhẹ", neuSai: "Kê cây thước lên cục tẩy làm bập bênh, đặt hai món đồ nặng nhẹ khác nhau, hỏi con bên nào hạ xuống.",
     },
     {
       dang: "thu-tu", chuDe: "đi chợ Tết",
       en: "Friends wait to enter the Tet market. Who is last?", vi: "Các bạn xếp hàng chờ vào chợ Tết. Ai ở cuối hàng?",
-      hinh: ["tranh",760,190,"#fff0d2",["san",760,190,156,"#e5c796"],["cat",12,50,118],["goat",142,50,118],["pig",272,50,118],["rabbit",402,50,118],["mtt",536,104,590,104,"#f2902a",12],["market-cart",604,36,146]],
+      hinh: ["tranh",760,190,"#fff0d2",["san",760,190,156,"#e5c796"],["cat",12,50,118],["goat",142,50,118],["pig",272,50,118],["rabbit",402,50,118],["mtt",536,104,590,104,"#f2902a",12],["d","M622 64V160M736 64V160","none","#a8714f",13],["d","M604 66Q679 20 754 66L746 82Q679 42 612 82z","#e5484d","#232a54",4],["round-lantern",628,76,40],["round-lantern",690,76,40],["peach-blossom",650,2,58]],
       chon: [{"anh":"kho/rabbit.webp","en":"rabbit"}, {"anh":"kho/pig.webp","en":"pig"}, {"anh":"kho/cat.webp","en":"cat"}], dung: 2,
-      goiY: "The first one is next to the cart.", goiYVi: "Bạn đầu hàng ở gần xe hàng nhất.",
-      giai: "Cat is last in line!", giaiVi: "Hàng quay về phía xe chợ. Thỏ đứng đầu, rồi tới Lợn, Dê, và Mèo ở cuối.",
+      goiY: "The first one is next to the gate.", goiYVi: "Bạn đầu hàng đứng sát cổng chợ nhất.",
+      giai: "Cat is last in line!", giaiVi: "Hàng quay về phía cổng chợ. Thỏ đứng đầu, rồi tới Lợn, Dê, và Mèo ở cuối.",
       kyNang: "Nhìn hướng đi để biết đầu, cuối", neuSai: "Khi xếp hàng, hỏi con: ai đứng đầu, ai đứng cuối?",
     },
     {
@@ -104,7 +104,7 @@ export default {
     {
       dang: "dong-cam", chuDe: "làm đổ tháp của bạn", lamThay: true, docChon: true,
       en: "Oops! Firefly broke a friend's tower! What should Firefly do?", vi: "Ôi, Đóm làm đổ tháp của bạn rồi! Đóm nên làm gì?",
-      hinh: ["tranh",520,240,"#fff6e2",["san",520,240,204,"#e5c796"],["sister-worried",10,8,212],["o",210,158,52,50,"#e5484d",6],["o",270,170,52,38,"#4db85f",6],["d","M236 150L262 108 294 132 270 164z","#ffc93c","#232a54"],["$anh",344,40,166,"dom-vui"]],
+      hinh: ["tranh",520,240,"#fff6e2",["san",520,240,204,"#e5c796"],["sister-worried",10,8,212],["o",210,158,52,50,"#e5484d",6],["o",270,170,52,38,"#4db85f",6],["d","M236 150L262 108 294 132 270 164z","#ffc93c","#232a54"],["dom-lo",344,40,166]],
       chon: [{"anh":"kho/moon.webp","en":"Say good night."}, {"anh":"kho/say-sorry.webp","en":"Say sorry. Build it again."}, {"anh":"kho/cake.webp","en":"Say Happy Birthday."}], dung: 1,
       goiY: "How does the friend feel now?", goiYVi: "Bạn ấy đang thấy thế nào nhỉ?",
       giai: "Say sorry and help! Thank you, my friend!", giaiVi: "Làm đổ thì xin lỗi rồi cùng xếp lại, bạn ấy sẽ hết buồn. Cảm ơn bạn đã chỉ cho Đóm!",

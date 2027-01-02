@@ -45,7 +45,7 @@ export default {
       chon: [{"so":7}, {"so":5}, {"so":6}], dung: 1,
       goiY: "First go up. Then come down.", goiYVi: "Bạn đi lên trước, rồi mới đi xuống nhé.",
       giai: "Goat is on step five!", giaiVi: "Từ 3 lên bốn bậc là 7, rồi xuống hai bậc là 5. Chọn 7 là quên mất phần đi xuống.",
-      kyNang: "Đếm tiến rồi đếm lùi", neuSai: "Chơi trên cầu thang: lên ba bậc, xuống một bậc, hỏi con đang ở bậc mấy.",
+      kyNang: "Đếm tiến rồi đếm lùi", neuSai: "Vẽ các bậc có ghi số lên giấy, cho dê đồ chơi lên ba bậc, xuống một bậc, hỏi con dê đang ở bậc mấy.",
     },
     {
       dang: "noi-quy-luat", chuDe: "đàn cá bơi qua lại",
@@ -58,10 +58,10 @@ export default {
     },
     {
       dang: "ghep-doi", chuDe: "chuông Tết cho dê",
-      en: "One big Tet bell for each big goat! How many extra?", vi: "Mỗi bạn dê to một chiếc chuông Tết to! Thừa mấy chiếc chuông?",
+      en: "One bell for each big goat! How many bells are left?", vi: "Mỗi bạn dê to một chiếc chuông Tết! Thừa mấy chiếc chuông?",
       hinh: ["tranh",700,290,"#fff0d2",["goat",20,12,140],["goat",176,74,76],["goat",268,12,140],["goat",424,74,76],["goat",520,12,140],["small-bell",50,174,100],["small-bell",176,174,100],["small-bell",302,174,100],["small-bell",428,174,100],["small-bell",554,174,100]],
       chon: [{"so":2}, {"so":0}, {"so":3}], dung: 0,
-      goiY: "Small goats do not need a big bell.", goiYVi: "Dê nhỏ không đeo chuông to đâu nhé.",
+      goiY: "Count the big goats only.", goiYVi: "Bạn chỉ đếm những bạn dê to thôi nhé.",
       giai: "Two bells are extra!", giaiVi: "Có 3 bạn dê to và 5 chiếc chuông. Đeo cho 3 bạn rồi còn thừa 2 chiếc.",
       kyNang: "Chọn đúng nhóm rồi ghép đôi", neuSai: "Cho con ghép nắp to với hộp to, xem thừa mấy nắp.",
     },
@@ -85,7 +85,7 @@ export default {
     },
     {
       dang: "dung-khac", chuDe: "múa lân thiếu trống",
-      en: "No drum for the lion dance! Which one sounds the loudest?", vi: "Múa lân mà không có trống! Gõ vào món nào kêu to nhất?",
+      en: "No drum for the lion dance! Which one booms when tapped?", vi: "Múa lân mà không có trống! Gõ vào món nào kêu to nhất?",
       hinh: ["tranh",430,250,"#fff0d2",["san",430,250,224,"#e5c796"],["lion-dance",20,14,214],["chopsticks",268,80,110]],
       chon: [{"anh":"kho/pillow.webp","en":"pillow"}, {"anh":"kho/scarf.webp","en":"scarf"}, {"anh":"kho/cooking-pot.webp","en":"cooking pot"}], dung: 2,
       goiY: "Think: soft things or hard things?", goiYVi: "Bạn thử nghĩ: món mềm hay món cứng kêu to hơn?",

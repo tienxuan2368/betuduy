@@ -34,7 +34,7 @@ export default {
       dang: "vi-tri", chuDe: "hộp quà",
       en: "Mouse is behind the gift. Which picture shows that?", vi: "Chuột ở phía sau hộp quà. Tranh nào đúng?",
       chon: [{"ve":["mini",["box-closed",18,36,62],["mouse",28,-2,44]],"en":"on the gift"}, {"ve":["mini",["box-closed",2,4,72],["mouse",46,46,52]],"en":"in front of the gift"}, {"ve":["mini",["mouse",48,4,52],["box-closed",4,20,76]],"en":"behind the gift"}], dung: 2,
-      goiY: "Behind means at the back.", goiYVi: "Bạn nhớ xem “behind” là ở đâu nhé.",
+      goiY: "Behind means at the back.", goiYVi: "“Behind” nghĩa là ở phía sau nhé.",
       giai: "Mouse is behind the gift!", giaiVi: "Ở phía sau thì hộp quà che bớt Chuột. Hai tranh kia Chuột đứng trên hộp và đứng trước hộp.",
       kyNang: "Hiểu trên, trước, sau", neuSai: "Giấu gấu bông quanh một cái hộp, cho con nói nó ở trước, sau hay trên.",
     },
@@ -49,7 +49,7 @@ export default {
     },
     {
       dang: "nhan-hinh", chuDe: "cắt bánh tét",
-      en: "Father cuts a long Tet cake! What shape is each slice?", vi: "Bố cắt đòn bánh tét! Mỗi khoanh bánh là hình gì?",
+      en: "Father cuts across a long Tet cake! What shape is it?", vi: "Bố cắt ngang đòn bánh tét! Mỗi khoanh bánh là hình gì?",
       hinh: ["banh-tet"],
       chon: [{"ve":["hinh","vuong"],"en":"square"}, {"ve":["hinh","tamgiac"],"en":"triangle"}, {"ve":["hinh","tron"],"en":"circle"}], dung: 2,
       goiY: "Look closely at the long cake.", goiYVi: "Bạn nhìn kỹ hai đầu đòn bánh nhé.",
@@ -67,7 +67,7 @@ export default {
     },
     {
       dang: "so-luong", chuDe: "áo phao lên thuyền",
-      en: "Three life jackets! Which group can wear them all?", vi: "Có ba áo phao! Nhóm nào mặc vừa hết ba áo?",
+      en: "Three life jackets, one for each friend! Which group fits?", vi: "Có ba áo phao, mỗi bạn một áo! Nhóm nào vừa đủ?",
       hinh: ["tranh",620,216,"#dff1ff",["san",620,216,166,"#7cc8ee"],["boat",10,4,196],["life-jacket",226,54,110],["life-jacket",352,54,110],["life-jacket",478,54,110]],
       chon: [{"ve":["mini",["rabbit",4,4,44],["cat",52,4,44],["pig",4,52,44],["frog",52,52,44]],"en":"four friends"}, {"ve":["mini",["rabbit",28,2,46],["cat",2,50,46],["pig",52,50,46]],"en":"three friends"}, {"ve":["mini",["rabbit",0,10,36],["cat",32,10,36],["pig",64,10,36],["frog",14,54,36],["fox",50,54,36]],"en":"five friends"}], dung: 1,
       goiY: "One jacket for each friend.", goiYVi: "Mỗi bạn phải có một áo phao nhé.",

@@ -23,7 +23,7 @@ export default {
     },
     {
       dang: "noi-quy-luat", chuDe: "đèn lồng Tết",
-      en: "Red, red, yellow, yellow! Which two come next?", vi: "Đỏ, đỏ, vàng, vàng! Hai chiếc đèn tiếp theo là gì?",
+      en: "Red, red, yellow, yellow, red, red! Which two come next?", vi: "Đỏ, đỏ, vàng, vàng, đỏ, đỏ! Hai chiếc đèn tiếp theo màu gì?",
       hinh: ["day-den","do","do","vang","vang","do","do"],
       chon: [{ ve: ["capden","do","vang"], en: "red, yellow" },{ ve: ["capden","do","do"], en: "red, red" },{ ve: ["capden","vang","vang"], en: "yellow, yellow" }], dung: 2,
       goiY: "Say the colors out loud.", goiYVi: "Bạn đọc to màu từng chiếc đèn rồi nghe thử xem.",
@@ -98,7 +98,7 @@ export default {
       en: "Match the tags! Which bag has no tag?", vi: "Bạn ghép thẻ với vali nhé. Vali nào không có thẻ?",
       hinh: ["the-vali",["fish","heart","star"],["star","fish"]],
       chon: [{ ve: ["valithe","fish"], en: "fish bag" },{ ve: ["valithe","heart"], en: "heart bag" },{ ve: ["valithe","star"], en: "star bag" }], dung: 1,
-      goiY: "Find the star tag. Find its bag.", goiYVi: "Bạn ghép thẻ ngôi sao trước, rồi tới thẻ con cá.",
+      goiY: "Match one tag at a time.", goiYVi: "Bạn ghép từng thẻ với vali có hình giống như thế nhé.",
       giai: "The heart bag has no tag!", giaiVi: "Thẻ sao về vali sao, thẻ cá về vali cá. Vali trái tim không còn thẻ nào.",
       kyNang: "Ghép một với một, tìm vật dư", neuSai: "Cho con ghép nắp với hộp, tìm chiếc hộp chưa có nắp.",
     },
