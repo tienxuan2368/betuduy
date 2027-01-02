@@ -149,5 +149,5 @@ export default (k) => {
     "coc-vo": () => svg("480 230", nen(480, 230, "#fff3d6") + san(480, 230, 150, "#d9a06a") + A("broken-cup", 150, 30, 190)),
     "bi-mat-nang": () => svg("560 270", nen(560, 270, "#e9e4f2") + san(560, 270, 226, "#cfc6e0") + A("sister-worried", 60, 30, 226) + nghi(290, 20, 236, 140, `<path d="M350 92q20-46 52-22 34 26-4 40-44 10-32-18 16-34 62-26 50 14 24 42-40 26-84 10" fill="none" stroke="#5b5478" stroke-width="7" stroke-linecap="round"/>`)),
   };
-  return { VAT, CANH, RONG: ["babinh", "caudoi", "hangden"] };
+  return { VAT, CANH, RONG: ["babinh", "caudoi", "hangden"], DUNG: { V3, A, lat, chu, nen, san, hop, so, o, sao, trang, vongDo, bong, noi, nghi, hopNap, canBang, CO, CAO_CO, denPin } };
 };

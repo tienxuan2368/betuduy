@@ -95,7 +95,7 @@ const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify({ ...S, ban:
 addEventListener("storage", (e) => { if (e.key === KHOA || e.key === null) { S = doc(); moDe(S.de).then(trangChu, () => {}); } }); // mở hai tab: theo tab vừa làm
 
 // ---- âm thanh: mỗi lần chỉ một giọng, lượt mới huỷ hẳn lượt cũ
-const loa = new Audio(); let luot = 0, huy = null, dangNoi = 0, daKeu = false; loa.onplaying = () => { daKeu = true; }; // daKeu: iPad chỉ cho phát lần đầu ngay trong cú chạm của bé, nên lần đầu phát thẳng, không đợi
+const loa = new Audio(); let luot = 0, huy = null, dangNoi = 0, daKeu = false; loa.onplaying = () => { daKeu = true; }; for (const s of ["play", "pause", "ended", "error"]) loa.addEventListener(s, () => document.body.classList.toggle("dang-noi", s === "play")); // daKeu: iPad chỉ cho phát lần đầu ngay trong cú chạm của bé, nên lần đầu phát thẳng, không đợi
 // Tiếng tải sẵn vào bộ nhớ: lời khen và câu đọc kế tiếp kêu ngay, không phải đợi mạng đúng lúc sang câu (đo 02/01/2027: mạng trễ bao nhiêu thì bé chờ gấp đôi bấy nhiêu). Kiểm bằng do-khung.mjs
 // Máy chủ thỉnh thoảng đứng vài giây: 1,5 giây chưa xong thì hỏi thêm một lượt, lấy lượt nào về trước
 const khoTieng = new Map(), layTieng = (f) => fetch(f).then((r) => (r.ok ? r.blob() : Promise.reject()));
@@ -430,7 +430,7 @@ function cauHoi(i) {
   };
   $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); docDe(false); }; $("[data-v=cham]").onclick = () => { $("[data-v=nghe]").classList.remove("goi"); docDe(true); }; ganVe();
   $("[data-v=dich]").onclick = (e) => { const b = e.currentTarget, mo = b.classList.toggle("mo"); b.textContent = mo ? c.vi : "Dịch"; b.setAttribute("aria-expanded", mo); };
-  $("[data-v=giup]").onclick = () => { if (!khoa) { giup = true; nhan.textContent = c.goiYVi; if (!$(".nut-dich.mo")) $("[data-v=dich]").click(); noi(c.goiY); } };
+  $("[data-v=giup]").onclick = () => { if (!khoa) { giup = true; $("[data-v=giup]").classList.add("da-xem"); nhan.textContent = c.goiYVi; if (!$(".nut-dich.mo")) $("[data-v=dich]").click(); noi(c.goiY); } };
   $$("[data-n]").forEach((b) => (b.onclick = () => noi(c.chon[b.dataset.n].en)));
   $$("[data-cau]").forEach((b) => (b.onclick = () => { if (khoa) return; khoa = true; const j = +b.dataset.cau; nhay ??= i; if (nhay === j) nhay = null; cauHoi(j); }));
   if (duocSau) $("[data-v=sau]").onclick = async (e) => {
