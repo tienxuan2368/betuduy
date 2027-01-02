@@ -31,7 +31,7 @@ export default {
     },
     {
       dang: "day-tang", chuDe: "gấp giấy",
-      en: "Fold it in half three times. How many boxes?", vi: "Gấp đôi tờ giấy ba lần rồi mở ra. Có mấy ô?",
+      en: "One fold, two boxes! Two folds, four boxes! Three folds?", vi: "Gấp đôi một lần có hai ô! Gấp hai lần có bốn ô! Gấp ba lần có mấy ô?",
       hinh: ["gap-o"],
       chon: [{ so: 3 }, { so: 6 }, { so: 10 }, { so: 8 }], dung: 3,
       goiY: "Each fold makes every box into two!", goiYVi: "Mỗi lần gấp, từng ô lại chia thành hai ô.",
