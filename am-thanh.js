@@ -11,4 +11,4 @@ const SO_CHU = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twe
 export const docDap = (c, x) => (c.docChon ? x.en : x.so !== undefined ? SO_CHU[x.so] + "." : "");
 export const CAU_CHUNG = [...Object.values(LOI_KET), "Very good!", "You did it!", "Well done!", "Nice thinking!", "Good try! Keep going!", LOI_MOI, LOI_SAU, LOI_NOT, LOI_NHO, LOI_BAT, LOI_TIEP, LOI_VE, LOI_Y];
 // giai, giaiVi không đọc cho bé nghe, chỉ hiện trong Góc ba mẹ
-export const tatCa = (de) => [...new Set([...CAU_CHUNG, de.nhiemVu.en, de.ket.en, ...de.chang.map((c) => c.ke), ...de.cau.flatMap((c) => [c.en, c.goiY, ...c.chon.flatMap((o) => [docDap(c, o), o.ket?.en]).filter(Boolean)])])];
+export const tatCa = (de) => [...new Set([...CAU_CHUNG, de.nhiemVu.en, de.ket.en, de.chang[0].ke, ...de.cau.flatMap((c) => [c.en, c.goiY, ...c.chon.flatMap((o) => [docDap(c, o), o.ket?.en]).filter(Boolean)])])];

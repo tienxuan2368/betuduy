@@ -1,4 +1,4 @@
-import { DANH_MUC, changCau, diemCau, diemChang, diemDe } from "./danh-muc.js";
+import { DANH_MUC, changCau, diemCau, diemDe } from "./danh-muc.js";
 import { vat, canh, datCap, lamNoi, RONG } from "./ve.js";
 import { tenFile, LOI_KET, LOI_MOI, LOI_SAU, LOI_NOT, LOI_NHO, LOI_BAT, LOI_TIEP, LOI_VE, LOI_Y, docDap } from "./am-thanh.js";
 import { loiGioiThieu, gioiThieu, timHieu, chanTrang, bangDiem, TEN_CHANG, LEVEL } from "./gioi-thieu.js";
@@ -95,33 +95,40 @@ const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify({ ...S, ban:
 addEventListener("storage", (e) => { if (e.key === KHOA || e.key === null) { S = doc(); moDe(S.de).then(trangChu, () => {}); } }); // mở hai tab: theo tab vừa làm
 
 // ---- âm thanh: mỗi lần chỉ một giọng, lượt mới huỷ hẳn lượt cũ
-const loa = new Audio(), sap = new Audio(); sap.preload = "auto"; let luot = 0, huy = null;
+const loa = new Audio(); let luot = 0, huy = null, dangNoi = 0, daKeu = false; loa.onplaying = () => { daKeu = true; }; // daKeu: iPad chỉ cho phát lần đầu ngay trong cú chạm của bé, nên lần đầu phát thẳng, không đợi
+// Tiếng tải sẵn vào bộ nhớ: lời khen và câu đọc kế tiếp kêu ngay, không phải đợi mạng đúng lúc sang câu (đo 02/01/2027: mạng trễ bao nhiêu thì bé chờ gấp đôi bấy nhiêu). Kiểm bằng do-khung.mjs
+// Máy chủ thỉnh thoảng đứng vài giây: 1,5 giây chưa xong thì hỏi thêm một lượt, lấy lượt nào về trước
+const khoTieng = new Map(), layTieng = (f) => fetch(f).then((r) => (r.ok ? r.blob() : Promise.reject()));
+const sanTieng = (ds) => { for (const t of ds) { const f = "am-thanh/" + tenFile(t); if (khoTieng.has(f)) continue; const k = { url: "" }; khoTieng.set(f, k); let roi = false;
+  k.xong = Promise.any([layTieng(f).finally(() => (roi = true)), cho(1500).then(() => (roi ? Promise.reject() : layTieng(f)))]).then((b) => { k.url = URL.createObjectURL(b); }, () => { khoTieng.delete(f); }); }
+  for (const [f, k] of khoTieng) { if (khoTieng.size <= 80) break; if (k.url) { if (loa.src !== k.url) URL.revokeObjectURL(k.url); khoTieng.delete(f); } } }; // giữ 80 tiếng gần nhất
 // Loa máy tính, loa bluetooth hay tự ngủ giữa hai câu rồi mất gần nửa giây mới kêu lại, làm mất chữ đầu.
 // Vì vậy lúc bé làm đề luôn phát nền một tiếng rất nhỏ, tai không nghe thấy, để loa không ngủ; trước mỗi lượt đọc còn có một đoạn đệm ngắn
 const MO_LOA = "mo-loa.mp3", nen = new Audio(MO_LOA); nen.loop = true;
 // iPad, điện thoại không cho web chỉnh nhỏ tiếng nên tiếng nền lặp lại nghe thành "xòe xòe" theo nhịp (người dùng báo 01/01/2027): máy cảm ứng thì bỏ hẳn tiếng nền và đoạn đệm
 const CAM_UNG = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 1 && /Mac|iPad|iPhone|Android/.test(navigator.userAgent));
 document.addEventListener("visibilitychange", () => { if (document.hidden) nen.pause(); });
-function im() { luot++; huy?.(); loa.pause(); $$(".dang-doc").forEach((e) => e.classList.remove("dang-doc")); }
+function im() { luot++; huy?.(); dangNoi = 0; loa.pause(); $$(".dang-doc").forEach((e) => e.classList.remove("dang-doc")); }
 const doc1 = (t, cham, ma) => phat("am-thanh/" + tenFile(t), cham, ma);
-function phat(file, cham, ma) {
+async function phat(file, cham, ma) {
+  const san = khoTieng.get(file); if (san && !san.url && daKeu) await Promise.race([san.xong, cho(2500)]); // đang tải dở thì đợi nốt, không tải lại từ đầu
   return new Promise((xong) => {
     if (ma !== luot) return xong(false);
     let roi = false; const het = (ok) => { if (roi) return; roi = true; huy = null; xong(ok && ma === luot); };
-    huy = () => het(false); loa.onended = loa.onerror = () => het(true);
-    loa.src = file;
+    huy = () => het(false); loa.onended = () => het(true);
+    loa.onerror = () => { if (loa.src.startsWith("blob:")) { khoTieng.delete(file); loa.onerror = () => het(true); loa.src = file; loa.play().catch(() => {}); } else het(true); }; // máy không phát được tiếng trong bộ nhớ thì phát thẳng từ mạng
+    loa.dataset.ten = file; loa.src = san?.url || file;
     loa.preservesPitch = true; loa.defaultPlaybackRate = loa.playbackRate = cham ? 0.75 : 1;
-    loa.play().catch((e) => { if (roi) return; if (e.name === "NotAllowedError") { const n = $(".cau .loi-nhan"); if (n && !n.textContent) n.textContent = "Chạm vào loa để nghe."; $("[data-v=nghe]")?.classList.add("goi"); het(false); } else het(true); });
+    loa.play().catch((e) => { if (roi || e.name === "AbortError" || (e.name === "NotSupportedError" && loa.src.startsWith("blob:"))) return; if (e.name === "NotAllowedError") { const n = $(".cau .loi-nhan"); if (n && !n.textContent) n.textContent = "Chạm vào loa để nghe."; $("[data-v=nghe]")?.classList.add("goi"); het(false); } else het(true); });
   });
 }
-// Chờ tới khi loa im hẳn 0,8 giây (bé bấm nghe lại thì chờ tiếp), nhiều nhất 20 giây
-const loaNghi = async () => { for (let k = 0, lang = 0; k < 100 && lang < 4; k++) { await cho(200); lang = loa.paused || loa.ended ? lang + 1 : 0; } };
+// Chờ cô nói xong: loa im nửa giây thì sang câu (bé bấm nghe lại thì chờ tiếp). Tiếng chưa tải kịp thì chỉ đợi 1,2 giây rồi bỏ qua, không bắt bé đứng chờ. Nhiều nhất 20 giây
+const loaNghi = async () => { for (let k = 0, lang = 0; k < 200 && lang < (dangNoi ? 12 : 5); k++) { await cho(100); lang = loa.paused || loa.ended || loa.readyState < 3 ? lang + 1 : 0; } };
 async function noi(ds, cham = false) {
-  im(); const ma = luot; ds = [].concat(ds);
-  sap.src = "am-thanh/" + tenFile(ds[0]); // tải sẵn câu đọc trong lúc phát đoạn đệm
+  im(); const ma = luot; ds = [].concat(ds); dangNoi = ma; sanTieng(ds); // tải sẵn câu đọc trong lúc phát đoạn đệm
   if (!CAM_UNG) { nen.play().catch(() => {}); if (!(await phat(MO_LOA, false, ma))) return false; }
   for (const t of ds) { if (!(await doc1(t, cham, ma))) return false; await cho(200); if (ma !== luot) return false; }
-  return true;
+  dangNoi = 0; return true;
 }
 
 // ---- biểu tượng
@@ -209,7 +216,12 @@ const changCua = (i) => { let n = 0; for (let c = 0; c < de.chang.length; c++) {
 const manhMo = (so, lan, tl) => { const dd = daDung(so, lan, tl); return [0, 1, 2, 3].map((c) => dd.every((x, i) => changCau(i, so) !== c || x)); };
 const manhBai = (d) => manhMo(d.soCau, cacLan(S.bai[d.ma]?.lan, d.soCau), S.bai[d.ma]?.tl ?? []);
 const manhTranh = (moi, mo = manhMo(de.cau.length, cacLan(bai().lan), bai().tl)) => `<div class="tranh" role="img" aria-label="Tranh đã mở ${mo.filter(Boolean).length} trên 4 mảnh">${[0, 1, 2, 3].map((i) => `<span class="manh c${i} ${mo[i] ? "mo" : ""} ${mo[i] && i === moi - 1 ? "moi" : ""}" style="--bx:${(i % 2) * 100}%;--by:${Math.floor(i / 2) * 100}%"><img src="hinh/${de.tranh}" alt="">${mo[i] ? "" : HINH_CHANG[i]}</span>`).join("")}${mo.every(Boolean) ? `<img class="ca-tranh" src="hinh/${de.tranh}" alt="">` : ""}</div>`;
-const taiTruoc = (i) => { const c = de.cau[i]; if (c) for (const f of ((c.hinh ? canh(...c.hinh) : "") + c.chon.map((x) => (x.ve ? vat(...x.ve) : x.anh ? `"hinh/${x.anh}"` : "")).join("")).match(/hinh\/[\w/-]+\.webp/g) ?? []) new Image().src = f; }; // mạng chậm vẫn có hình ngay
+// Hình và tiếng của một câu, tải sẵn từ câu trước đó: giữ trong máy và giải nén luôn để sang câu là hiện ngay
+const hinhCau = new Map(), tiengCau = (c) => [c.en, ...c.chon.map((x) => docDap(c, x)).filter(Boolean), ...(c.tuDo ? [LOI_Y, ...c.chon.map((x) => x.ket.en)] : [])];
+const taiTruoc = (i) => { const c = de.cau[i]; if (!c) return; sanTieng(tiengCau(c));
+  for (const f of ((c.hinh ? canh(...c.hinh) : "") + c.chon.map((x) => (x.ve ? vat(...x.ve) : x.anh ? `"hinh/${x.anh}"` : "")).join("")).match(/hinh\/[\w/-]+\.webp/g) ?? []) if (!hinhCau.has(f)) { const h = new Image(); h.src = f; hinhCau.set(f, h); h.decode().catch(() => hinhCau.delete(f)); }
+  for (const f of hinhCau.keys()) { if (hinhCau.size <= 60) break; hinhCau.delete(f); } };
+const LOI_KHEN = [...KHEN, "Good try! Keep going!", LOI_SAU];
 
 // ---- khung chung của trang chủ, Chọn cấp độ và Góc ba mẹ: menu, nội dung, chân trang. Lúc bé làm đề thì không có khung để bé khỏi chạm nhầm
 const MUC = [["nha", "Trang chủ", BT.nha], ["kho", "Chọn cấp độ", BT.tranh], ["cach", "Cách chơi", BT.hoi], ["ba-me", "Góc ba mẹ", BT.bame]];
@@ -287,7 +299,7 @@ function trangChu() {
   $(".vao-choi").onsubmit = (e) => { e.preventDefault(); giu(); S.ten && !S.con ? hoiCon(chonDe) : chonDe(); };
   if ($("[data-v=doi-con]")) $("[data-v=doi-con]").onclick = () => hoiCon(() => { const y = scrollY; trangChu(); scrollTo(0, y); });
   $$("[data-v=vao]").forEach((e) => (e.onclick = () => { giu(); vaoDe(); }));
-  $$("[data-chang]").forEach((e) => (e.onclick = () => { giu(); let n = 0; for (let j = 0; j < +e.dataset.chang; j++) n += de.chang[j].so; thu = { tl: [], xong: null, lan: [] }; vaoChang(n); }));
+  $$("[data-chang]").forEach((e) => (e.onclick = () => { giu(); let n = 0; for (let j = 0; j < +e.dataset.chang; j++) n += de.chang[j].so; thu = { tl: [], xong: null, lan: [] }; cauHoi(n); }));
   ganChuyen();
 }
 
@@ -343,29 +355,40 @@ const ganVe = () => { $("[data-v=nha]").onclick = trangChu; $("[data-v=back]").o
 const diemEn = (n) => `<span class="lien">${n} Star${n === 1 ? "" : "s"}</span>`, saoSo = (n) => `<span class="so-sao" role="img" aria-label="${n} ngôi sao">${BT.sao}${n}</span>`; // chữ trong bóng nói của Đóm là tiếng Anh, chỉ dòng dịch nhỏ là tiếng Việt
 const nutVang = (tiep) => `<button class="di start" data-v="di" lang="en">${tiep ? "CONTINUE" : "START"}</button>`, chiNut = (tiep) => `<p class="chi-nut" lang="en">${(tiep ? LOI_TIEP : LOI_BAT).replace(/Start|Continue/, (x) => `<b>${x.toUpperCase()}</b>`)}</p>`;
 
-// ---- màn chuyển chặng
+// ---- màn vào đề: nơi duy nhất bé bấm START. Hết chặng thì tự sang câu tiếp, không kể, không bắt bấm (người dùng chốt 02/01/2027)
 function vaoChang(i, tiep = false) { // tiep: bé vào lại đề đang làm dở, nút vàng là CONTINUE
   moc("choi", { ma: de.ma, thu: !!thu });
   nhay = null; const { c } = changCua(i), ch = de.chang[c], co = !thu && bai().lan?.length;
-  ve(manLam(`<div class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang c${c}" lang="en">${HINH_CHANG[c]} Part ${c + 1}: ${ch.en}</p><h1 lang="en">${tiep ? LOI_VE : ch.ke}</h1><p>${goi(tiep ? `Chào {bạn}! Mình làm tiếp từ câu ${i + 1} nhé.` : ch.keVi)}</p>${chiNut(tiep)}<p class="bao-sao" lang="en">${BT.sao} ${co ? "Fix a missed one" : "Each right answer"}: ${diemEn(diemChang(de.cap, c))}!${co ? " You can win them only once." : ""}</p></div></div></div>`, nutVang(tiep)), "dem");
-  taiTruoc(i); const keChuyen = () => noi([tiep ? LOI_VE : ch.ke, tiep ? LOI_TIEP : LOI_BAT]); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); keChuyen(); };
+  ve(manLam(`<div class="chuyen">${manhTranh(c)}<div class="loi"><img src="hinh/${c ? "dom-vui" : "dom"}.webp" alt="Đóm" class="bay"><div class="bong"><p class="ten-chang c${c}" lang="en">${HINH_CHANG[c]} Part ${c + 1}: ${ch.en}</p><h1 lang="en">${tiep ? LOI_VE : ch.ke}</h1><p>${goi(tiep ? `Chào {bạn}! Mình làm tiếp từ câu ${i + 1} nhé.` : ch.keVi)}</p>${chiNut(tiep)}<p class="bao-sao" lang="en">${BT.sao} ${co ? "Fix the missed ones for more Stars! You can win them only once." : `Win up to ${diemEn(diemDe(de.cap))}!`}</p></div></div></div>`, nutVang(tiep)), "dem");
+  taiTruoc(i); taiTruoc(i + 1); sanTieng(LOI_KHEN); const keChuyen = () => noi([tiep ? LOI_VE : ch.ke, tiep ? LOI_TIEP : LOI_BAT]); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); keChuyen(); };
   keChuyen(); $("[data-v=di]").onclick = () => cauHoi(i); ganVe();
+}
+
+// ---- vừa mở được một góc tranh: cho bé ngắm tranh gần hai giây rồi tự sang, không nói gì. Chạm vào đâu cũng sang luôn. Chưa mở được góc nào thì không hiện màn này
+let manhVua = -1; const NGAM = 1800;
+function moManh(c, tiep) {
+  ve(`${domDom()}<section class="chuyen mo-manh">${manhTranh(c + 1)}<img src="hinh/dom-vui.webp" alt="Đóm" class="bay"></section>`, "dem");
+  const man = $(".mo-manh"); let roi = false; const sang = () => { if (!roi && man.isConnected) { roi = true; tiep(); } };
+  setTimeout(() => { man.onclick = sang; }, 500); setTimeout(sang, NGAM + 250);
 }
 
 // ---- câu để sau: bé làm hết câu 12 rồi Đóm mới rủ làm các câu đã để dành. Lúc đó vẫn được để sau nhiều lần, chỉ câu cuối cùng còn lại là phải chọn. Làm đúng vẫn đủ sao
 let nhay = null; // bé bấm nút số để quay lại một câu: nhớ câu đang làm, xong thì về đúng chỗ đó
-function quayLai(ds) {
-  moc("choi", { ma: de.ma, thu: !!thu }); nhay = null; const het = ds.length === de.cau.length, loi = het ? LOI_NHO : LOI_NOT; // het: chưa làm câu nào, thì nhắc nhẹ nhờ ba mẹ giúp
-  ve(manLam(`<div class="chuyen">${manhTranh(4)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${loi}</h1><p>${goi(het ? `Không sao đâu${S.ten ? " {bạn}" : ""}! Câu nào khó thì rủ ba mẹ cùng nghĩ với mình nhé. Mình tin bạn làm được!` : `${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu. Mình cùng nghĩ lại nhé!`)}</p>${chiNut(true)}<p class="bao-sao" lang="en">${BT.sao} You still get the Stars!</p></div></div></div>`, nutVang(true)), "dem");
-  taiTruoc(ds[0]); const ke = () => noi([loi, LOI_TIEP]); ke(); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); ke(); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
+function quayLai(ds, tuChay = false) { // tuChay: bé đang làm liền mạch thì cô nói xong tự sang câu; vào lại đề, hoặc để sau cả đề, thì có nút CONTINUE
+  moc("choi", { ma: de.ma, thu: !!thu }); nhay = null; const het = ds.length === de.cau.length, loi = het ? LOI_NHO : LOI_NOT, manh = manhVua; manhVua = -1; if (het) tuChay = false; // het: chưa làm câu nào, thì nhắc nhẹ nhờ ba mẹ giúp
+  ve(manLam(`<div class="chuyen">${manhTranh(manh < 0 ? 4 : manh + 1)}<div class="loi"><img src="hinh/dom-vui.webp" alt="Đóm" class="bay"><div class="bong"><h1 lang="en">${loi}</h1><p>${goi(het ? `Không sao đâu${S.ten ? " {bạn}" : ""}! Câu nào khó thì rủ ba mẹ cùng nghĩ với mình nhé. Mình tin bạn làm được!` : `${S.ten ? "{bạn}" : "Bạn"} để dành ${ds.length} câu. Mình cùng nghĩ lại nhé!`)}</p>${tuChay ? "" : chiNut(true)}<p class="bao-sao" lang="en">${BT.sao} You still get the Stars!</p></div></div></div>`, tuChay ? "" : nutVang(true)), "dem");
+  taiTruoc(ds[0]); if (tuChay) { const man = $(".chuyen"); $("[data-v=nghe]").onclick = () => noi(loi); ganVe(); return void Promise.all([Promise.race([noi(loi), cho(6000)]), cho(2200)]).then(loaNghi).then(() => { if (man.isConnected) cauHoi(ds[0]); }); }
+  const ke = () => noi([loi, LOI_TIEP]); ke(); $("[data-v=nghe]").onclick = (e) => { e.currentTarget.classList.remove("goi"); ke(); }; $("[data-v=di]").onclick = () => cauHoi(ds[0]); ganVe();
 }
 // Câu tiếp theo sau câu i. luotDau: câu i vừa gặp lần đầu
 function sangCau(i, luotDau) {
+  const conLai = deSau(bai().tl), du = bai().tl.length === de.cau.length, sapRu = nhay === null && du && conLai.length && (luotDau || (conLai.length === de.cau.length && i === de.cau.length - 1));
+  if (manhVua >= 0 && !(du && !conLai.length) && !sapRu) { const c = manhVua; manhVua = -1; return moManh(c, () => sangCau(i, luotDau)); } // hết đề hay màn rủ làm nốt đã có sẵn tranh
   if (nhay !== null) { const ve = nhay; nhay = null; return cauHoi(ve); }
   const tl = bai().tl, n = tl.length, het = n === de.cau.length, ds = deSau(tl);
-  if (!het) return changCua(n).dau ? vaoChang(n) : cauHoi(n);
+  if (!het) return cauHoi(n);
   if (!ds.length) return ketThuc();
-  luotDau || (ds.length === n && i === n - 1) ? quayLai(ds) : cauHoi(ds.find((j) => j > i) ?? ds[0]);
+  luotDau || (ds.length === n && i === n - 1) ? quayLai(ds, true) : cauHoi(ds.find((j) => j > i) ?? ds[0]);
 }
 
 // ---- pháo hoa giấy nho nhỏ bắn lên từ ô bé vừa chọn đúng: gần một giây là hết, không có tiếng để không lấn lời khen của cô, không chặn ngón tay, không làm chậm việc sang câu
@@ -381,7 +404,7 @@ function phaoHoa(o) {
 const toaDo = (i) => `Level ${de.cap}, Đề ${DANH_MUC.find((d) => d.ma === de.ma).so}, câu ${i + 1}`;
 // ---- câu hỏi: chỉ được chọn MỘT lần
 function cauHoi(i) {
-  moc("choi", { ma: de.ma, thu: !!thu });
+  moc("choi", { ma: de.ma, thu: !!thu }); manhVua = -1;
   const c = de.cau[i], { c: k } = changCua(i); let khoa = false, giup = false; const luotDau = bai().tl.length <= i, sau = deSau(bai().tl).filter((j) => j !== i), duocSau = nhay !== null || sau.length > 0 || (luotDau ? i + 1 : bai().tl.length) < de.cau.length; // còn đúng một câu thì không có gì để nhảy tới
   let n = 0; const tien = de.chang.map((h, j) => `<span style="flex-grow:${h.so + 1}" class="c${j} ${j === k ? "day" : ""}">${HINH_CHANG[j]}${Array.from({ length: h.so }, () => { const j = n++; return `<i class="${j === i ? "nay" : sau.includes(j) ? "de-danh" : j < i || j < bai().tl.length ? "qua" : ""}"></i>`; }).join("")}</span>`).join("");
   const daCo = !thu && cacLan(bai().lan).some((l) => l.kq.length === de.cau.length && l.kq[i] !== "0"); // câu đã được sao ở lần trước
@@ -418,8 +441,9 @@ function cauHoi(i) {
   $$(".chon").forEach((b) => (b.onclick = async () => {
     if (khoa) return; khoa = true;
     const j = +b.dataset.j, dung = c.tuDo || j === c.dung, loi = c.chon[j].ket; // câu mở: chọn gì cũng được, mỗi lựa chọn một cái kết riêng
-    const d = DANH_MUC.find((x) => x.ma === de.ma), truoc = thu ? 0 : diemBai(d);
+    const d = DANH_MUC.find((x) => x.ma === de.ma), truoc = thu ? 0 : diemBai(d), moRoi = manhMo(de.cau.length, cacLan(bai().lan), bai().tl);
     bai().tl[i] = { chon: j, dung, giup, ...(!dung && dangDoc && !giup && !loa.paused ? { voi: true } : {}) }; bai().luc = new Date().toISOString(); if (bai().tl.length === de.cau.length && !deSau(bai().tl).length) { bai().xong = new Date().toISOString(); ghiLan(); } luu();
+    manhVua = manhMo(de.cau.length, cacLan(bai().lan), bai().tl).findIndex((x, c) => x && !moRoi[c]);
     const them = thu ? diemCau(de.cap, i) : diemBai(d) - truoc;
     im(); $("[data-v=sau]")?.remove(); $(".nut-so")?.remove(); $(".cau").classList.add("da-chon"); $("[data-v=giup]").disabled = true; $("[data-v=nghe]").classList.remove("goi"); nhan.textContent = "";
     b.style.setProperty("--nhay", SO_LAN_NHAY); b.style.setProperty("--mot", MOT_NHAY + "ms");
@@ -432,7 +456,7 @@ function cauHoi(i) {
     // chọn đúng hay sai đều tự sang câu sau khi cô nói xong (người dùng chốt 01/01/2027); chọn sai thì dừng thêm cho bé kịp nhìn đáp án đúng
     await cho(dung ? 0 : 1500); await loaNghi(); if (b.isConnected) sangCau(i, luotDau);
   }));
-  docDe(false); taiTruoc(luotDau ? i + 1 : sau.find((j) => j > i) ?? sau[0] ?? i);
+  docDe(false); sanTieng(LOI_KHEN); if (luotDau) { taiTruoc(i + 1); taiTruoc(i + 2); } else taiTruoc(sau.find((j) => j > i) ?? sau[0] ?? i); sanTieng([c.goiY]);
 }
 
 // ---- kết thúc: khen hoặc động viên trước, rồi mới mời làm lại hay sang đề khác. Không đếm lỗi trước mặt bé
